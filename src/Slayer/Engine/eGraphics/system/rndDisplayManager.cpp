@@ -475,18 +475,19 @@ void TRndDisplayManager::GenerateDepthContrastMask() // FUNCTION: SHH 0x1114d020
 
 
 
-
-
-
-
-
-
-
-
 }
-bool TRndDisplayManager::BeginRendering() // FUNCTION: SHH 0x1114d030 // STUB: SHH360 0x829699c0
+
+bool TRndDisplayManager::BeginRendering() // FUNCTION: SHH 0x1114d030 // FUNCTION: SHH360 0x829699c0
 {
+#ifdef _XBOX
 	ASSERTMSG(TRndDeviceManager::IsReadyForRendering()==TRUE, "Cannot begin rendering outside of BeginFrame!");
+#else
+
+
+
+
+	ASSERTMSG(TRndDeviceManager::IsReadyForRendering()==TRUE, "Cannot begin rendering outside of BeginFrame!");
+#endif
 	s_bIsRendering = true;
 
 	if (TRndDeviceManager::RenderTargetsWereReset())
@@ -495,6 +496,17 @@ bool TRndDisplayManager::BeginRendering() // FUNCTION: SHH 0x1114d030 // STUB: S
 	TRndCameraState::Clean();
 	s_bBlurredBandsDirty = true;
 
+#ifdef _XBOX
+	TRndDriver::InsertFence();
+
+	TRndPlatformDriver::EvictAll(false);
+
+	m_pBackBufferRenderTarget->ResetClearState();
+	m_pDefaultDepthBuffer->ResetClearState();
+
+	m_pBackBufferRenderTarget->SetDiscardFlag();
+	m_pDefaultDepthBuffer->SetDiscardFlag();
+#else
 	TRndCameraState::SetRenderTarget(m_pDefaultDepthBuffer, true);
 
 	TRndDriver::ClearFrameBuffer(1, TColor::White(), 1.0f, 0);
@@ -503,46 +515,34 @@ bool TRndDisplayManager::BeginRendering() // FUNCTION: SHH 0x1114d030 // STUB: S
 	TRndCameraState::SetViewport(TRectangle(0.0f, 0.0f, GetBackBufferRenderTarget()->Width(), GetBackBufferRenderTarget()->Height()), false, 0.0f, 1.0f);
 
 	TRndDriver::ClearFrameBuffer(0x31, TColor(255, m_ClearColor.r, m_ClearColor.g, m_ClearColor.b), 1.0f, 0);
+#endif
+
+
+
+
+
+
+
+
+
+
+
 	return true;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
 
-void TRndDisplayManager::Present() // FUNCTION: SHH 0x1114d280 // STUB: SHH360 0x82969af0
+
+
+
+
+
+
+void TRndDisplayManager::Present() // FUNCTION: SHH 0x1114d280 // FUNCTION: SHH360 0x82969af0
 {
+#ifndef _XBOX
 	TCriticalSection::StdCriticalSection((STD_CRITSEC_CATEGORY)0x16).Enter();
+#endif
 
 	if (TRndScene::IsListOwnedByThisThread(TRndScene::Get2DDebugList()))
 		s_default2DCamera.AddToRenderList(TRndScene::Get2DDebugList());
@@ -556,6 +556,7 @@ void TRndDisplayManager::Present() // FUNCTION: SHH 0x1114d280 // STUB: SHH360 0
 	TRndDebug::DrawDebugKeys();
 	TTimerManager::SetTimer("DisplayManager_Begin");
 	TRndDeviceManager::BeginFrame();
+#ifndef _XBOX
 	BeginRendering();
 	TTimerManager::SetTimer("DisplayManager_Execute");
 	TRndProfile::BeginGPUSample("UNKNOWN");
@@ -564,14 +565,13 @@ void TRndDisplayManager::Present() // FUNCTION: SHH 0x1114d280 // STUB: SHH360 0
 	TRndProcGeometryAgent::EndFrame();
 	TTimerManager::SetTimer("DisplayManager_Present");
 	EndRendering(0, 0, 0);
+#endif
 	TTimerManager::SetTimer("DisplayManager_End");
 	TRndDeviceManager::EndFrame();
-
+#ifndef _XBOX
 	TCriticalSection::StdCriticalSection((STD_CRITSEC_CATEGORY)0x16).Exit();
+#endif
 }
-
-
-
 
 
 

@@ -13,6 +13,7 @@
 #include "../material/RndDynamicTexture.h"
 #include "../../../Standard/StdStatistics.h"
 #include "../debugandprofile/RndDebug.h"
+#include "../../../Standard/StdPlatformGuard.h"
 #include <stdio.h>
 enum
 {
@@ -75,7 +76,6 @@ static TRectangle s_sunAtlasAssignment[10] = // GLOBAL: SHH 0x11e56570
 	TRectangle(2, 5, 2, 1),
 	TRectangle(0, 2, 1, 2)
 };
-
 static TVector2 s_sunStaticCacheAssignment[10] = // GLOBAL: SHH 0x11e567e8
 {
 	TVector2(0, 0),
@@ -3409,7 +3409,7 @@ void TRndShadowMapAgent::ProcessPixelLight(TRndLight* pLight) // FUNCTION: SHH 0
 
 
 
-void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x11131930 // STUB: SHH360 0x82951770 // The Xbox timer calls are three lines later than their PC counterparts.
+void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x11131930 // FUNCTION: SHH360 0x82951770
 {
 #ifndef _XBOX
 	if (pProjectorLight->m_pMaterial.IsPtrValid())
@@ -3515,13 +3515,15 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 		m_renderAgent.SetRenderableInputList(RND_RENDERAGENTLIST_ZPREPASS_OPAQUE, m_sortingAgent.GetOutputList(RND_SORTLIST_CONCATENATED_ZPREPASS, 0), RND_MODE_SHADOWMAP, false);
 		m_renderAgent.SetRenderableInputList(RND_RENDERAGENTLIST_ZPREPASS_TRANSPARENT, m_sortingAgent.GetOutputList(RND_SORTLIST_TRANSLUCENT, 0), RND_MODE_SHADOWMAP_ALPHA, false);
 
-		RND_PUSH_TIMER("RenderAgent_StaticShadows");
-		TRndProfile::BeginGPUSample("RenderStaticShadow_GPU");
-		m_renderAgent.Execute();
-		bAnythingRendered = m_renderAgent.DidWeRenderAnything();
-		TRndProfile::EndGPUSample();
-		RND_POP_TIMER();
+		STD_PC_ONLY(RND_PUSH_TIMER("RenderAgent_StaticShadows");)
+		STD_PC_ONLY(TRndProfile::BeginGPUSample("RenderStaticShadow_GPU");)
 
+		STD_XBOX_ONLY(RND_PUSH_TIMER("RenderAgent_StaticShadows"); TRndProfile::BeginGPUSample("RenderStaticShadow_GPU");)
+		m_renderAgent.Execute(); bAnythingRendered = m_renderAgent.DidWeRenderAnything();
+		STD_PC_ONLY(TRndProfile::EndGPUSample(); RND_POP_TIMER();)
+
+		STD_XBOX_ONLY(TRndProfile::EndGPUSample();)
+		STD_XBOX_ONLY(RND_POP_TIMER();)
 
 		if (bAnythingRendered)
 			shadowMap.CopyBuffer(RND_SHADOWMAP_STATIC, RND_SURFACEUSAGE_TEXTURE, shadowMap, RND_SHADOWMAP_STATIC, RND_SURFACEUSAGE_RENDERTARGET, 0, shadowMap.GetAtlasArea(RND_SHADOWMAP_STATIC));
@@ -3531,8 +3533,6 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 			TemporarilyDisableShadowCasting(pProjectorLight);
 		}
 	}
-
-
 
 	if ((updateFlags & RND_LIGHT_FLAG_SM_UPDATEDYNAMIC) && shadowMap.GetBuffer(RND_SHADOWMAP_DYNAMIC))
 	{
@@ -3589,11 +3589,14 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 		m_renderAgent.SetRenderableInputList(RND_RENDERAGENTLIST_ZPREPASS_OPAQUE, m_sortingAgent.GetOutputList(RND_SORTLIST_CONCATENATED_ZPREPASS, 0), renderModeOpaque, false);
 		m_renderAgent.SetRenderableInputList(RND_RENDERAGENTLIST_ZPREPASS_TRANSPARENT, m_sortingAgent.GetOutputList(RND_SORTLIST_TRANSLUCENT, 0), renderModeTranslucent, false);
 
-		RND_PUSH_TIMER("RenderAgent_DynamicShadows");
-		TRndProfile::BeginGPUSample("RenderDynamicShadow_GPU");
-		m_renderAgent.Execute();
-		TRndProfile::EndGPUSample();
-		RND_POP_TIMER();
+		STD_PC_ONLY(RND_PUSH_TIMER("RenderAgent_DynamicShadows");)
+		STD_PC_ONLY(TRndProfile::BeginGPUSample("RenderDynamicShadow_GPU");)
+
+		STD_XBOX_ONLY(RND_PUSH_TIMER("RenderAgent_DynamicShadows"); TRndProfile::BeginGPUSample("RenderDynamicShadow_GPU");)
+		m_renderAgent.Execute(); STD_PC_ONLY(TRndProfile::EndGPUSample(); RND_POP_TIMER();)
+
+		STD_XBOX_ONLY(TRndProfile::EndGPUSample();)
+		STD_XBOX_ONLY(RND_POP_TIMER();)
 
 		TRndMaterial::SetSourceShadowmap(NULL, NULL, NULL);
 #ifndef _XBOX
@@ -3608,9 +3611,6 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 
 		visualHintFlags &= ~RND_LIGHT_FLAG_SM_UPDATEDYNAMIC;
 	}
-
-
-
 
 	m_sortingAgent.SetExecutionHints(0x8000);
 

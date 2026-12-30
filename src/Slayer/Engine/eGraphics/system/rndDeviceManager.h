@@ -223,9 +223,11 @@ public: static void EnableMovieSynchronization(bool bEnable) { s_bEnableMovieSyn
 
 
 
-	static void SetReadyForRendering(bool enabled); // rnddevicemanager.h:169
 #ifdef _XBOX
 public:
+	static void SetReadyForRendering(bool enabled) { s_bReadyForRendering = enabled; } // FUNCTION: SHH360 0x82964758
+#else
+	static void SetReadyForRendering(bool enabled); // rnddevicemanager.h:169
 #endif
 	static bool (*RayTrace)(const TVector&, const TVector&);
 	static void (*s_EndFrameCallbacks[3])();
@@ -238,7 +240,11 @@ public:
 
 
 
+#ifdef _XBOX
+	static void SetRenderThreadID(unsigned int id) { s_renderThreadID = id; } // FUNCTION: SHH360 0x82964768
+#else
 	static void SetRenderThreadID(unsigned int id); // rnddevicemanager.h:182
+#endif
 	static bool IsReadyForRendering() { return s_bReadyForRendering; } // rnddevicemanager.h:183 // FUNCTION: SHH360 0x82969610 ?IsReadyForRendering@TRndDeviceManager@@SA_NXZ
 	static void LoadShaders(); // rnddevicemanager.cpp:1657
 	static void UnloadShaders(); // rnddevicemanager.cpp:1706

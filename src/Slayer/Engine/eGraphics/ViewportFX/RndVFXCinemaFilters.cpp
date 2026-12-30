@@ -8,6 +8,7 @@
 #include "../../../Standard/StdMemory.h"
 #include "../../../Standard/StdMem_Track.h"
 #include "../../../Standard/StdAssert.h"
+#include "StdPlatformGuard.h"
 #include <stdlib.h>
 #include <new>
 enum { RND_BLOOM_MAXTEXTUREBANDS = 16 };
@@ -74,7 +75,6 @@ static unsigned int s_numBloomBands;
 #endif
 static TVector2 s_noiseOffsets[CINEMA_FILTER_NOISE_FRAMES];
 static TRndBloomBand s_bloomBands[RND_BLOOM_MAXTEXTUREBANDS];
-
 #include "../platform_specific/dx9/RndDriver_DX9.hpp"
 #include "../platform_specific/dx9/RndProfile_DX9.hpp"
 #include "../system/RndCameraState.h"
@@ -184,9 +184,10 @@ static TRndPShader* GetFinalCombineShader(bool toneMap, bool colorTint, bool bri
 
 
 
-void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830 // STUB: SHH360 0x82975578 // The two texture allocation assertions are one line later on Xbox.
+void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830 // FUNCTION: SHH360 0x82975578
 {
-	ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");
+	STD_PC_ONLY(ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");)
+	STD_XBOX_ONLY(ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");)
 	unsigned int width = TRndDisplayManager::GetBackBufferRenderTarget()->Width();
 	unsigned int backBufferHeight = TRndDisplayManager::GetBackBufferRenderTarget()->Height();
 	TRndPixelFormat pixFormat = TRndDisplayManager::GetBackBufferRenderTarget()->m_pixelFormat;
@@ -201,10 +202,10 @@ void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830 // 
 
 
 
-
 	while (width >= 2 && backBufferHeight >= 2)
 	{
-		ASSERTMSG(s_numBloomBands <= RND_BLOOM_MAXTEXTUREBANDS, TErrorString("Run out of bloom bands!"));
+		STD_PC_ONLY(ASSERTMSG(s_numBloomBands <= RND_BLOOM_MAXTEXTUREBANDS, TErrorString("Run out of bloom bands!"));)
+		STD_XBOX_ONLY(ASSERTMSG(s_numBloomBands <= RND_BLOOM_MAXTEXTUREBANDS, TErrorString("Run out of bloom bands!"));)
 		s_bloomBands[s_numBloomBands] = TRndBloomBand(width, backBufferHeight, pixFormat);
 		width >>= 1;
 		backBufferHeight >>= 1;
@@ -228,7 +229,6 @@ void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830 // 
 	}
 	LoadShaders();
 }
-
 
 
 

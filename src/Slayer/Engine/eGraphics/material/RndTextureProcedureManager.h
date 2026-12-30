@@ -4,7 +4,7 @@
 #include "StdAssert.h"
 #include "StdDynArray.h"
 #include "StdIDString.hpp"
-
+#include "StdPlatformGuard.h"
 struct TRndRenderable;
 struct TRndTextureProcedureList;
 class TRndTextureProcedure;
@@ -25,7 +25,7 @@ public:
 	static void RegisterTextureProcedure(TRndTextureProcedure* pProcedure);
 	static void InstantiateTemplatesForModel(TRndModel* renderable);
 	static void OnMapUnload();
-	static void SynchronizeForMultithreading() { GetInstance().SynchronizeForMultithreadingInternal(); }
+	static void SynchronizeForMultithreading() { GetInstance().SynchronizeForMultithreadingInternal(); } // FUNCTION: SHH360 0x82964678
 	static void BeginFrame() { GetInstance().BeginFrameInternal(); } // FUNCTION: SHH360 0x829646a0 ?BeginFrame@TRndTextureProcedureManager@@SAXXZ
 	static void Update() { GetInstance().UpdateInternal(); } // FUNCTION: SHH360 0x82942b88 ?Update@TRndTextureProcedureManager@@SAXXZ
 
@@ -74,10 +74,10 @@ private:
 
 
 
-
-inline TRndTextureProcedureManager& TRndTextureProcedureManager::GetInstance() // FUNCTION: SHH 0x11071bb0 // STUB: SHH360 0x82885cb8
+inline TRndTextureProcedureManager& TRndTextureProcedureManager::GetInstance() // FUNCTION: SHH 0x11071bb0 // FUNCTION: SHH360 0x82885cb8
 {
-	ASSERTMSG(s_Instance.m_bInitialized, "Accessing TRndTextureProcedureManager without it being initialised. Horrible things will happen now.");
+	STD_XBOX_ONLY(ASSERTMSG(s_Instance.m_bInitialized, "Accessing TRndTextureProcedureManager without it being initialised. Horrible things will happen now.");)
+	STD_PC_ONLY(ASSERTMSG(s_Instance.m_bInitialized, "Accessing TRndTextureProcedureManager without it being initialised. Horrible things will happen now.");)
 	return s_Instance;
 }
 

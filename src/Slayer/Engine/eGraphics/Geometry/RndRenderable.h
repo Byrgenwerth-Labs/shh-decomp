@@ -97,7 +97,7 @@ RND_PROTECTED:
 	bool IsDisabledRadianceGrid() const;
 	void SetDisableBlendShapeFade();
 	void ClearDisableBlendShapeFade();
-	bool IsDisabledBlendShapeFade() const { return (m_stateFlags & 0x40) != 0; } // FUNCTION: SHH360 0x8285f690 ?IsDisabledBlendShapeFade@TRndRenderable@@QBA_NXZ
+	RND_FORCEINLINE bool IsDisabledBlendShapeFade() const { return (m_stateFlags & 0x40) != 0; } // FUNCTION: SHH360 0x8285f690 ?IsDisabledBlendShapeFade@TRndRenderable@@QBA_NXZ
 	bool IsCullable() const { return (m_stateFlags & 0x80) != 0; } // FUNCTION: SHH360 0x8292dbd0 ?IsCullable@TRndRenderable@@QBA_NXZ
 	void SetGroupedRenderFlag();
 	void DisableZPrePass();
@@ -342,7 +342,7 @@ struct TRndBlendShapeData
 	char** m_pBlendShapeNames;
 private: friend struct TRndModel; friend struct TRndDynamicRenderable;
 #ifdef _XBOX
-	friend struct TRndMeshRef;
+	friend struct TRndMeshRef; friend struct TRndGeometry;
 #endif
 	float* m_pBlendShapeWeights[RND_THREAD_BUFFER_COUNT]; // The PC renderer has one render thread.
 public: float* GetBlendShapeWeights() const { return m_pBlendShapeWeights[RndThreadIndex()]; } };

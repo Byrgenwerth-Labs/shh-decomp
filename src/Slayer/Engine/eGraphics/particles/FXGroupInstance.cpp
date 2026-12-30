@@ -43,7 +43,7 @@ TArray<TString*> TParticleGroupAssetTrack::s_dTemplateName;
 #include "TOption.h"
 #include "rndParticleSynthImplement.h"
 #include "../Helpers/Rnd3DPrim.h"
-
+#include "StdPlatformGuard.h"
 // FXParticleInstance.h in the X360 PDB. RenderSetup is the only known caller.
 inline void TFXParticleInstance::GetDimensions(TVector& center, float& radius)
 {
@@ -1364,32 +1364,32 @@ void TParticleGroupAssetTrack::Begin_ID(const TIDString& pName, const char* pGro
 		Begin_RawGroup(pGroup);
 		return;
 	}
-#ifdef _XBOX
-	ASSERTMSG(!s_Processing, TString("You are in 'begin' tracking particle groups, and attempting to enter again!"));
-#else
 
-	ASSERTMSG(!s_Processing, TString("You are in 'begin' tracking particle groups, and attempting to enter again!"));
-#endif
+	STD_XBOX_ONLY(ASSERTMSG(!s_Processing, TString("You are in 'begin' tracking particle groups, and attempting to enter again!"));)
+
+
+	STD_PC_ONLY(ASSERTMSG(!s_Processing, TString("You are in 'begin' tracking particle groups, and attempting to enter again!"));)
 	s_pGroup = pGroup;
 	s_pID = pName;
 	s_nTemplate = 0;
 	s_Processing = true;
 }
-void TParticleGroupAssetTrack::Begin_RawGroup(const char* pName) // FUNCTION: SHH 0x10ff4030 // STUB: SHH360 0x8282cfb8
-{
-	if (s_done)
-		return;
-	ASSERTMSG(!s_Processing, TString("You are in 'begin' tracking particle groups, and attempting to enter again!"));
+void TParticleGroupAssetTrack::Begin_RawGroup(const char* pName) { // FUNCTION: SHH 0x10ff4030 // FUNCTION: SHH360 0x8282cfb8
+	if (s_done) return;
+	STD_XBOX_ONLY(ASSERTMSG(!s_Processing, TString("You are in 'begin' tracking particle groups, and attempting to enter again!"));)
+
+
+	STD_PC_ONLY(ASSERTMSG(!s_Processing, TString("You are in 'begin' tracking particle groups, and attempting to enter again!"));)
 	s_pGroup = pName;
 	s_nTemplate = 0;
 	s_Processing = true;
 }
-void TParticleGroupAssetTrack::AddTemplate(const char* pName) // FUNCTION: SHH 0x10ff4130 // The hash insertion and temporary template name sequence still differ. // STUB: SHH360 0x82832e80
-{
-	if (s_done)
-		return;
+void TParticleGroupAssetTrack::AddTemplate(const char* pName) { // FUNCTION: SHH 0x10ff4130 // The hash insertion and temporary template name sequence still differ. // FUNCTION: SHH360 0x82832e80
+	if (s_done) return;
+	STD_XBOX_ONLY(ASSERTMSG(s_Processing, TString("Attempting to add a processed template, but no loading is tracked!"));)
 
-	ASSERTMSG(s_Processing, TString("Attempting to add a processed template, but no loading is tracked!"));
+
+	STD_PC_ONLY(ASSERTMSG(s_Processing, TString("Attempting to add a processed template, but no loading is tracked!"));)
 	if (s_nTemplate < static_cast<int>(sizeof(s_dTemplate) / sizeof(s_dTemplate[0])))
 	{
 		short idx;

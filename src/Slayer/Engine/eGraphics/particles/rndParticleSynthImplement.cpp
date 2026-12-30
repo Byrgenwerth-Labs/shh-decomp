@@ -396,21 +396,21 @@ int TParticleSynthSlayerInterface::Render(const TParticlePage* pList, TParticleR
 
 
 
-
-
-
-int TParticleSynthSlayerInterface::Render(TVector& center, float radius, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList) // FUNCTION: SHH 0x10fe6be0 // STUB: SHH360 0x82829968
+int TParticleSynthSlayerInterface::Render(TVector& center, float radius, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList) // FUNCTION: SHH 0x10fe6be0 // FUNCTION: SHH360 0x82829968
 {
+
+
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOPARTICLES) || attributes.m_ParticleCount <= 0 || attributes.m_pParticleGeom <= 0)
 		return 0;
-
-
-
+#ifdef _XBOX
+	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_FX);
+	RND_PUSH_TIMER("ParticleSynthRender");
+#else
 
 
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_FX);
 	RND_PUSH_TIMER("ParticleSynthRender");
-
+#endif
 	TRndParticleGeom* pGeom = attributes.m_pParticleGeom;
 	int nParticles = 0;
 	if (pGeom)
@@ -541,17 +541,17 @@ int TParticleSynthSlayerInterface::Render(TVector& center, float radius, TPartic
 
 
 
-
-
-
-
+#ifdef _XBOX
+	RND_POP_TIMER();
+	TTimerManager::PopGroup(TIMERCAT_FX);
+#else
 
 
 	RND_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_FX);
+#endif
 	return nParticles;
 }
-
 
 TResource<TRndTexture> TParticleSynthSlayerInterface::Texture_Precache(const char* pszTextureName, bool bUseDefault) // FUNCTION: SHH 0x10fe7630 // STUB: SHH360 0x828277f0
 {

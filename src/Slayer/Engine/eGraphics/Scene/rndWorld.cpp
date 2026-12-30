@@ -356,23 +356,23 @@ TResource<TRndSector> TRndWorld::GetSectorByFileName(const TIDString& name) // F
 
 
 
-
-
-
-
-void TRndWorld::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11100b40 // STUB: SHH360 0x82925828
+void TRndWorld::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11100b40 // FUNCTION: SHH360 0x82925828
 {
+#ifdef _XBOX
+	for (unsigned int i = 0; i < m_nSectors; ++i)
+	{
+		TRndSector* pSector = m_sectors[i].GetPtr();
+
+		if (pSector && m_pSectorIsValid[i])
+		{
+			ASSERTMSG(( pSector->m_numModels > 0 ), TString("Sector %s has no meshes in it. This sector should be removed or have meshes added to it.", pSector->GetName().ToCharPtr()));
+			pSector->SynchronizeForMultiThreading();
+		}
+	}
+
+	m_synchronizeListState = 0;
+#endif
 }
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -15,6 +15,7 @@ enum
 	RND_TEXTUREUSAGE_RENDERTARGET = 0x2, RND_TEXTUREUSAGE_COLORBUFFER = 0x2,
 	RND_TEXTUREUSAGE_DEPTHBUFFER = 0x4, RND_TEXTUREUSAGE_NORELEASEONDEACTIVATE = 0x8,
 #ifdef _XBOX
+	RND_TEXTUREUSAGE_CLEARFIRSTUSE = 0x20, RND_TEXTUREUSAGE_CLEARBUFFER = 0x40,
 	RND_TEXTUREUSAGE_RENDERTARGET_CACHED = 0x100, RND_TEXTUREUSAGE_DISABLEAUTOFLUSH = 0x1000,
 	RND_TEXTUREUSAGE_CANRESOLVE = 0x20000, RND_TEXTUREUSAGE_ALLOC_PERSISTENT = 0x100000,
 	RND_TEXTUREUSAGE_RENDERTARGET_BOUND = 0x80, RND_TEXTUREUSAGE_READWRITE_MEMORY = 0x10000,
@@ -87,6 +88,7 @@ struct TRndTexture
 	static void CreateVolumeFromAssets(TArray<TString>& fileNames, TRndTexture* pVolumeTexture);
 	static void RawCopyTextureToVolumeSlice(const TRndTexture* pSourceTexture, TRndTexture* pDestTexture, unsigned short slice); void SaveToFilename(const char* filename); void SaveToTGA(const char* filename); void SaveCubemapToDisk(const char* filename, const char* extension); unsigned short IsRenderTarget() const { return (unsigned short)(m_flags & 6); } const TRndTexture_PlatformSpecific& GetPlatformSpecific() const { return m_platformSpecific; } const char* GetName() const { return m_pName; }
 #ifdef _XBOX
+	void ResetClearState() { m_flags |= (m_flags & RND_TEXTUREUSAGE_CLEARFIRSTUSE) << 1; } // FUNCTION: SHH360 0x829695f0
 	void CreateFromDataBlock(const char* pName, const void* pDataBlock, unsigned short width, unsigned short height, unsigned short depth, unsigned short numMips, TImageDimensionType dimType, TImageCompressionType format, bool bSrcDataBlockIsLinear);
 	unsigned int GetAllocationSize() { return m_platformSpecific.m_memorySize; } // FUNCTION: SHH360 0x8298fea8
 #endif

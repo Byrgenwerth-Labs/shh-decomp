@@ -440,7 +440,7 @@ inline void TRndSceneLinkPairManager::RemoveLink(TRndSceneLinkPair* link) // FUN
 
 
 
-inline bool TRndScene::IsListOwnedByThisThread(unsigned int group) // FUNCTION: SHH 0x110e2af0 // FUNCTION: SHH360 0x8290bb08
+RND_FORCEINLINE bool TRndScene::IsListOwnedByThisThread(unsigned int group) // FUNCTION: SHH 0x110e2af0 // FUNCTION: SHH360 0x8290bb08
 {
 	ASSERT((group<RND_SCENE_MAX_LISTS) || (group==RND_INVALID_LISTID));
 	if (group == RND_INVALID_LISTID)

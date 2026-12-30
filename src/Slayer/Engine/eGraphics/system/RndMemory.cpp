@@ -747,7 +747,7 @@ void TRndHeap::GetHeapStats(unsigned int index, TRndHeapDebugStats& debugStats) 
 
 
 
-inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize, eRndStackAlignment alignment, eRndAllocationPolicy allocPolicy, bool bAllocHiZ) // FUNCTION: SHH 0x111536b0 // STUB: SHH360 0x82970700
+inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize, eRndStackAlignment alignment, eRndAllocationPolicy allocPolicy, bool bAllocHiZ) // FUNCTION: SHH 0x111536b0 // STUB: SHH360 0x82970700 // The failure counter and category allocation sums still use different registers.
 {
 	TRndPool* pPool = m_pDeadPoolBottom;
 	TRndPool* pBestPool = 0;
@@ -757,93 +757,194 @@ inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize
 	switch (allocPolicy)
 	{
 	case RND_MEM_ALLOC_BESTFIT:
-		while (pPool)
+#ifdef _XBOX
+		if (!bAllocHiZ)
+#endif
 		{
-			unsigned int address = pPool->m_offset;
-			unsigned int alignAddress = (address + alignment) & ~alignment;
-			unsigned int alignSize = alignAddress - address + size;
-			int remainder = pPool->m_size - alignSize;
-			if (remainder > -1 && remainder < bestRemainder)
-			{
-				pBestPool = pPool;
-				bestRemainder = remainder;
-				if (remainder == 0)
-					break;
-				bestAlignedSize = alignSize;
-			}
-			pPool = pPool->m_pNextDead;
-		}
-		break;
-
-	case RND_MEM_ALLOC_FROMBOTTOM:
-		{
-			unsigned int bestBase = 0xFFFFFFFF;
 			while (pPool)
 			{
 				unsigned int address = pPool->m_offset;
 				unsigned int alignAddress = (address + alignment) & ~alignment;
 				unsigned int alignSize = alignAddress - address + size;
 				int remainder = pPool->m_size - alignSize;
-				if (remainder > -1 && alignAddress < bestBase)
+				if (remainder > -1 && remainder < bestRemainder)
 				{
 					pBestPool = pPool;
 					bestRemainder = remainder;
+					if (remainder == 0)
+						break;
 					bestAlignedSize = alignSize;
-					bestBase = alignAddress;
 				}
 				pPool = pPool->m_pNextDead;
 			}
 		}
+
+
+
+
+#ifdef _XBOX
+		else
+		{
+
+			int bestHiZRemainder = m_baseSize;
+
+			while (pPool)
+			{
+
+
+
+				int remainder = pPool->m_size - size;
+
+				if (remainder > -1 && remainder < bestHiZRemainder && pPool->m_offset + hiZSize < m_baseHiZSize)
+				{
+					pBestPool = pPool;
+					bestHiZRemainder = remainder;
+					bestRemainder = remainder;
+
+					if (remainder == 0)
+						break;
+				}
+				pPool = pPool->m_pNextDead;
+			}
+		}
+
+#endif
 		break;
+
+	case RND_MEM_ALLOC_FROMBOTTOM:
+		{
+			unsigned int bestBase = 0xFFFFFFFF;
+#ifdef _XBOX
+			if (!bAllocHiZ)
+#endif
+			{
+				while (pPool)
+				{
+					unsigned int address = pPool->m_offset;
+					unsigned int alignAddress = (address + alignment) & ~alignment;
+					unsigned int alignSize = alignAddress - address + size;
+					int remainder = pPool->m_size - alignSize;
+					if (remainder > -1 && alignAddress < bestBase)
+					{
+						pBestPool = pPool;
+						bestRemainder = remainder;
+						bestAlignedSize = alignSize;
+						bestBase = alignAddress;
+					}
+					pPool = pPool->m_pNextDead;
+				}
+			}
+
+
+
+
+#ifdef _XBOX
+			else
+			{
+				while (pPool)
+				{
+					unsigned int address = pPool->m_offset;
+					int remainder = pPool->m_size - size;
+
+					if (remainder > -1 && address < bestBase &&
+						address + hiZSize <= m_baseHiZSize)
+					{
+						pBestPool = pPool;
+						bestRemainder = remainder;
+						bestBase = address;
+					}
+
+					pPool = pPool->m_pNextDead;
+				}
+			}
+#endif
+		}
+		break;
+
+
+
+
 
 	case RND_MEM_ALLOC_FROMTOP:
 		{
 			unsigned int bestBase = 0;
-			while (pPool)
+#ifdef _XBOX
+			if (!bAllocHiZ)
+#endif
 			{
-				unsigned int startAddress = pPool->m_offset;
-				if (startAddress >= bestBase)
+				while (pPool)
 				{
-					unsigned int poolSize = pPool->m_size;
-					unsigned int endAddress = startAddress + poolSize;
-					unsigned int alignAddress = (endAddress - size) & ~alignment;
-					unsigned int alignedSize = endAddress - alignAddress;
-					int remainder = pPool->m_size - alignedSize;
-					if (remainder > -1)
+					unsigned int startAddress = pPool->m_offset;
+					if (startAddress >= bestBase)
 					{
-						pBestPool = pPool;
-						bestAlignedSize = alignedSize;
-						bestRemainder = remainder;
-						bestBase = alignAddress;
+						unsigned int poolSize = pPool->m_size;
+						unsigned int endAddress = startAddress + poolSize;
+						unsigned int alignAddress = (endAddress - size) & ~alignment;
+						unsigned int alignedSize = endAddress - alignAddress;
+						int remainder = pPool->m_size - alignedSize;
+						if (remainder > -1)
+						{
+							pBestPool = pPool;
+							bestAlignedSize = alignedSize;
+							bestRemainder = remainder;
+							bestBase = alignAddress;
+						}
 					}
+					pPool = pPool->m_pNextDead;
 				}
-				pPool = pPool->m_pNextDead;
 			}
+
+
+
+
+
+#ifdef _XBOX
+			else
+			{
+				// Depth and HiZ tiles must grow together from the bottom.
+				ASSERTMSG(FALSE, "Allocating a depth buffer from the top of the heap is not recommended!");
+			}
+#endif
 		}
 		break;
 	}
 
+
 	if (pBestPool)
 	{
 		TRndPool* pNewPool;
+
+
 		if (bestRemainder == 0)
 		{
+
 			*pBestPool->m_ppThis = pBestPool->m_pNextDead;
 			if (pBestPool->m_pNextDead)
 				pBestPool->m_pNextDead->m_ppThis = pBestPool->m_ppThis;
 			else
 				m_ppDeadPool = pBestPool->m_ppThis;
+
 			pNewPool = pBestPool;
 		}
 		else
 		{
+
+
 			pNewPool = m_pLivePool;
+
+
 			if (allocPolicy == RND_MEM_ALLOC_FROMTOP)
 			{
 				TRndPool* pNext = pBestPool->m_pNeighbourNext;
 				pNewPool->m_offset = pBestPool->m_offset + bestRemainder;
 				pNewPool->m_pNeighbourPrev = pBestPool;
 				pNewPool->m_pNeighbourNext = pNext;
+#ifdef _XBOX
+				pNewPool->m_offsetEDRAMHiZ = pBestPool->m_HiZSize + pBestPool->m_offsetEDRAMHiZ - hiZSize;
+#endif
+
+
+
 				if (pNext)
 					pNext->m_pNeighbourPrev = pNewPool;
 				pBestPool->m_pNeighbourNext = pNewPool;
@@ -854,18 +955,41 @@ inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize
 				pNewPool->m_offset = pBestPool->m_offset;
 				pNewPool->m_pNeighbourPrev = pPrev;
 				pNewPool->m_pNeighbourNext = pBestPool;
+
+
+
+#ifdef _XBOX
+				pNewPool->m_offsetEDRAMHiZ = pBestPool->m_offsetEDRAMHiZ;
+#endif
 				if (pPrev)
 					pPrev->m_pNeighbourNext = pNewPool;
+
+
+
+
 				pBestPool->m_offset += bestAlignedSize;
+#ifdef _XBOX
+				pBestPool->m_offsetEDRAMHiZ += hiZSize;
+#endif
 				pBestPool->m_pNeighbourPrev = pNewPool;
 			}
 
+
+
+
+
+
 			pNewPool->m_size = bestAlignedSize;
+#ifdef _XBOX
+			pNewPool->m_HiZSize = hiZSize;
+			pBestPool->m_HiZSize -= hiZSize;
+#endif
 			pBestPool->m_size = bestRemainder;
 
 			TRndPool* pNextFree = pNewPool->m_pNextFree;
 			if (pNextFree)
 				m_pLivePool = pNextFree;
+
 			else
 			{
 				TPoolBlock* pNewBlock = AllocPoolBlock();
@@ -873,16 +997,19 @@ inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize
 			}
 		}
 
+
+
+
+
+
 		pNewPool->m_alignment = static_cast<unsigned short>(alignment);
 		pNewPool->m_ppThis = 0;
 		pNewPool->m_pNextFree = 0;
 		pNewPool->m_pNextDead = 0;
-
 		m_debugStats.m_memRemaining -= pNewPool->GetSize();
 		unsigned int totalAllocated = m_debugStats.m_memBudget - m_debugStats.m_memRemaining;
 		if (totalAllocated > m_debugStats.m_memPeak)
 			m_debugStats.m_memPeak = totalAllocated;
-
 		TRndHeapDebug& category = s_threadCategories[Threading_GetCurrentThreadIndex()];
 		unsigned int catIndex;
 		for (catIndex = 0; catIndex < m_debugStats.m_numCategoryStats; ++catIndex)
@@ -899,6 +1026,16 @@ inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize
 		pNewPool->m_pCategoryStats = &m_debugStats.m_categoryStats[catIndex];
 		pNewPool->m_pCategoryStats->m_allocSize += pNewPool->m_size;
 		++pNewPool->m_pCategoryStats->m_numAllocs;
+
+
+
+
+
+
+
+
+
+
 		pNewPool->m_numRefs = 0;
 		return pNewPool;
 	}
@@ -906,146 +1043,9 @@ inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize
 	m_debugStats.m_memFailed += size;
 	++m_debugStats.m_numFailedAllocations;
 	return 0;
+
+
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 #ifdef _XBOX
@@ -1224,7 +1224,7 @@ TRndPool* TRndHeap::Alloc(unsigned int size, eRndStackAlignment alignment, eRndA
 
 
 
-void TRndPool::Free() // FUNCTION: SHH 0x11151f10 // STUB: SHH360 0x8296fbc0
+void TRndPool::Free() // FUNCTION: SHH 0x11151f10 // STUB: SHH360 0x8296fbc0 // The mutex diagnostics originate in StdThreading.h.
 {
 	if (m_numRefs)
 		--m_numRefs;
@@ -1279,8 +1279,10 @@ void TRndPool::Free() // FUNCTION: SHH 0x11151f10 // STUB: SHH360 0x8296fbc0
 
 
 				pNext->m_pNextDead = 0;
+#ifndef _XBOX
 				pNext->m_pNeighbourPrev = reinterpret_cast<TRndPool*>(0xCDCDCDCD);
 				pNext->m_pNeighbourNext = reinterpret_cast<TRndPool*>(0xCDCDCDCD);
+#endif
 				pNext->m_ppThis = 0;
 				pNext->m_pNextFree = pHeap->m_pLivePool;
 				pHeap->m_pLivePool = pNext;
@@ -1295,8 +1297,10 @@ void TRndPool::Free() // FUNCTION: SHH 0x11151f10 // STUB: SHH360 0x8296fbc0
 				}
 			}
 
+#ifndef _XBOX
 			m_pNeighbourPrev = reinterpret_cast<TRndPool*>(0xCDCDCDCD);
 			m_pNeighbourNext = reinterpret_cast<TRndPool*>(0xCDCDCDCD);
+#endif
 			m_ppThis = 0;
 			m_pNextFree = pHeap->m_pLivePool;
 			pHeap->m_pLivePool = this;
@@ -1325,8 +1329,10 @@ void TRndPool::Free() // FUNCTION: SHH 0x11151f10 // STUB: SHH360 0x8296fbc0
 
 
 			pNext->m_pNextDead = 0;
+#ifndef _XBOX
 			pNext->m_pNeighbourPrev = reinterpret_cast<TRndPool*>(0xCDCDCDCD);
 			pNext->m_pNeighbourNext = reinterpret_cast<TRndPool*>(0xCDCDCDCD);
+#endif
 			pNext->m_ppThis = 0;
 			pNext->m_pNextFree = pHeap->m_pLivePool;
 			pHeap->m_pLivePool = pNext;
@@ -1476,7 +1482,7 @@ void TRndHeap::ShutdownPreAllocated() // FUNCTION: SHH 0x111523d0 // FUNCTION: S
 
 
 
-TRndHeap::TPoolBlock* TRndHeap::AllocPoolBlock() // FUNCTION: SHH 0x11152420 // STUB: SHH360 0x82970360
+TRndHeap::TPoolBlock* TRndHeap::AllocPoolBlock() // FUNCTION: SHH 0x11152420 // FUNCTION: SHH360 0x82970360
 {
 	if (!s_pFreePoolBlock)
 	{
@@ -1490,7 +1496,9 @@ TRndHeap::TPoolBlock* TRndHeap::AllocPoolBlock() // FUNCTION: SHH 0x11152420 // 
 
 	for (unsigned int i = 0; i < RND_POOLS_PER_BLOCK; ++i)
 	{
+#ifndef _XBOX
 		pBlock->m_pPool[i].Reset();
+#endif
 		pBlock->m_pPool[i].m_heapID = static_cast<unsigned char>(m_id);
 		pBlock->m_pPool[i].m_pNextFree = &pBlock->m_pPool[i + 1];
 	}
@@ -1501,8 +1509,6 @@ TRndHeap::TPoolBlock* TRndHeap::AllocPoolBlock() // FUNCTION: SHH 0x11152420 // 
 	m_ppNewPoolBlock = &pBlock->m_pNext;
 	return pBlock;
 }
-
-
 
 
 

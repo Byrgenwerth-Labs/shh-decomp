@@ -571,24 +571,56 @@ void TRndDeviceManager::SetOwnerThread() // FUNCTION: SHH 0x11147870 // FUNCTION
 		s_bEnableStreamingSynchronization = false;
 	}
 
-
-
-
-
 }
+#ifdef _XBOX
+#include "../Components/rndWeatherMgr.h"
+#endif
+#include "StdPlatformGuard.h"
 
-
-bool TRndDeviceManager::BeginFrame() // FUNCTION: SHH 0x111478b0 // STUB: SHH360 0x82966438
+bool TRndDeviceManager::BeginFrame() // FUNCTION: SHH 0x111478b0 // FUNCTION: SHH360 0x82966438
 {
-
-
-
-
-
-
+#ifdef _XBOX
 	ASSERTMSG(s_ownerThreadID == RndCurrentThreadID(), "Cannot render from this thread!");
 	Mem_PushCategory("UNKNOWN", (TMemoryGroup)8);
 
+	if (s_bRenderThreadActive)
+	{
+#endif
+	STD_PC_ONLY(ASSERTMSG(s_ownerThreadID == RndCurrentThreadID(), "Cannot render from this thread!");)
+		STD_XBOX_ONLY(RND_PUSH_TIMER("WaitForRenderThreadToFinish");)
+#ifdef _XBOX
+		s_pThreadSync->WaitDone();
+		s_pThreadSync->Reset();
+		RND_POP_TIMER();
+
+		s_bRenderThreadActive = false;
+
+		RND_PUSH_TIMER("PostProcessRenderList");
+		TRndScene::PostProcessRenderListsForMultiThreading(0);
+		RND_POP_TIMER();
+	}
+
+	if (!s_bDisableRendering)
+	{
+		TRndDisplayManager::RefreshDebugModes();
+		TStatisticsManager::MergeRenderThreadStatistics();
+
+		if (g_pRndWeatherMgr)
+			g_pRndWeatherMgr->SynchronizeForMultithreading();
+	}
+
+
+
+
+	if (s_bMovieThreadActive && !s_bDisableRendering)
+	{
+		RND_PUSH_TIMER("WaitForBinkThreadToFinish");
+		s_pMovieThreadSync->WaitDone();
+		s_pMovieThreadSync->Reset();
+
+		RND_POP_TIMER();
+		s_bMovieThreadActive = false;
+	}
 
 
 
@@ -596,96 +628,64 @@ bool TRndDeviceManager::BeginFrame() // FUNCTION: SHH 0x111478b0 // STUB: SHH360
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#else
+	Mem_PushCategory("UNKNOWN", (TMemoryGroup)8);
 	ASSERT(IsActivated()==TRUE);
+#endif
 	if (IStandard->base.pIF->Stream() && s_bEnableStreamingSynchronization)
 		IStandard->base.pIF->Stream()->SynchronizeWithRender();
+#ifndef _XBOX
 	if (s_bEnableStreamingSynchronization)
+#endif
 		TRndLight::SychronizeRenderableAssociation();
 	TRndLight::DeleteDeferredLights();
+#ifndef _XBOX
 	if (s_bEnableStreamingSynchronization)
+#endif
 		TRndShadowMapAgent::SynchronizeRegisteredProjectors();
 	TRndCamera::DeleteDeferredCameras();
 	DeleteDeadRenderables();
 	TRndClothMeshInterface::SynchronizeAllForMultithreading();
 	TRndVFX::PrepareAllForRendering();
+
+#ifdef _XBOX
+	TRndTextureProcedureManager::SynchronizeForMultithreading();
+
+
+
+
+
+
+
+	RND_PUSH_TIMER("PreProcessRenderList");
+	TRndScene::PreProcessRenderListsForMultiThreading();
+	RND_POP_TIMER();
+
+	TRndVisualHintManager::Clean();
+	TRndDisplayManager::SynchronizeForMultithreading();
+#else
 	TRndScene::PatchReflectionPlanePointers();
 	ScanManagedTexturesForConsistency();
+#endif
 	++TRndDisplayManager::s_currentFrameCount;
 	if (s_bEnableMovieSynchronization)
 		TRndPlaybackInterface::SynchronizeForMultithreading();
+#ifndef _XBOX
 	TRndMoviePlayer::DecodeNextFrame();
+#endif
 	if (s_bEnableMovieSynchronization)
 		TRndMoviePlayer::SynchronizeAndUpdateMovies();
+#ifndef _XBOX
 	TRndDriver::RenderStates_SetToDefault();
 	TRndProcGeometryAgent::BeginFrame();
 	TRndTextureProcedureManager::BeginFrame();
 	TRndReflectionAgent::BeginFrame();
 	if (!s_bMapUnloading)
 		TRndMoviePlayer::RenderAllCompositeFrames();
+#endif
 	s_bReadyForRendering = true;
 	Mem_PopCategory("UNKNOWN");
 	return true;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -733,23 +733,23 @@ void TRndDeviceManager::SetTimeDeltaMs(float currentTimeDeltaMs) // FUNCTION: SH
 	s_currentTimeSecs = s_currentTimeMs * 0.001f;
 }
 
-
-void TRndDeviceManager::AddEndFrameCallback(void (*pCallback)()) // FUNCTION: SHH 0x11147b00 // STUB: SHH360 0x82964930
+void TRndDeviceManager::AddEndFrameCallback(void (*pCallback)()) // FUNCTION: SHH 0x11147b00 // FUNCTION: SHH360 0x82964930
 {
+#ifdef _XBOX
+	ASSERT(s_numEndFrameCallbacks < RND_MAX_END_FRAME_CALLBACKS);
+	ASSERT(pCallback != NULL);
 
 
-
-
-
-
-
+	for (int i = 0; i < s_numEndFrameCallbacks; ++i)
+		ASSERT(pCallback != s_EndFrameCallbacks[i]);
+#else
 	ASSERT(s_numEndFrameCallbacks < RND_MAX_END_FRAME_CALLBACKS);
 	ASSERT(pCallback != NULL);
 
 	for (int i = 0; i < s_numEndFrameCallbacks; ++i)
-	{
+
 		ASSERT(pCallback != s_EndFrameCallbacks[i]);
-	}
+#endif
 	s_EndFrameCallbacks[s_numEndFrameCallbacks] = pCallback;
 	++s_numEndFrameCallbacks;
 }
@@ -880,24 +880,29 @@ void TRndDeviceManager::OnMapLoad() // FUNCTION: SHH 0x11147ef0 // FUNCTION: SHH
 
 
 
-void TRndDeviceManager::OnMapUnload() // FUNCTION: SHH 0x11147f00 // STUB: SHH360 0x829666c0
+void TRndDeviceManager::OnMapUnload() // FUNCTION: SHH 0x11147f00 // FUNCTION: SHH360 0x829666c0
 {
-
+#ifdef _XBOX
+	s_bDisableRendering = true;
+#else
 	s_bMapUnloading = true;
+#endif
 
 	SyncRenderThreads();
-
-
-
-
 	TRndDecalAgent::OnMapUnload();
 	TRndProcGeometryAgent::OnMapUnload();
 	TRndComponentManager::OnMapUnload();
+#ifdef _XBOX
+	TRndDynamicTextureManager::OnMapUnload();
+#endif
 	TRndPlaybackInterface::OnMapUnload();
 	TRndMoviePlayer::OnMapUnload();
 
-
+#ifdef _XBOX
+	unsigned int i = 0;
+#else
 	int i = 0;
+#endif
 	while (RenderablesPendingDeletion())
 	{
 		BeginFrame();
@@ -911,35 +916,30 @@ void TRndDeviceManager::OnMapUnload() // FUNCTION: SHH 0x11147f00 // STUB: SHH36
 	}
 
 	SyncRenderThreads();
+#ifndef _XBOX
 	TRndTextureProcedureManager::OnMapUnload();
 	TRndDynamicTextureManager::OnMapUnload();
+#endif
 	TRndImmGeometry::OnMapUnload();
 	TRndVolumetric::OnMapUnload();
 	TRndMemory::OnMapUnload();
 	TRndResourceManager::OnMapUnload();
 	TRndClothMeshInterface::OnMapUnload();
+#ifndef _XBOX
 	TRndParticleGeom::OnMapUnload();
 	TFXParticleInstance::OnMapUnload();
+#endif
 
 	s_currentTimeMs = 0.0f;
 	s_currentTimeSecs = 0.0f;
 	s_currentTimeDeltaMs = 0.0f;
 	s_currentTimeDeltaSecs = 0.0f;
 
+#ifdef _XBOX
+	s_bDisableRendering = false;
+#else
 	s_bMapUnloading = false;
-
-
-
-
-
-
-
-
-
-
-
-
-
+#endif
 
 
 
@@ -954,125 +954,125 @@ void TRndDeviceManager::OnMapUnload() // FUNCTION: SHH 0x11147f00 // STUB: SHH36
 }
 
 
-unsigned long XboxRenderThread(void* pData) // FUNCTION: SHH 0x11147ff0 // STUB: SHH360 0x829657e0
+unsigned long XboxRenderThread(void* pData) // FUNCTION: SHH 0x11147ff0 // FUNCTION: SHH360 0x829657e0
 {
+#ifdef _XBOX
+	gpD3DDevice->AcquireThreadOwnership();
+
+
+	g_renderThreadID = Threading_GetCurrentThreadId();
+	TRndDeviceManager::SetRenderThreadID(g_renderThreadID);
+
+	RND_PUSH_TIMER("RenderThreadSynchronize");
+
+	s_pThreadStart->WaitDone();
+	s_pThreadStart->Reset();
+	RND_POP_TIMER();
+
+
+	while (!s_bShuttingDown)
+	{
+		TStatisticsManager::ResetStandard();
+		TTimerManager::Update(-1);
+
+		Mem_PushCategory("UNKNOWN", MEMORYGROUP_RENDERER_SYSTEM);
+		TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_RENDERTHREAD);
+
+
+
+
+		TRndDeviceManager::SetReadyForRendering(true);
+		TRndVisualHintManager::BeginFrame();
+
+
+		TRndDriver::RenderStates_SetToDefault();
+
+
+		TRndProcGeometryAgent::BeginFrame();
+
+
+		TRndTextureProcedureManager::BeginFrame();
+
+
+		TRndReflectionAgent::BeginFrame();
+
+
+		TRndPlatformDriver::FreeOldSurfaces();
+
+		if (!s_bDisableRendering)
+		{
+
+			TRndDisplayManager::BeginRendering();
+
+			TRndProfile::BeginGPUSample("UNKNOWN");
+
+
+			TRndMoviePlayer::RenderAllCompositeFrames();
+
+
+			TRndScene::ExecuteAll();
+
+			TRndProfile::EndGPUSample();
+
+
+			TRndProcGeometryAgent::EndFrame();
+			TRndDisplayManager::EndRendering(NULL, NULL, NULL);
+		}
+		TRndDeviceManager::SetReadyForRendering(false);
+
+
+		TRndVisualHintManager::EndFrame();
+		TRndProfile::OutputStats();
+
+
+
+		TRndDriver::InsertFence();
+
+		TRndStackPool::Clear();
+
+
+		TRndImmGeometry::SwapBuffers();
+
+
+		DeleteDeferredDeadRenderables();
+
+
+		TRndMoviePlayer::DeleteDeferredTextures();
+
+
+
+
+
+
+
+		TTimerManager::PopGroup(TIMERCAT_RENDERTHREAD);
+		Mem_PopCategory("UNKNOWN");
+
+		s_pThreadSync->Set();
+
+		Threading_Sleep(0.0f, false);
+
+		RND_PUSH_TIMER("RenderThreadSynchronize");
+
+		s_pThreadStart->WaitDone();
+		s_pThreadStart->Reset();
+		RND_POP_TIMER();
+	}
+
+
+
+	gpD3DDevice->SetVertexDeclaration(NULL);
+
+	gpD3DDevice->BlockUntilIdle();
+	gpD3DDevice->ReleaseThreadOwnership();
+
+#endif
+
 	s_pThreadSync->Set();
+
 	return 1;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
+
 
 
 

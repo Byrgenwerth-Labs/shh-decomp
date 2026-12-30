@@ -930,19 +930,19 @@ __forceinline unsigned int TRndPlatformDriver::CreateDepthStencil(unsigned int w
 
 
 
+inline void TRndDriver::SetRenderMode(TRndMode renderMode) // FUNCTION: SHH360 0x82947760
+{
+	m_currentRenderMode = renderMode;
 
-
-
-
-
-
-
-
-
-
-
-
-
+	// Only the normal pass draws into the multisampled tiles.
+	if (TRndPlatformDriver::m_bAllowAntiAliasing)
+	{
+		if (renderMode == RND_MODE_NORMAL && !TRndPlatformDriver::m_bTiledRendering)
+		{
+			TRndPlatformDriver::EnableTiling();
+		}
+	}
+}
 
 
 

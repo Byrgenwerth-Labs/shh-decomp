@@ -304,7 +304,7 @@ void TRndTextureProcedureManager::LoadTextureProcedureXMLTemplate(const char* fi
 }
 
 
-void TRndTextureProcedureManager::InstantiateTemplatesForModel(TRndModel* renderable) // FUNCTION: SHH 0x11071560 // STUB: SHH360 0x82886c70
+void TRndTextureProcedureManager::InstantiateTemplatesForModel(TRndModel* renderable) // FUNCTION: SHH 0x11071560 // FUNCTION: SHH360 0x82886c70
 {
 	for (int meshIndex = 0; meshIndex < renderable->GetNumMeshes(); ++meshIndex)
 	{

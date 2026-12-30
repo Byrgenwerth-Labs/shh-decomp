@@ -84,6 +84,9 @@ private:
 	friend struct TRndPlaybackInterface;
 	friend struct TRndMaterial_MoviePlayback;
 	friend struct TRndDeviceManager;
+#ifdef _XBOX
+	friend unsigned long XboxRenderThread(void* pData);
+#endif
 	unsigned int m_playerCommand;
 	char* m_movieFilename;
 	bool m_bOpenFromMemory;

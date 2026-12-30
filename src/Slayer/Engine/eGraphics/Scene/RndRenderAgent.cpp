@@ -10,7 +10,11 @@
 #include "RndScene.h"
 #include <d3d9.h>
 #include "../system/RndDriver.hpp"
+#ifdef _XBOX
+static const char* s_renderPassNames[] =
+#else
 static const char* s_renderPassNames[RND_NUM_RENDERAGENTLISTS] =
+#endif
 {
 	"Render_GPU_ZPP_Opaque",
 	"Render_GPU_ZPP_Transparent",
@@ -21,9 +25,12 @@ static const char* s_renderPassNames[RND_NUM_RENDERAGENTLISTS] =
 	"Render_GPU_Transparent",
 	"Render_GPU_ZPP_Fading",
 	"Render_GPU_Fading",
+#ifndef _XBOX
 	0,
 	0
-};TRndRenderAgent::TRndRenderAgent() // FUNCTION: SHH 0x11127980 // FUNCTION: SHH360 0x82947798
+#endif
+};
+TRndRenderAgent::TRndRenderAgent() // FUNCTION: SHH 0x11127980 // FUNCTION: SHH360 0x82947798
 {
 	InitLists(RND_NUM_RENDERAGENTLISTS, 0, 1);
 	m_bRenderDataExists = false;
@@ -57,12 +64,21 @@ void TRndRenderAgent::SetRenderableInputList(const unsigned int idx, TRndSceneLi
 
 
 
-void TRndRenderAgent::PushRenderingMode(const TRenderHint& listRenderHint, unsigned int zprePassValidityFlag) // FUNCTION: SHH 0x11127ab0 // STUB: SHH360 0x82947888
+void TRndRenderAgent::PushRenderingMode(const TRenderHint& listRenderHint, unsigned int zprePassValidityFlag) // FUNCTION: SHH 0x11127ab0 // FUNCTION: SHH360 0x82947888
 {
 	unsigned int depthWrite = 1;
 	unsigned int colorWrite = D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN |
 		D3DCOLORWRITEENABLE_BLUE | D3DCOLORWRITEENABLE_ALPHA;
 
+#ifdef _XBOX
+	if (listRenderHint.m_mode != RND_MODE_NORMAL)
+	{
+		if (listRenderHint.m_mode != RND_MODE_PC_DEPTH)
+			colorWrite = 0;
+		if (listRenderHint.m_mode == RND_MODE_CONDITIONALPASS)
+			depthWrite = 0;
+	}
+#else
 	if (listRenderHint.m_mode == RND_MODE_ZPREPASS || listRenderHint.m_mode == RND_MODE_ZPREPASS_ALPHA)
 	{
 		if (zprePassValidityFlag)
@@ -84,6 +100,7 @@ void TRndRenderAgent::PushRenderingMode(const TRenderHint& listRenderHint, unsig
 		else
 			colorWrite = 0;
 	}
+#endif
 	TRndDriver::StencilTestEnable_Set((m_executionHintFlags & RND_EXEC_FADING) != 0);
 	TRndDriver::BlendEnable_Set(false);
 	TRndDriver::AlphaTestEnable_Set(false);
@@ -174,8 +191,9 @@ void TRndRenderAgent::PushRenderingMode(const TRenderHint& listRenderHint, unsig
 
 
 
-void TRndRenderAgent::PopRenderingMode(const TRenderHint& listRenderHint, unsigned int zprePassValidityFlag) // FUNCTION: SHH 0x11127c80 // STUB: SHH360 0x82947b50
+void TRndRenderAgent::PopRenderingMode(const TRenderHint& listRenderHint, unsigned int zprePassValidityFlag) // FUNCTION: SHH 0x11127c80 // FUNCTION: SHH360 0x82947b50
 {
+#ifndef _XBOX
 	if (m_pSavedRenderTarget)
 	{
 		TRndFrameBuffer savedRenderTarget(m_pSavedRenderTarget, true);
@@ -183,6 +201,7 @@ void TRndRenderAgent::PopRenderingMode(const TRenderHint& listRenderHint, unsign
 		TRndCameraState::SetViewport(m_cameraViewport, false, m_cameraDepthMin, m_cameraDepthMax);
 		m_pSavedRenderTarget = 0;
 	}
+#endif
 	TRndMaterial::InvalidateLights();
 }
 
@@ -202,7 +221,7 @@ void TRndRenderAgent::PopRenderingMode(const TRenderHint& listRenderHint, unsign
 
 
 
-void TRndRenderAgent::Execute() // FUNCTION: SHH 0x11127d30 // STUB: SHH360 0x82947be0
+void TRndRenderAgent::Execute() // FUNCTION: SHH 0x11127d30 // FUNCTION: SHH360 0x82947be0
 {
 	if (!(m_executionHintFlags & RND_EXEC_ZPREPASS))
 		TRndCameraState::GetCurrent()->ActivateVisualFX(RND_CAMFXPASS_PRE);
@@ -248,7 +267,7 @@ void TRndRenderAgent::Execute() // FUNCTION: SHH 0x11127d30 // STUB: SHH360 0x82
 						zprePassValidityFlag = 0x20000000;
 
 					PushRenderingMode(m_renderHint[index], zprePassValidityFlag);
-
+					// R36: Xbox indexes the nine profile names directly, even for the two transparent fading lists.
 					TRndMode renderMode = m_renderHint[index].m_mode;
 					if (renderMode < 5 || renderMode >= 9)
 						TRndProfile::BeginGPUSample(s_renderPassNames[index]);
@@ -259,6 +278,10 @@ void TRndRenderAgent::Execute() // FUNCTION: SHH 0x11127d30 // STUB: SHH360 0x82
 					while (runner)
 					{
 						TRndSceneLink* pNext = runner->m_pNext;
+#ifdef _XBOX
+						__dcbt(0, pNext ? pNext : runner);
+						__dcbt(0, pNext ? pNext->m_pData : runner->m_pData);
+#endif
 						switch (runner->m_type)
 						{
 						case RND_SCENELINK_LIGHT_BATCH:
@@ -279,20 +302,26 @@ void TRndRenderAgent::Execute() // FUNCTION: SHH 0x11127d30 // STUB: SHH360 0x82
 						case RND_SCENELINK_RENDERABLE:
 							{
 								TRndRenderable* pRenderable = static_cast<TRndRenderable*>(runner->m_pData);
-								if (!zprepass || !(pRenderable->m_stateFlags[0].m_sumFlags & zprePassValidityFlag))
+								if (!zprepass || !(pRenderable->m_stateFlags[RndOutBufferIndex].m_sumFlags & zprePassValidityFlag))
 								{
 									pRenderable->PrepareRender();
 									material->Render(pRenderable);
 								}
 							}
 							break;
+#ifdef _XBOX
+						default:
+#else
 						case RND_SCENELINK_CONDITIONAL_NODE:
+#endif
 							if (bAllowConditionalRendering)
 								TRndDisplayManager::EnableConditionalNode(static_cast<TRndConditionalNode*>(runner->m_pData));
 							break;
+#ifndef _XBOX
 						default:
 							Abort("Unknown renderable, probably corruption!");
 							break;
+#endif
 						}
 						runner = pNext;
 					}

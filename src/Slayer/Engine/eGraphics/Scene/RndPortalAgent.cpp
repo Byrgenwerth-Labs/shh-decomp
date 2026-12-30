@@ -111,7 +111,7 @@ RND_FORCEINLINE bool TRndConvexHull::ComputePlane(const int index, const TVector
 
 	return plane.n.LengthSquared() != 0.0f;
 }
-
+#include "../../../Standard/StdPlatformGuard.h"
 inline void TRndPortalHull::SetName(const char* pName) { m_pName = pName; }
 enum { PORTAL_HULL_HAS_PLANES = 1, PORTAL_HULL_PARALLEL = 8 };
 union TRndIntFloat
@@ -549,7 +549,7 @@ void TRndPortalAgent::FreeCachedSectorLight(TRndSector* pLightSector, bool bRemo
 }
 
 #ifdef _XBOX
-void TRndPortalAgent::GatherLightHulls(TRndLight* pLight, TRndSector* pSector) // STUB: SHH360 0x8293d858 // Link exhaustion assertions are four lines earlier on Xbox.
+void TRndPortalAgent::GatherLightHulls(TRndLight* pLight, TRndSector* pSector) // FUNCTION: SHH360 0x8293d858
 {
 #else
 void TRndPortalAgent::AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight* pLight, TRndSector* pSector) // FUNCTION: SHH 0x1110ea50
@@ -577,24 +577,24 @@ void TRndPortalAgent::AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight*
 	else
 	{
 		TRndPixelLight* pPixLight = (TRndPixelLight*)pLight;
-
 		pFrustum = &pPixLight->GetFrustumHull(false);
 		yProjection = 1.0f;
-
 		pCameraBase = pPixLight;
 	}
-
 	bool bUseSceneManagement = true;
-
 	if (pLight->m_transformability == RND_LIGHT_TRANFORMABILITY_STATIC && pLight->m_objectCache.m_pStaticObjects)
 	{
 		TRndLightObjectCacheElement* pCachedNames = pLight->m_objectCache.m_pStaticObjects;
 		unsigned __int64 lightProcessStamp = pLight->m_objectCache.m_mysProcessStamp;
 		int count = pLight->m_objectCache.m_numStaticObjects;
 		TRndSceneLinkManager* pStaticList = s_linkMgrPool.New();
+#ifdef _XBOX
+		ASSERTMSG(pStaticList, "Out of link memory!");
+#else
+
 
 		ASSERTMSG(pStaticList, "Out of link memory!");
-
+#endif
 		pLight->m_pStaticCache = pStaticList;
 		bUseSceneManagement = false;
 
@@ -603,14 +603,10 @@ void TRndPortalAgent::AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight*
 			TRndSector* pUseSector = 0;
 			unsigned int sectorIdx;
 
-
-
 			for (unsigned int i = 0; i < s_sectorCnt; i++)
 			{
-
 				if (pCachedNames->m_sectorName == s_pSector[i]->GetName() && s_pSector[i]->m_mysProcessStamp == lightProcessStamp)
 				{
-
 
 					if (pLight->m_affectsSector == RND_LIGHT_AFFECTSSECTOR_ONLY_PARENT && s_pSector[i] != pLight->m_pParentSector)
 						break;
@@ -618,13 +614,17 @@ void TRndPortalAgent::AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight*
 					pUseSector = s_pSector[i];
 					sectorIdx = i;
 
-
 					if (!(pUseSector->m_smFlags & 8))
 					{
 						TRndSceneLink* pLink = s_linkPool.New();
 
+#ifdef _XBOX
 						ASSERTMSG(pLink, "Out of link memory!");
+#else
 
+
+						ASSERTMSG(pLink, "Out of link memory!");
+#endif
 
 						pLink->m_pData = pLight;
 						pLink->m_type = RND_SCENELINK_STATIC_LIGHT;
@@ -716,8 +716,6 @@ void TRndPortalAgent::AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight*
 				s_bDrawPortal = false;
 				GatherAntiPortalsAndPortalHulls(pCameraBase, yProjection, bCameraIsSun, 1, bCameraIsSun != false);
 			}
-
-
 			int hullCnt;
 			TRndPortalHull* pHull = GetHullBase(hullCnt);
 
@@ -729,8 +727,6 @@ void TRndPortalAgent::AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight*
 				while (numSectors--)
 				{
 					TRndSector* pLightSector = *ppSector++;
-
-
 					if (pLightSector->m_type != RND_SECTOR_SKYBOX && !(pLightSector->m_smFlags & 8))
 					{
 
@@ -739,28 +735,32 @@ void TRndPortalAgent::AssociateLightWithSectorsAndEnvironmentGeometry(TRndLight*
 							TRndSceneLinkPairManager* pSectorMgr = pLight->m_pSectorCache;
 							TRndSceneLink* pLink = s_linkPool.New();
 
-
 							if (pLight->m_pParentSector && !pLight->m_pStaticCache)
 							{
 								TRndSceneLinkManager* pStaticList = s_linkMgrPool.New();
 
-								ASSERTMSG(pStaticList, "Out of link memory!");
+
+								STD_XBOX_ONLY(ASSERTMSG(pStaticList, "Out of link memory!");)
 
 
 
+								STD_PC_ONLY(ASSERTMSG(pStaticList, "Out of link memory!");)
 								pLight->m_pStaticCache = pStaticList;
 							}
+							STD_XBOX_ONLY(ASSERTMSG(pLink, "Out of link memory!");)
 
-							ASSERTMSG(pLink, "Out of link memory!");
 
 
+							STD_PC_ONLY(ASSERTMSG(pLink, "Out of link memory!");)
 							if (pSectorMgr)
 							{
-
 								TRndSceneLinkPair* pSectorLink = s_linkPairPool.New();
+								STD_XBOX_ONLY(ASSERTMSG(pSectorLink, "Out of link memory!");)
+#ifndef _XBOX
+
 
 								ASSERTMSG(pSectorLink, "Out of link memory!");
-
+#endif
 								pSectorLink->m_pData1 = &pLightSector->m_smStaticLightList;
 								pSectorLink->m_pData2 = pLink;
 
@@ -1189,22 +1189,22 @@ void TRndPortalAgent::CacheSector(TRndSector* pSector, TBoundBox& worldBound) //
 	}
 	else
 	{
-#ifdef _XBOX
-		ASSERTMSG(s_numSkyboxSectors < RND_SKYBOXSECTORS_MAX, "Too many skybox sectors!");
-#else
+
+		STD_XBOX_ONLY(ASSERTMSG(s_numSkyboxSectors < RND_SKYBOXSECTORS_MAX, "Too many skybox sectors!");)
 
 
-		ASSERTMSG(s_numSkyboxSectors < RND_SKYBOXSECTORS_MAX, "Too many skybox sectors!");
-#endif
+
+		STD_PC_ONLY(ASSERTMSG(s_numSkyboxSectors < RND_SKYBOXSECTORS_MAX, "Too many skybox sectors!");)
 		s_pSkyBoxSectors[s_numSkyboxSectors++] = pSector;
 	}
 }
-void TRndPortalAgent::PreCacheStatic() // FUNCTION: SHH 0x11110a40 // STUB: SHH360 0x8293f2e0
-{
+void TRndPortalAgent::PreCacheStatic() { // FUNCTION: SHH 0x11110a40 // FUNCTION: SHH360 0x8293f2e0
+	STD_XBOX_ONLY(RND_PUSH_TIMER("Portal_PreCache");)
+#ifndef _XBOX
 
 
 	RND_PUSH_TIMER("Portal_PreCache");
-
+#endif
 
 
 	if (!s_sectorCacheValid)
@@ -1232,13 +1232,13 @@ void TRndPortalAgent::PreCacheStatic() // FUNCTION: SHH 0x11110a40 // STUB: SHH3
 
 	{
 		TRndRenderable* pRenderable = static_cast<TRndRenderable*>(runner->m_pData);
-
 		TRndRenderableType renderableType = pRenderable->GetRenderableType();
+		STD_XBOX_ONLY(ASSERTMSG(renderableType!=RND_RENDERABLE_MESH, "No Mesh should be added apart from Model this stage!!!\n");)
+		STD_XBOX_ONLY(ASSERTMSG(renderableType!=RND_RENDERABLE_GEOMETRY, "No Geometry should be added apart from Model this stage!!!\n");)
 
 
-
-		ASSERTMSG(renderableType!=RND_RENDERABLE_MESH, "No Mesh should be added apart from Model this stage!!!\n");
-		ASSERTMSG(renderableType!=RND_RENDERABLE_GEOMETRY, "No Geometry should be added apart from Model this stage!!!\n");
+		STD_PC_ONLY(ASSERTMSG(renderableType!=RND_RENDERABLE_MESH, "No Mesh should be added apart from Model this stage!!!\n");)
+		STD_PC_ONLY(ASSERTMSG(renderableType!=RND_RENDERABLE_GEOMETRY, "No Geometry should be added apart from Model this stage!!!\n");)
 
 		if (renderableType == RND_RENDERABLE_WORLD)
 		{
@@ -1287,17 +1287,17 @@ void TRndPortalAgent::PreCacheStatic() // FUNCTION: SHH 0x11110a40 // STUB: SHH3
 
 	GatherLights(centre, radius);
 
+	STD_XBOX_ONLY(RND_POP_TIMER();)
 
 
 
-
-	RND_POP_TIMER();
+	STD_PC_ONLY(RND_POP_TIMER();)
 }
+void TRndPortalAgent::PreCacheDynamic() { STD_XBOX_ONLY(RND_PUSH_TIMER("Portal_PreCache");) // FUNCTION: SHH 0x11111230 // FUNCTION: SHH360 0x8293bed8
 
-void TRndPortalAgent::PreCacheDynamic() // FUNCTION: SHH 0x11111230 // STUB: SHH360 0x8293bed8
-{
 
-	RND_PUSH_TIMER("Portal_PreCache");
+
+	STD_PC_ONLY(RND_PUSH_TIMER("Portal_PreCache");)
 	for (unsigned int i = 0; i < s_sectorCnt; ++i)
 	{
 		TRndSector* pSector = s_pSector[i];
@@ -1316,28 +1316,28 @@ void TRndPortalAgent::PreCacheDynamic() // FUNCTION: SHH 0x11111230 // STUB: SHH
 			}
 		}
 	}
+
+
+
+
+
+
+
+
+
+
+
 	PutObjectsInSectors();
 	s_sectorCacheValid = true;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+	RND_POP_TIMER();
+#else
 
 
 	RND_POP_TIMER();
+#endif
 }
-
 void TRndPortalAgent::ProcessSkyBox() // FUNCTION: SHH 0x11111370 // FUNCTION: SHH360 0x82938920
 {
 	for (unsigned int i = 0; i < s_numSkyboxSectors; i++)
@@ -2087,7 +2087,7 @@ void TRndPortalAgent::GatherVisiblePortalHulls(TRndPortalClone* pPortal, TRndPor
 }
 
 
-void TRndPortalAgent::FilterPortalsWithAntiPortals(TRndPortalHull& ourEyeHull, const TRndPortalCachedEyeData& eyeData) // FUNCTION: SHH 0x111139c0 // STUB: SHH360 0x8293d348
+void TRndPortalAgent::FilterPortalsWithAntiPortals(TRndPortalHull& ourEyeHull, const TRndPortalCachedEyeData& eyeData) // FUNCTION: SHH 0x111139c0 // STUB: SHH360 0x8293d348 // Xbox accumulates the plane normal dot product in a different order.
 {
 	if (!eyeData.m_bCameraIsPointLight)
 	{
@@ -2131,7 +2131,7 @@ void TRndPortalAgent::FilterPortalsWithAntiPortals(TRndPortalHull& ourEyeHull, c
 							const TBoundSphere& bound = pAntiPortal->m_bound;
 							TVector midPoint = eyeData.m_viewMtx * TVector(bound.m_center);
 
-							TRndIntFloat scale(midPoint.z * 4.0 / (bound.GetRadius() * eyeData.m_yScale));
+							TRndIntFloat scale(midPoint.z * TRndScalar(4.0) / (bound.GetRadius() * eyeData.m_yScale));
 
 
 							unsigned int exponent = (scale.m_iVal >> 23) & 0xff;

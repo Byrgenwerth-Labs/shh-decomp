@@ -858,7 +858,7 @@ void TRndGeometry::LoadHackForVertexBufferSkinning() // FUNCTION: SHH 0x11042fc0
 
 
 
-bool TRndGeometry::BlendShapesActive() // FUNCTION: SHH 0x11042fd0 // STUB: SHH360 0x82861158
+bool TRndGeometry::BlendShapesActive() // FUNCTION: SHH 0x11042fd0 // FUNCTION: SHH360 0x82861158
 {
 	if (m_blendShapeData.m_numBlendShapes)
 	{
@@ -873,7 +873,11 @@ bool TRndGeometry::BlendShapesActive() // FUNCTION: SHH 0x11042fd0 // STUB: SHH3
 			lodBlendAmount = m_pParent->m_lodBlendAmount;
 		}
 		bool nonZeroWeights = false;
+#ifdef _XBOX
+		float* modelWeights = m_pTransformParent->m_pTransformParent->m_pBlendShapeData->m_pBlendShapeWeights[RndOutBufferIndex];
+#else
 		float* modelWeights = m_pTransformParent->m_pTransformParent->m_pBlendShapeData->GetBlendShapeWeights();
+#endif
 		if (lodBlendAmount > 0.0001f)
 		{
 			for (unsigned int i = 0; i < m_blendShapeData.m_numBlendShapes; ++i)
@@ -902,10 +906,6 @@ bool TRndGeometry::BlendShapesActive() // FUNCTION: SHH 0x11042fd0 // STUB: SHH3
 	}
 	return false;
 }
-
-
-
-
 
 
 

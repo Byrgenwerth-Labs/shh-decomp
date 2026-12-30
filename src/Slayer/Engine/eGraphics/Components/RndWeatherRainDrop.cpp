@@ -550,19 +550,13 @@ void TRndWeatherRain::OnMapLoad() // FUNCTION: SHH 0x11183e00 // FUNCTION: SHH36
 
 
 }
-
-
 bool TRndWeatherRain::Render() // FUNCTION: SHH 0x11183f60 // FUNCTION: SHH360 0x829a1aa8
 {
 	if (!m_rainDropDiffuseTexture.IsPtrValid() || !m_enable || !m_pParticleMaterial)
 		return false;
 	return true;
-
 }
-
-
-
-bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11183fc0 // STUB: SHH360 0x829a1af8
+bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11183fc0 // FUNCTION: SHH360 0x829a1af8
 {
 	if (!m_rainDropDiffuseTexture.IsPtrValid() || !m_enable || !m_pParticleMaterial)
 		return false;
@@ -577,7 +571,14 @@ bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // F
 	}
 	m_pOcclusionHint->SetGridCenter(cameraMatrix.rl);
 	m_pOcclusionHint->SetBlockableFlags(m_bBlockableByGeometry ? 0xd : 0);
+#ifdef _XBOX
 	RND_PUSH_TIMER("RainTick");
+#else
+
+
+
+	RND_PUSH_TIMER("RainTick");
+#endif
 	m_pParticleMaterial->Enable(true);
 	TRndDisplayManager::RequestBlurredBackBufferBands();
 	const float intensity = g_pRndWeatherMgr->GetIntensity();
@@ -656,17 +657,16 @@ bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // F
 
 
 
-
-
-
-
+#ifdef _XBOX
+	RND_POP_TIMER();
+#else
 
 
 
 	RND_POP_TIMER();
+#endif
 	m_splash.Tick(cameraMatrix, elapsedTime);
 	return true;
-
 
 
 

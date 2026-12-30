@@ -186,7 +186,12 @@ public:
 	static void StencilTestEnable_Pop();
 	static void StencilTestEnable_Set(unsigned int isEnabled); static void PointSpriteEnable_Set(const unsigned int isEnabled);
 	static void ShutDown(); static unsigned int GetNewQueryIndex();
-	static TRndMode GetRenderMode() { return m_currentRenderMode; } static void SetRenderMode(TRndMode mode) { m_currentRenderMode = mode; } static TRndTexture* GetRenderTarget(unsigned int rtIdx); // FUNCTION: SHH360 0x8285eed0 ?GetRenderMode@TRndDriver@@SA?AW4TRndMode@@XZ
+	static TRndMode GetRenderMode() { return m_currentRenderMode; } static TRndTexture* GetRenderTarget(unsigned int rtIdx); // FUNCTION: SHH360 0x8285eed0 ?GetRenderMode@TRndDriver@@SA?AW4TRndMode@@XZ
+#ifdef _XBOX
+	static void SetRenderMode(TRndMode renderMode);
+#else
+	static void SetRenderMode(TRndMode mode) { m_currentRenderMode = mode; }
+#endif
 	static void SetVertexShader(TRndVShader* pShader);
 	static void SetPixelShader(TRndPShader* pShader);
 	static void SetStreamSource(const unsigned char streamNum, TRndVertexBufferResource* pVB, unsigned int offset, unsigned short stride);

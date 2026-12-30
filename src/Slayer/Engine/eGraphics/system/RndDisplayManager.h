@@ -187,7 +187,6 @@ private:
 	static bool s_bIsRendering;
 	TRndDisplayManager();
 	~TRndDisplayManager();
-
 public:
 	static TRndRenderTargetGroup* s_pRenderTargetGroup;
 	static TResource<TRndTexture> m_pWhiteTexture;
@@ -229,6 +228,7 @@ public:
 	static bool s_overrideSamplerFiltering; static unsigned int s_samplerStateMag; static unsigned int s_samplerStateMin; static unsigned int s_samplerStateMip; static float s_samplerMIPLODBias; static unsigned int s_samplerAnisotropy; static TResource<TRndTexture> m_pBlackCubeMap; static TResource<TRndTexture> m_pUpNormalMap; static TResource<TRndTexture> m_pBlackTexture; static TResource<TRndTexture> m_pWaterDebugTexture; static unsigned short s_currentFrameCount;
 	static void RequestBlurredBackBufferBands() { s_bRequestedBlurredBackBufferBands[RndThreadIndex()] = true; } // FUNCTION: SHH360 0x82826338
 #ifdef _XBOX
+	static void RefreshDebugModes() { m_currentDebugRenderMode.Merge(); } // FUNCTION: SHH360 0x829655d8
 	static __forceinline TRndTexture* GetBlurredBackBuffer(unsigned int band) { ASSERT(band < RND_MAX_BLURRED_BACKBUFFER_BANDS); ASSERT(s_bBlurredBandsInitialized); return m_pBlurredBackBufferBands[band]; } // FUNCTION: SHH360 0x828ec940
 	static RND_FORCEINLINE bool WeHaveRequestedBlurredBackBuffer() { return s_bRequestedBlurredBackBufferBands[RndThreadIndex()]; } // FUNCTION: SHH360 0x82969620
 #else

@@ -2173,7 +2173,7 @@ void TFXParticleInstance::FreeDependents() // FUNCTION: SHH 0x11005f10 // FUNCTI
 	FreeParticles();
 }
 
-int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x11005f30 // STUB: SHH360 0x8283d198
+int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x11005f30 // STUB: SHH360 0x8283d198 // The Xbox template assertion precedes the PC one by 22 lines.
 {
 	TFXInstance::Tick(fElapsedTime, tmParent);
 
@@ -2240,53 +2240,41 @@ int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, cons
 		m_maxNumberOfParticlesAllowed = 0;
 	}
 
-
 	if (!m_pParticleGeom)
 	{
 		TResource<TRndMaterial> pMaterial = TRndMaterial_Particle::GetMaterial(RND_MATERIAL_PARTICLE_BILLBOARD, RND_PARTICLE_DEPTH_ENABLED, RND_PARTICLE_BLEND_AVERAGE, RND_PARTICLE_SHADER_NORMAL);
-
 		m_pParticleGeom = TRndParticleGeom::Create(pMaterial, (pTemplate->m_ParticleParams.m_Flags & 0x1000) ? 1 : 0, true);
+#ifdef _XBOX
+		m_pParticleGeom->SetParticleCount(maxParticles);
+#else
 		m_pParticleGeom->GetStream(IMMSTREAM_CONTROL).SetElementCount(static_cast<unsigned short>(maxParticles));
+#endif
 	}
 
-
-
 	m_maxNumberOfParticlesAllowed = maxParticles;
-
 	m_pEmitter->UpdateParentMatrix(tmParent);
-
 	m_fTimeSinceLastCreate += fElapsedTime;
 
 	if (bPositionDirty)
-
 		m_miscFlags |= 2;
 	else
 		m_miscFlags &= ~2;
 
-
 	TFXParticleCommonParams* pCommon = &pTemplate->m_CommonParams;
-
 	for (int i = 0; i < m_nTickIter; i++)
 	{
 		unsigned char aState = UpdateState(fElapsedTime);
 
-
 		pTemplate->m_profile.BeginTick();
-
 
 		m_Age += fElapsedTime;
 		m_NormalizedAge = m_Age / pTemplate->m_CommonParams.m_SystemLifespan;
-
 		if (m_NormalizedAge > 1.0f)
-
 			m_NormalizedAge = 1.0f;
-
 		else if (m_NormalizedAge < 0.0f)
-
 			m_NormalizedAge = 0.0f;
 
 		TFXParticleSim* pSim = pTemplate->m_Simulation;
-
 		while (pSim)
 		{
 			pSim->Tick(fElapsedTime);
@@ -2296,46 +2284,58 @@ int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, cons
 
 		UpdateParticles(fElapsedTime, EPL_Normal, vMovementDiff, vMovementNorm);
 		UpdateParticles(fElapsedTime, EPL_Main, vMovementDiff, vMovementNorm);
-
 		pTemplate->m_profile.EndTick(m_nLivingParticleCount);
 		pTemplate->m_profile.BeginEmit();
 
-
 		int nCreated = 0;
-
 		if (aState == FXACTIVE)
 		{
 			nCreated = CreateParticles(fElapsedTime, tmParent);
 
-
-
 			int nEmitCap = pTemplate->m_Emitter.GetEmitCap();
-
 			if (nEmitCap > 0 && m_TotalParticlesCreated >= nEmitCap && pTemplate->GetEmitter().GetLiveUntilUntrigger() == 0)
-
 				ChangeState(FXDEACTIVATE, 0.0f);
-
-
 		}
 
 		pTemplate->m_profile.EndEmit(nCreated);
-
 	}
 
-	m_nTickIter = 1;
 
+#ifdef _XBOX
+	m_nTickIter = 1;
 
 	int nTotalParticles = m_nLivingParticleCount + m_nNormalLiving;
 
 	if (m_fTimeSinceLastCreate > 5.0f && !nTotalParticles)
-
 		ChangeState(FXDEACTIVATE, 0.0f);
 
 
 	return nTotalParticles;
 }
 
-int TFXParticleInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade, unsigned int groupFlags) // FUNCTION: SHH 0x110068f0 // STUB: SHH360 0x8283b8a0
+int TFXParticleInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade, unsigned int groupFlags) // FUNCTION: SHH360 0x8283b8a0
+{
+	ASSERT(GetTemplate().IsPtrValid());
+
+	TResource<TFXParticleTemplate>& pTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
+	if (m_nRenderedParticleCount < 1 || m_bHidden)
+		return 0;
+
+	pTemplate->m_profile.BeginRender();
+#else
+	m_nTickIter = 1;
+
+	int nTotalParticles = m_nLivingParticleCount + m_nNormalLiving;
+
+	if (m_fTimeSinceLastCreate > 5.0f && !nTotalParticles)
+		ChangeState(FXDEACTIVATE, 0.0f);
+
+
+	return nTotalParticles;
+}
+
+
+int TFXParticleInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade, unsigned int groupFlags) // FUNCTION: SHH 0x110068f0
 {
 	ASSERT(GetTemplate().IsPtrValid());
 	TResource<TFXParticleTemplate>& pTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
@@ -2343,16 +2343,8 @@ int TFXParticleInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObje
 	if (m_nRenderedParticleCount < 1 || m_bHidden)
 		return 0;
 
-
 	pTemplate->m_profile.BeginRender();
-
-
-
-
-
-
-
-
+#endif
 
 	int nParticle = 0;
 
