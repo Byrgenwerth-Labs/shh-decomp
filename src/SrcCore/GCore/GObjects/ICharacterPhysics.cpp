@@ -430,7 +430,7 @@ void ICharacter::Event_PostProxyPhysics(float elapsed, TVector& pos) // FUNCTION
 }
 
 
-void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x105676f0 // STUB: SHH360 0x8256ee28
+void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x105676f0 // FUNCTION: SHH360 0x8256ee28
 {
 
 
@@ -556,21 +556,24 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 		{
 			bHitWall = true;
 			pScriptData->flags |= 2;
-
-			GCORE_PUSH_TIMER("HitWorld");
-			HandleBumpWorld(params, output, bHitWall);
-			GCORE_POP_TIMER();
+			SHV_XBOX_ONLY(GCORE_PUSH_TIMER("HitWorld");)
+			SHV_PC_ONLY(GCORE_PUSH_TIMER("HitWorld");)
+			HandleBumpWorld(params, output, bHitWall); SHV_XBOX_ONLY(GCORE_POP_TIMER();)
+			SHV_PC_ONLY(GCORE_POP_TIMER();)
 		}
 		else if (isGround)
 		{
-
-
-
 			if (pState->IsCurCategory(5))
 			{
+#ifdef _XBOX
+				TVector normal = params.m_normal.Normal();
+				float speed = normal ^ GetVelocity();
+				normal *= speed;
+				pScriptData->pState->pLocals->impactSpeed = normal.Length();
+#else
 				pScriptData->pState->pLocals->impactSpeed = (GetVelocity() | params.m_normal).Length();
+#endif
 			}
-
 			if (m_bFallingDeath)
 			{
 				Health_Change(Health_Get() * -1.0f, false, NULL);
@@ -578,20 +581,18 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 					InstantKill(this);
 				pScriptData->pState->pLocals->impactSpeed = 100000.0f;
 			}
-
 		}
 	}
 	else if (pState->IsCurCategory(5) && params.m_pTouched->IsTypeOf(GETID(IStatic)) && MAbs(params.m_normal.y) >= m_characterParams.fMinSlopeCosine)
 	{
-
-
-
-
+#ifdef _XBOX
+		TVector normal = params.m_normal.Normal();
+		normal *= (normal ^ GetVelocity());
+		pScriptData->pState->pLocals->impactSpeed = normal.Length();
+#else
 		pScriptData->pState->pLocals->impactSpeed = (GetVelocity() | params.m_normal).Length();
+#endif
 	}
-
-
-
 	if (pCharacter)
 	{
 		if ((pScriptData->flags & 0x300) || (pCharacter->pScriptData->flags & 0x300))
@@ -602,12 +603,14 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 				return;
 			}
 		}
-
-
-
-
 		if (!GetInteractiveMesh() && pCharacter->GetInteractiveMesh() && pCharacter->GetInteractiveMesh()->m_pType && pCharacter->GetInteractiveMesh()->m_pType->m_bPushOthersOutOfTheWay)
 		{
+#ifdef _XBOX
+			const float push = 0.5f;
+			TArray<IObject*> collIgnoreList;
+			unsigned int TestPhysicsClass = 0x2e007c;
+			TMatrix4 charWorldMat = Mtx_GetWorld();
+#else
 			const float push = 1.5f;
 			static TArray<IObject*> collIgnoreList;
 			collIgnoreList.Clear();
@@ -618,7 +621,8 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 			TAnimationAPI::Skel_GetBoneTransformInWorldSpace(m_pMesh->GetSkelInst(), 0, charWorldMat);
 			TMatrix4 CharRootTM;
 			TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pCharacter->m_pMesh->GetSkelInst(), 0, CharRootTM);
-			float charBoundHeight = GetPrimaryBoundHeight();
+#endif
+			float charBoundHeight = SHV_XBOX_ONLY(m_fPrimaryBoundHeight) SHV_PC_ONLY(GetPrimaryBoundHeight());
 			float charCylHeight = charBoundHeight * 0.4f;
 			float charCylRadius = GetPrimaryBoundRadius();
 			if (IsGrowingBoundActive())
@@ -629,11 +633,14 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 			// The original names this TCollision "output", shadowing the parameter, and never reads WallDetected/FloorDetected (R36).
 			TCollision output;
 			TCollision outputFloor;
-
+#ifdef _XBOX
+			TVector charDelta = charWorldMat.rz * -push;
+#else
 			TVector charDelta = charWorldMat.rl - CharRootTM.rl;
 			charDelta.y = 0.0f;
 			charDelta.Normalize();
 			charDelta *= push;
+#endif
 			TVector charEndPoint = charStartPoint + charDelta;
 			TVector charEndFloorPoint = charEndPoint;
 			charEndFloorPoint.y -= charCylVertOffset + 5.0f;
@@ -641,7 +648,7 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 			outputFloor.detected = false;
 			bool WallDetected = TGO::TestCollision_CylinderTrace(output, charStartPoint, charEndPoint, charCylRadius, charCylHeight, TestPhysicsClass, NULL, &collIgnoreList);
 			bool FloorDetected = TGO::TestCollision_LineTrace(outputFloor, charEndPoint, charEndFloorPoint, 0.0f, TestPhysicsClass, NULL, &collIgnoreList);
-			if (charDelta.IsNonZero() && !output.detected && outputFloor.detected)
+			if (SHV_PC_ONLY(charDelta.IsNonZero() &&) !output.detected && outputFloor.detected)
 			{
 				charWorldMat.rl += charDelta;
 				Mtx_SetWorldNoInterp(charWorldMat, true);
@@ -650,11 +657,11 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 			{
 				if (IStandard->base.pIF->pDynamicParams && IStandard->base.pIF->pDynamicParams->interactiveMesh)
 				{
-					TRnd3DPrim::Line(TMatrix4::IDENTITY, charStartPoint, charEndPoint, 3.0f, TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f)), false, -1);
-					TRnd3DPrim::Sphere(output.contactPoint, 3.0f, TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f)), 1, 1, true, false, -1);
+					TRnd3DPrim::Line(TMatrix4::IDENTITY, charStartPoint, charEndPoint, 3.0f, SHV_XBOX_ONLY(TRGBA::White()) SHV_PC_ONLY(TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f))), false, -1);
+					TRnd3DPrim::Sphere(output.contactPoint, 3.0f, SHV_XBOX_ONLY(TRGBA::White()) SHV_PC_ONLY(TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f))), 1, 1, true, false, -1);
 				}
-				charDelta = charWorldMat.rz;
-				charDelta *= -push;
+				charDelta = SHV_XBOX_ONLY(charWorldMat.rx) SHV_PC_ONLY(charWorldMat.rz);
+				charDelta *= SHV_XBOX_ONLY(push) SHV_PC_ONLY(-push);
 				charEndPoint = charStartPoint + charDelta;
 				charEndFloorPoint = charEndPoint;
 				charEndFloorPoint.y -= charCylVertOffset + 5.0f;
@@ -662,7 +669,7 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 				outputFloor.detected = false;
 				bool WallDetected = TGO::TestCollision_CylinderTrace(output, charStartPoint, charEndPoint, charCylRadius, charCylHeight, TestPhysicsClass, NULL, &collIgnoreList);
 				bool FloorDetected = TGO::TestCollision_LineTrace(outputFloor, charEndPoint, charEndFloorPoint, 0.0f, TestPhysicsClass, NULL, &collIgnoreList);
-				if (charDelta.IsNonZero() && !output.detected && outputFloor.detected)
+				if (SHV_PC_ONLY(charDelta.IsNonZero() &&) !output.detected && outputFloor.detected)
 				{
 					charWorldMat.rl += charDelta;
 					Mtx_SetWorldNoInterp(charWorldMat, true);
@@ -671,11 +678,11 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 				{
 					if (IStandard->base.pIF->pDynamicParams && IStandard->base.pIF->pDynamicParams->interactiveMesh)
 					{
-						TRnd3DPrim::Line(TMatrix4::IDENTITY, charStartPoint, charEndPoint, 3.0f, TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f)), false, -1);
-						TRnd3DPrim::Sphere(output.contactPoint, 3.0f, TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f)), 1, 1, true, false, -1);
+						TRnd3DPrim::Line(TMatrix4::IDENTITY, charStartPoint, charEndPoint, 3.0f, SHV_XBOX_ONLY(TRGBA::White()) SHV_PC_ONLY(TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f))), false, -1);
+						TRnd3DPrim::Sphere(output.contactPoint, 3.0f, SHV_XBOX_ONLY(TRGBA::White()) SHV_PC_ONLY(TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f))), 1, 1, true, false, -1);
 					}
 					charDelta = charWorldMat.rx;
-					charDelta *= push;
+					charDelta *= SHV_XBOX_ONLY(-push) SHV_PC_ONLY(push);
 					charEndPoint = charStartPoint + charDelta;
 					charEndFloorPoint = charEndPoint;
 					charEndFloorPoint.y -= charCylVertOffset + 5.0f;
@@ -683,7 +690,7 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 					outputFloor.detected = false;
 					bool WallDetected = TGO::TestCollision_CylinderTrace(output, charStartPoint, charEndPoint, charCylRadius, charCylHeight, TestPhysicsClass, NULL, &collIgnoreList);
 					bool FloorDetected = TGO::TestCollision_LineTrace(outputFloor, charEndPoint, charEndFloorPoint, 0.0f, TestPhysicsClass, NULL, &collIgnoreList);
-					if (charDelta.IsNonZero() && !output.detected && outputFloor.detected)
+					if (SHV_PC_ONLY(charDelta.IsNonZero() &&) !output.detected && outputFloor.detected)
 					{
 						charWorldMat.rl += charDelta;
 						Mtx_SetWorldNoInterp(charWorldMat, true);
@@ -692,11 +699,11 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 					{
 						if (IStandard->base.pIF->pDynamicParams && IStandard->base.pIF->pDynamicParams->interactiveMesh)
 						{
-							TRnd3DPrim::Line(TMatrix4::IDENTITY, charStartPoint, charEndPoint, 3.0f, TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f)), false, -1);
-							TRnd3DPrim::Sphere(output.contactPoint, 3.0f, TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f)), 1, 1, true, false, -1);
+							TRnd3DPrim::Line(TMatrix4::IDENTITY, charStartPoint, charEndPoint, 3.0f, SHV_XBOX_ONLY(TRGBA::White()) SHV_PC_ONLY(TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f))), false, -1);
+							TRnd3DPrim::Sphere(output.contactPoint, 3.0f, SHV_XBOX_ONLY(TRGBA::White()) SHV_PC_ONLY(TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f))), 1, 1, true, false, -1);
 						}
-						charDelta = charWorldMat.rx;
-						charDelta *= -push;
+						charDelta = SHV_XBOX_ONLY(charWorldMat.rz) SHV_PC_ONLY(charWorldMat.rx);
+						charDelta *= SHV_XBOX_ONLY(push) SHV_PC_ONLY(-push);
 						charEndPoint = charStartPoint + charDelta;
 						charEndFloorPoint = charEndPoint;
 						charEndFloorPoint.y -= charCylVertOffset + 5.0f;
@@ -704,48 +711,46 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 						outputFloor.detected = false;
 						bool WallDetected = TGO::TestCollision_CylinderTrace(output, charStartPoint, charEndPoint, charCylRadius, charCylHeight, TestPhysicsClass, NULL, &collIgnoreList);
 						bool FloorDetected = TGO::TestCollision_LineTrace(outputFloor, charEndPoint, charEndFloorPoint, 0.0f, TestPhysicsClass, NULL, &collIgnoreList);
-						if (charDelta.IsNonZero() && !output.detected && outputFloor.detected)
+						if (SHV_PC_ONLY(charDelta.IsNonZero() &&) !output.detected && outputFloor.detected)
 						{
 							charWorldMat.rl += charDelta;
 							Mtx_SetWorldNoInterp(charWorldMat, true);
 						}
 						else
+#ifdef _XBOX
+						{
+							if (IStandard->base.pIF->pDynamicParams && IStandard->base.pIF->pDynamicParams->interactiveMesh)
+							{
+								TRnd3DPrim::Line(TMatrix4::IDENTITY, charStartPoint, charEndPoint, 3.0f, TRGBA::White(), false, -1);
+								TRnd3DPrim::Sphere(output.contactPoint, 3.0f, TRGBA::White(), 1, 1, true, false, -1);
+							}
+							TMatrix4 CharRootTM;
+							int boneIndex = TAnimationAPI::Skel_GetBoneIndex(pCharacter->m_pMesh->GetSkelInst(), TIDStringLiteral("bind_root"));
+							if (boneIndex < 0)
+								boneIndex = TAnimationAPI::Skel_GetBoneIndex(pCharacter->m_pMesh->GetSkelInst(), TIDStringLiteral("bind_base"));
+							if (boneIndex < 0)
+								CharRootTM = Mtx_GetWorld();
+							else
+							{
+								TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pCharacter->m_pMesh->GetSkelInst(), boneIndex, CharRootTM);
+								ASSERT(CharRootTM.ValidNumbers());
+							}
+							TVector away;
+							away = charWorldMat.rl - CharRootTM.rl;
+							away.y = 0.0f;
+							away.Normalize();
+							away *= push;
+							charWorldMat.rl += away;
+							Mtx_SetWorldNoInterp(charWorldMat, true);
+						}
+#else
 							pCharacter->Phys_SetCharacterCollisions(false);
+#endif
 					}
 				}
 			}
 		}
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }
 
@@ -787,11 +792,6 @@ void ICharacter::Event_BumpObject(const TEventParams_Bump& params, TEventOutput_
 		if (TGO::Object_Damage(params.m_pTouched, damage))
 			output.m_ignoreCollision = true;
 	}
-
-
-
-
-
 
 
 

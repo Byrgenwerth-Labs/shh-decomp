@@ -79,8 +79,9 @@ void ITriggerAIGoalEnabled::SlayEd_Init() // FUNCTION: SHH 0x10e35930
 }
 
 
-void ITriggerAIGoalEnabled::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e35950
+void ITriggerAIGoalEnabled::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e35950 // FUNCTION: SHH360 0x82b30df8
 {
+#ifndef _XBOX
 	Parent::SlayEd_QueryDrawInfo(dList);
 	for (unsigned int i = 0, nCharacters = m_dCharacters.Length(); i < nCharacters; i++)
 	{
@@ -91,8 +92,7 @@ void ITriggerAIGoalEnabled::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dLis
 
 
 
-
-
+#endif
 }
 
 void ITriggerAIGoalEnabled::TGoalSwitch::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e35b30 // FUNCTION: SHH360 0x82b30e00

@@ -266,18 +266,18 @@ void TCharEvent_Sequence::OnExit(TCharEventManager* pParent) // FUNCTION: SHH 0x
 
 inline TCharEvent_TickEvent* TCharTickEventController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10727830 // FUNCTION: SHH360 0x826a0bc8
 {
-	if (StrICmp(name, "CharEvent_AINotifySound") == 0) { TCharEvent_AINotifySound* p = new TCharEvent_AINotifySound; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_PlaySound") == 0) { TCharEvent_PlaySound* p = new TCharEvent_PlaySound; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_StopSound") == 0) { TCharEvent_StopSound* p = new TCharEvent_StopSound; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_Footstep") == 0) { TCharEvent_Footstep* p = new TCharEvent_Footstep; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_StopFootstep") == 0) { TCharEvent_StopFootstep* p = new TCharEvent_StopFootstep; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_TriggerFX") == 0) { TCharEvent_TriggerFX* p = new TCharEvent_TriggerFX; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_ExecuteScript") == 0) { TCharEvent_ExecuteScript* p = new TCharEvent_ExecuteScript; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_ItemCollision") == 0) { TCharEvent_ItemCollision* p = new TCharEvent_ItemCollision; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_ChangeVelocity") == 0) { TCharEvent_ChangeVelocity* p = new TCharEvent_ChangeVelocity; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_ChangeHealth") == 0) { TCharEvent_ChangeHealth* p = new TCharEvent_ChangeHealth; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_SetAnimSpeed") == 0) { TCharEvent_SetAnimSpeed* p = new TCharEvent_SetAnimSpeed; p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "CharEvent_AICounterOffer") == 0) { TCharEvent_AICounterOffer* p = new TCharEvent_AICounterOffer; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_AINotifySound)) == 0) { TCharEvent_AINotifySound* p = new TCharEvent_AINotifySound; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_PlaySound)) == 0) { TCharEvent_PlaySound* p = new TCharEvent_PlaySound; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_StopSound)) == 0) { TCharEvent_StopSound* p = new TCharEvent_StopSound; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_Footstep)) == 0) { TCharEvent_Footstep* p = new TCharEvent_Footstep; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_StopFootstep)) == 0) { TCharEvent_StopFootstep* p = new TCharEvent_StopFootstep; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_TriggerFX)) == 0) { TCharEvent_TriggerFX* p = new TCharEvent_TriggerFX; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_ExecuteScript)) == 0) { TCharEvent_ExecuteScript* p = new TCharEvent_ExecuteScript; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_ItemCollision)) == 0) { TCharEvent_ItemCollision* p = new TCharEvent_ItemCollision; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_ChangeVelocity)) == 0) { TCharEvent_ChangeVelocity* p = new TCharEvent_ChangeVelocity; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_ChangeHealth)) == 0) { TCharEvent_ChangeHealth* p = new TCharEvent_ChangeHealth; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_SetAnimSpeed)) == 0) { TCharEvent_SetAnimSpeed* p = new TCharEvent_SetAnimSpeed; p->XML_Serialize(f); return p; }
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_AICounterOffer)) == 0) { TCharEvent_AICounterOffer* p = new TCharEvent_AICounterOffer; p->XML_Serialize(f); return p; }
 	return 0;
 }
 

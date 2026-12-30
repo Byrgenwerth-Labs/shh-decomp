@@ -214,16 +214,16 @@ void IObjectDeleter::ApplyTrigger(IObject* pObject) // FUNCTION: SHH 0x104d3810 
 
 
 
-void IObjectDeleter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104d3e60
+void IObjectDeleter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104d3e60 // FUNCTION: SHH360 0x825044b8
 {
+#ifndef _XBOX
 	for (int i = 0, count = m_aObjectList.Length(); i < count; i++)
 		dList.Add(new TInstRenderDataLink(this, m_aObjectList[i], TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
-
 	for (int i = 0; i < m_dpDeleteAssociatedObjects.Length(); i++)
 		dList.Add(new TInstRenderDataLink(this, m_dpDeleteAssociatedObjects[i], TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
-
 	dList.Add(new TInstRenderDataSprite("ObjectDeleter", 32.0f));
 	Parent::SlayEd_QueryDrawInfo(dList);
+#endif
 }
 
 

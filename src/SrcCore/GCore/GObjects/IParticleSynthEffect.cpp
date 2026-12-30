@@ -351,8 +351,9 @@ void IParticleSynthEffect::UnTrigger() // FUNCTION: SHH 0x1073ea30 // FUNCTION: 
 	}
 }
 
-void IParticleSynthEffect::SlayEd_Init() // FUNCTION: SHH 0x1073eaa0
+void IParticleSynthEffect::SlayEd_Init() // FUNCTION: SHH 0x1073eaa0 // FUNCTION: SHH360 0x826b0880
 {
+#ifndef _XBOX
 	m_GroupInstance.Clear();
 	m_loaded = false;
 	if (m_fxDataController.GetTrait() == TFXDataController::FX_File)
@@ -367,46 +368,46 @@ void IParticleSynthEffect::SlayEd_Init() // FUNCTION: SHH 0x1073eaa0
 		IFXHandleManager::GetSingleton();
 		m_GroupInstance.SetGroupName(TString("Effects\\%s", IFXHandleManager::GetStringTable()->GetGroupFilePath(key)));
 	}
-
 	if (!m_GroupInstance.GetGroupName().IsEmpty())
 	{
 		IFXGroup::SlayEd_Init();
 		SendEvent(TFXEvent(PEM_CREATION));
 		m_loaded = true;
 	}
-
 	mSound.Init();
 	mSound.LinkToObject(GetID());
+#endif
 }
-
-int IParticleSynthEffect::SlayEd_Tick(float elapsed) // FUNCTION: SHH 0x1073ece0
+int IParticleSynthEffect::SlayEd_Tick(float elapsed) // FUNCTION: SHH 0x1073ece0 // FUNCTION: SHH360 0x826b0888
 {
+#ifndef _XBOX
 	if (m_loaded)
 	{
 		SetAbsPosition(Mtx_GetWorld());
 		IFXGroup::SlayEd_Tick(elapsed);
 	}
-
 	if (m_updateDraw)
 	{
 		m_updateDraw = false;
 		return 2;
 	}
+#endif
 	return 0;
 }
-
-void IParticleSynthEffect::SlayEd_Select(bool selected) // FUNCTION: SHH 0x1073ed40
+void IParticleSynthEffect::SlayEd_Select(bool selected) // FUNCTION: SHH 0x1073ed40 // FUNCTION: SHH360 0x826b0890
 {
+#ifndef _XBOX
 	m_updateDraw = true;
 	m_selected = selected;
 	if (m_loaded && selected)
 	{
 		SendEvent(TFXEvent(PEM_CREATION));
 	}
+#endif
 }
-
-void IParticleSynthEffect::SlayEd_Trigger() // FUNCTION: SHH 0x1073eda0
+void IParticleSynthEffect::SlayEd_Trigger() // FUNCTION: SHH 0x1073eda0 // FUNCTION: SHH360 0x826b0898
 {
+#ifndef _XBOX
 	if (m_loaded)
 	{
 		if (m_triggered)
@@ -421,10 +422,11 @@ void IParticleSynthEffect::SlayEd_Trigger() // FUNCTION: SHH 0x1073eda0
 			m_triggered = true;
 		}
 	}
+#endif
 }
-
-void IParticleSynthEffect::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1073ee30
+void IParticleSynthEffect::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1073ee30 // FUNCTION: SHH360 0x826b08a0
 {
+#ifndef _XBOX
 	TParticleSynthSlayerInterface::SetInstanceAttributes(&m_instanceAttributes);
 	dList.Add(new TInstRenderDataSprite("Particle", 32.0f));
 	dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_all));
@@ -436,8 +438,8 @@ void IParticleSynthEffect::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList)
 		IFXGroup::SlayEd_QueryDrawInfo(dList);
 	}
 	mSound.SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
 void IParticleSynthEffect::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x1073f2a0 // FUNCTION: SHH360 0x826b08a8
 {
 	IFXGroup::Mtx_SetWorld(input, bUpdateRigidBodies);

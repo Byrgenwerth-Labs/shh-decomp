@@ -70,18 +70,18 @@ void TWaterProcess::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10
 	pScriptDef->Prop_AddInstPtr("Water surface", pWaterSurface, 0)->SetHelpText("This should be a brush, and if it is a water brush it will receive splash events");
 	pScriptDef->Prop_AddInstPtr("NPC teleport", pNPCTeleport, 0);
 	pScriptDef->Prop_AddBool("Destroys npcs?", m_destroyNPCs, 0);
-}void TWaterProcess::SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1037e780
+}
+void TWaterProcess::SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1037e780 // FUNCTION: SHH360 0x824225d0
 {
+#ifndef _XBOX
 	if (pSafeExit)
 		dList.Add(new TInstRenderDataLink(pObject, pSafeExit, TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
 	if (pWaterSurface)
 		dList.Add(new TInstRenderDataLink(pObject, pWaterSurface, TRGB(0.0f, 0.0f, 1.0f), true, 1.0f, false));
 	if (pNPCTeleport)
 		dList.Add(new TInstRenderDataLink(pObject, pNPCTeleport, TRGB(0.0f, 1.0f, 0.0f), true, 1.0f, false));
+#endif
 }
-
-
-
 
 void TWaterProcess::ProcessEntry(IObject* pObject, int indexSector, const ISectorInfo* pOldSector) // FUNCTION: SHH 0x1037eba0 // FUNCTION: SHH360 0x82423888
 {
@@ -180,14 +180,14 @@ bool ISectorInfo::Init() // FUNCTION: SHH 0x1037f070 // FUNCTION: SHH360 0x82422
 void ISectorInfo::Trigger() // FUNCTION: SHH 0x1037f0a0 // FUNCTION: SHH360 0x82422668
 {
 	Parent::Trigger();
-}void ISectorInfo::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1037f0c0
+}
+void ISectorInfo::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1037f0c0 // FUNCTION: SHH360 0x82422670
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("SectorInfo", 32.0f));
 	dList.Add(new TInstRenderDataLink(this, m_tieToStreamGroup, TRGB(0.5f, 1.0f, 1.0f), true, 1.0f, false));
+#endif
 }
-
-
-
 
 bool ISectorInfo::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x1037f2e0 // FUNCTION: SHH360 0x82423940
 {

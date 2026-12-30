@@ -300,9 +300,9 @@ bool IInvestigationFocusState_Place::SerializePersistentData(TArchive& aArchive)
 	return !aArchive.errorMessage;
 }
 
-#ifndef _XBOX
-void IInvestigationFocusState_Place::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e6c8b0
+void IInvestigationFocusState_Place::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e6c8b0 // FUNCTION: SHH360 0x82b58cf0
 {
+#ifndef _XBOX
 	if (m_pAttachTo.GetPtr())
 	{
 		dList.Add(new TInstRenderDataLink(m_pFP, m_pAttachTo, TRGB(0.0f, 1.0f, 0.0f), true, 1.0f, false));
@@ -338,8 +338,8 @@ void IInvestigationFocusState_Place::SlayEd_QueryDrawInfo(TArray<TInstRenderData
 		unk2C.Clear();
 		unk2C.Add(TIDStringLiteral("[not attached]"));
 	}
-}
 #endif
+}
 
 
 

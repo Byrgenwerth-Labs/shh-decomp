@@ -10472,8 +10472,6 @@ void IInteractiveMesh::Interruption(float elapsed) // FUNCTION: SHH 0x103be9b0 /
 		TickState(0.0f);
 	}
 }
-
-
 void IInteractiveMesh::FinishSuccess() // FUNCTION: SHH 0x103beee0 // FUNCTION: SHH360 0x82482088
 {
 	ICharacter* pCharacter = (ICharacter*)TGO::GetObject(m_characterID, false);
@@ -10529,7 +10527,11 @@ void IInteractiveMesh::FinishSuccess() // FUNCTION: SHH 0x103beee0 // FUNCTION: 
 	{
 		pCharacter->SetRigidBodiesKeyframed(false);
 		pCharacter->EnableAllIK(true);
+#ifdef _XBOX
+		if (!pCharacter->IsPlayingCinematic())
+#else
 		if (!pCharacter->PlayingCinematic())
+#endif
 			pCharacter->EnableFootIK(true);
 	}
 	if (m_pScriptOverride)
@@ -10562,8 +10564,6 @@ void IInteractiveMesh::FinishSuccess() // FUNCTION: SHH 0x103beee0 // FUNCTION: 
 			SendTrigger(m_pNextIMS, false);
 	}
 }
-
-
 void IInteractiveMesh::HandleRequirements() // FUNCTION: SHH 0x103bf4b0 // FUNCTION: SHH360 0x8245b088
 {
 	if (!m_bHasBeenInterrupted)

@@ -103,15 +103,15 @@ void ITeleportTarget::Prop_Serialize() // FUNCTION: SHH 0x103811d0 // FUNCTION: 
 	GetClassScriptDef()->Prop_AddBool("Snap To Ground?", m_bSnapToGround, 0)->SetHelpText("Should the teleport location be snapped to the ground.");
 	GetClassScriptDef()->Prop_AddBool("Reset Sequence?", m_bResetSequence, 0)->SetHelpText("Should the character's sequence be reset to their default idle as soon as they teleport.");
 }
-void ITeleportTarget::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x103812c0
+void ITeleportTarget::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x103812c0 // FUNCTION: SHH360 0x82423d00
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("Teleporter", 32.0f));
 	dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));
 	dList.Add(new TInstRenderDataLink(this, m_pCharacter, TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
 	Parent::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 
 ICharacter* ITeleportTarget::GetCharacter() const // FUNCTION: SHH 0x103816a0 // STUB: SHH360 0x82424700
 {

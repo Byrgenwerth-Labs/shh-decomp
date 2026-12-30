@@ -384,8 +384,9 @@ void ITriggerSequence::Trigger() // FUNCTION: SHH 0x104f78e0 // Verify the warni
 	PickNextSequence();
 }
 
-void ITriggerSequence::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104f79d0
+void ITriggerSequence::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104f79d0 // FUNCTION: SHH360 0x8251a968
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("AnimChanger", 32.0f));
 	if (m_pCharacter.GetPtr())
 		dList.Add(new TInstRenderDataLink(this, m_pCharacter, TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
@@ -401,9 +402,8 @@ void ITriggerSequence::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) //
 	for (int i = 0; i < m_dAnimations.Length(); i++)
 		m_dAnimations.At(i).m_controller.Update();
 	Parent::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 
 
 

@@ -547,42 +547,38 @@ float TCommit_GrappleFollow::CalcDefenderDeltaY(float origDelta) const // FUNCTI
 	}
 	return origDelta;
 }
-
 void TCommit_GrappleFollow::SetDriver(ICharacter* driver) // FUNCTION: SHH 0x106e7270 // FUNCTION: SHH360 0x82670e80
 {
 	m_driver = driver->GetID();
 }
-
-void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) // FUNCTION: SHH 0x106e72a0 // STUB: SHH360 0x82671da8
+void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) // FUNCTION: SHH 0x106e72a0 // FUNCTION: SHH360 0x82671da8
 {
 	if (m_bDisableForThisFrameOnly)
 	{
 		m_bDisableForThisFrameOnly = false;
 		return;
 	}
-
 	ICharacter* pReactor = pCharacter;
 	ICharacter* pDriver = GetDriver();
 	if (!pReactor || !pDriver)
 		return;
-
 	if (pReactor->pState->IsCurCategory(0x10) && m_grappleBone != -1)
 	{
 		TMatrix4 reactorOriginTM;
 		TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pReactor->m_pMesh->GetSkelInst(), 0, reactorOriginTM);
-		ASSERT(reactorOriginTM.ValidNumbers());
-
+		SHV_XBOX_ONLY(ASSERT(reactorOriginTM.ValidNumbers());)
 		TMatrix4 driverGrappleTM;
-		TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pDriver->m_pMesh->GetSkelInst(), m_grappleBone, driverGrappleTM);
-		ASSERT(driverGrappleTM.ValidNumbers());
-
 		TMatrix4 driverOriginTM;
-		TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pDriver->m_pMesh->GetSkelInst(), 0, driverOriginTM);
-		ASSERT(driverOriginTM.ValidNumbers());
+		SHV_XBOX_ONLY(TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pDriver->m_pMesh->GetSkelInst(), m_grappleBone, driverGrappleTM);)
+		SHV_PC_ONLY(ASSERT(reactorOriginTM.ValidNumbers());) SHV_XBOX_ONLY(ASSERT(driverGrappleTM.ValidNumbers());)
+		SHV_PC_ONLY(TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pDriver->m_pMesh->GetSkelInst(), m_grappleBone, driverGrappleTM);)
+
+		SHV_XBOX_ONLY(TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pDriver->m_pMesh->GetSkelInst(), 0, driverOriginTM);)
+		SHV_PC_ONLY(ASSERT(driverGrappleTM.ValidNumbers());) SHV_XBOX_ONLY(ASSERT(driverOriginTM.ValidNumbers());)
+		SHV_PC_ONLY(TAnimationAPI::Skel_GetBoneTransformInWorldSpace(pDriver->m_pMesh->GetSkelInst(), 0, driverOriginTM);)
 
 
-
-
+		SHV_PC_ONLY(ASSERT(driverOriginTM.ValidNumbers());)
 
 		driverGrappleTM.rz.y = 0.0f;
 		driverGrappleTM.rz.Normalize();
@@ -595,11 +591,15 @@ void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) 
 
 		TMatrix4 reactorWorldTM = driverGrappleTM;
 		reactorWorldTM.rl = pReactor->Mtx_GetPosition();
+#ifdef _XBOX
+		ASSERT(reactorWorldTM.ValidNumbers());
+#else
+
 
 		ASSERT(reactorWorldTM.ValidNumbers());
+#endif
 		unsigned int TestPhysicsClass = 0x2e007c;
 		TestPhysicsClass &= ~((1 << PHYSICS_CLASS_PLAYER) | (1 << PHYSICS_CLASS_AI) | (1 << PHYSICS_CLASS_PLAYER_ONLY) | (1 << PHYSICS_CLASS_AI_ONLY));
-
 		float reactorBoundHeight = pReactor->GetPrimaryBoundHeight();
 		float reactorCylHeight = reactorBoundHeight * 0.4f;
 		float reactorCylRadius = pReactor->GetPrimaryBoundRadius();
@@ -610,24 +610,17 @@ void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) 
 		reactorStartPoint.y += reactorCylVertOffset;
 		TVector reactorEndPoint = reactorStartPoint + reactorDelta;
 
-
-
 		m_debugReactorStart = reactorStartPoint;
 		m_debugReactorEnd = reactorEndPoint;
 
-
-
 		TArray<IObject*> collIgnoreList;
 		collIgnoreList.Add(pReactor);
-		collIgnoreList.Add(pReactor->pCapsules);
+		SHV_PC_ONLY(collIgnoreList.Add(pReactor->pCapsules);)
 		collIgnoreList.Add(pDriver);
-		collIgnoreList.Add(pDriver->pCapsules);
+		SHV_PC_ONLY(collIgnoreList.Add(pDriver->pCapsules);)
 
 		TCollision output;
-
 		m_bDebugReactorCollided = false;
-
-
 
 		output.detected = false;
 		bool test = TGO::TestCollision_CylinderTrace(output, reactorStartPoint, reactorEndPoint, reactorCylRadius, reactorCylHeight, TestPhysicsClass, NULL, &collIgnoreList);
@@ -639,17 +632,16 @@ void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) 
 				if (reactorWorldTM.rl.y < m_minimumY)
 					reactorWorldTM.rl.y = m_minimumY;
 			}
-			if (pReactor->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0) reactorWorldTM.rl.y = -538.381f;
+#ifndef _XBOX
+			if (pReactor->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0)
+				reactorWorldTM.rl.y = -538.381f;
+#endif
 			pReactor->Mtx_SetWorldNoInterp(reactorWorldTM, true);
-
 		}
 		else
 		{
-
 			m_bDebugReactorCollided = true;
 			m_debugReactorContactPoint = output.contactPoint;
-
-
 
 			output.t = MClamp(output.t, 0.0f, 1.0f);
 			TVector reacatorMost = reactorDelta * output.t * 0.99f;
@@ -660,7 +652,10 @@ void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) 
 				if (reactorWorldTM.rl.y < m_minimumY)
 					reactorWorldTM.rl.y = m_minimumY;
 			}
-			if (pReactor->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0) reactorWorldTM.rl.y = -538.381f;
+#ifndef _XBOX
+			if (pReactor->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0)
+				reactorWorldTM.rl.y = -538.381f;
+#endif
 			pReactor->Mtx_SetWorldNoInterp(reactorWorldTM, true);
 
 			if (!m_bDontAllowAttakerMovement)
@@ -688,14 +683,15 @@ void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) 
 				m_debugAttackerStart = driverStartPoint;
 				m_debugAttackerEnd = driverEndPoint;
 
-
-
 				output.detected = false;
 				bool test2 = TGO::TestCollision_CylinderTrace(output, driverStartPoint, driverEndPoint, driverCylRadius, driverCylHeight, TestPhysicsClass, NULL, &collIgnoreList);
 				if (!output.detected)
 				{
 					driverOriginTM.rl += newreactorDelta;
-					if (pDriver->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0) reactorWorldTM.rl.y = -538.381f;
+#ifndef _XBOX
+					if (pDriver->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0)
+						reactorWorldTM.rl.y = -538.381f;
+#endif
 					pDriver->Mtx_SetWorldNoInterp(driverOriginTM, true);
 				}
 				else
@@ -703,8 +699,6 @@ void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) 
 
 					m_bDebugAttackerCollided = true;
 					m_debugAttackerContactPoint = output.contactPoint;
-
-
 
 					TVector PlaneNormal = driverEndPoint - driverStartPoint;
 					PlaneNormal.Normalize();
@@ -714,7 +708,10 @@ void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) 
 					if (dist < 0.0f && dot > 0.0f)
 					{
 						driverOriginTM.rl += newreactorDelta;
-						if (pDriver->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0) reactorWorldTM.rl.y = -538.381f;
+#ifndef _XBOX
+						if (pDriver->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0)
+							reactorWorldTM.rl.y = -538.381f;
+#endif
 						pDriver->Mtx_SetWorldNoInterp(driverOriginTM, true);
 					}
 					else
@@ -722,7 +719,10 @@ void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) 
 						output.t = MClamp(output.t, 0.0f, 1.0f);
 						TVector driverMost = newreactorDelta * output.t * 0.99f;
 						driverOriginTM.rl += driverMost;
-						if (pDriver->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0) reactorWorldTM.rl.y = -538.381f;
+#ifndef _XBOX
+						if (pDriver->id == 8080 && StrICmp(pReactor->m_script->GetScriptName(), "BloodBoss") == 0)
+							reactorWorldTM.rl.y = -538.381f;
+#endif
 						pDriver->Mtx_SetWorldNoInterp(driverOriginTM, true);
 					}
 				}

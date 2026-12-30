@@ -5,6 +5,7 @@
 #endif
 #include "StdDynArray.hpp"
 #include "IWeapon.h"
+#include "StdPlatformGuard.h"
 #include "InstanceManager.h"
 #include "WpnComShoot.h"
 #include "StdSequenceOptimizers.hpp"
@@ -53,41 +54,40 @@ struct TWeaponComponentController
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.h"
 TWeaponComponentBase* TWeaponComponentController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10438270 // FUNCTION: SHH360 0x824a0200
 {
-	if (StrICmp(name, "WeaponComponentBase") == 0) { TWeaponComponentBase* p = new TWeaponComponentBase(); p->XML_Serialize(f); return p; }
+	if (StrICmp(name, STD_XBOX_ONLY(TWeaponComponentBase::XML_GetName()) STD_PC_ONLY("WeaponComponentBase")) == 0) { TWeaponComponentBase* p = new TWeaponComponentBase(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Melee") == 0) { TWeaponComponentMelee* p = new TWeaponComponentMelee(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Equip") == 0) { TWeaponComponentEquip* p = new TWeaponComponentEquip(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Pickup") == 0) { TWeaponComponentPickup* p = new TWeaponComponentPickup(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Pack") == 0) { TWeaponComponentPack* p = new TWeaponComponentPack(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Ammo") == 0) { TWeaponComponentAmmo* p = new TWeaponComponentAmmo(); p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "AmmoPool") == 0) { TWeaponComponentAmmoPool* p = new TWeaponComponentAmmoPool(); p->XML_Serialize(f); return p; }
+	if (StrICmp(name, STD_XBOX_ONLY(TWeaponComponentAmmoPool::XML_GetName()) STD_PC_ONLY("AmmoPool")) == 0) { TWeaponComponentAmmoPool* p = new TWeaponComponentAmmoPool(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Shoot") == 0) { TWeaponComponentShoot* p = new TWeaponComponentShoot(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "ShootBurst") == 0) { TWeaponComponentShootBurst* p = new TWeaponComponentShootBurst(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "ShootAuto") == 0) { TWeaponComponentShootAuto* p = new TWeaponComponentShootAuto(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "OmniLight") == 0) { TWeaponComponentOmniLight* p = new TWeaponComponentOmniLight(); p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "Casing") == 0) { TWeaponComponentCasing* p = new TWeaponComponentCasing(); p->XML_Serialize(f); return p; }
+	if (StrICmp(name, STD_XBOX_ONLY(TWeaponComponentCasing::XML_GetName()) STD_PC_ONLY("Casing")) == 0) { TWeaponComponentCasing* p = new TWeaponComponentCasing(); p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Attach") == 0) { TWeaponComponentAttach* p = new TWeaponComponentAttach(); p->XML_Serialize(f); return p; }
-	if (StrICmp(name, "GlowSubMesh") == 0) { TWeaponComponentHighlight* p = new TWeaponComponentHighlight(); p->XML_Serialize(f); return p; }
+	if (StrICmp(name, STD_XBOX_ONLY(TWeaponComponentHighlight::XML_GetName()) STD_PC_ONLY("GlowSubMesh")) == 0) { TWeaponComponentHighlight* p = new TWeaponComponentHighlight(); p->XML_Serialize(f); return p; }
 	return TGCoreInterface::GetGCoreInterface()->ConstructCustomWeaponComponents(f, name);
 }
 TWeaponComponentBase* TWeaponComponentPrecacheController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10438a50 // FUNCTION: SHH360 0x824a0648
 {
-	if (StrICmp(name, "WeaponComponentBase") == 0) { TWeaponComponentBase* p = new TWeaponComponentBase(); p->PreCache(f); delete p; return 0; }
+	if (StrICmp(name, STD_XBOX_ONLY(TWeaponComponentBase::XML_GetName()) STD_PC_ONLY("WeaponComponentBase")) == 0) { TWeaponComponentBase* p = new TWeaponComponentBase(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "Melee") == 0) { TWeaponComponentMelee* p = new TWeaponComponentMelee(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "Equip") == 0) { TWeaponComponentEquip* p = new TWeaponComponentEquip(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "Pickup") == 0) { TWeaponComponentPickup* p = new TWeaponComponentPickup(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "Pack") == 0) { TWeaponComponentPack* p = new TWeaponComponentPack(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "Ammo") == 0) { TWeaponComponentAmmo* p = new TWeaponComponentAmmo(); p->PreCache(f); delete p; return 0; }
-	if (StrICmp(name, "AmmoPool") == 0) { TWeaponComponentAmmoPool* p = new TWeaponComponentAmmoPool(); p->PreCache(f); delete p; return 0; }
+	if (StrICmp(name, STD_XBOX_ONLY(TWeaponComponentAmmoPool::XML_GetName()) STD_PC_ONLY("AmmoPool")) == 0) { TWeaponComponentAmmoPool* p = new TWeaponComponentAmmoPool(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "Shoot") == 0) { TWeaponComponentShoot* p = new TWeaponComponentShoot(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "ShootBurst") == 0) { TWeaponComponentShootBurst* p = new TWeaponComponentShootBurst(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "ShootAuto") == 0) { TWeaponComponentShootAuto* p = new TWeaponComponentShootAuto(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "OmniLight") == 0) { TWeaponComponentOmniLight* p = new TWeaponComponentOmniLight(); p->PreCache(f); delete p; return 0; }
-	if (StrICmp(name, "Casing") == 0) { TWeaponComponentCasing* p = new TWeaponComponentCasing(); p->PreCache(f); delete p; return 0; }
+	if (StrICmp(name, STD_XBOX_ONLY(TWeaponComponentCasing::XML_GetName()) STD_PC_ONLY("Casing")) == 0) { TWeaponComponentCasing* p = new TWeaponComponentCasing(); p->PreCache(f); delete p; return 0; }
 	if (StrICmp(name, "Attach") == 0) { TWeaponComponentAttach* p = new TWeaponComponentAttach(); p->PreCache(f); delete p; return 0; }
-	if (StrICmp(name, "GlowSubMesh") == 0) { TWeaponComponentHighlight* p = new TWeaponComponentHighlight(); p->PreCache(f); delete p; return 0; }
+	if (StrICmp(name, STD_XBOX_ONLY(TWeaponComponentHighlight::XML_GetName()) STD_PC_ONLY("GlowSubMesh")) == 0) { TWeaponComponentHighlight* p = new TWeaponComponentHighlight(); p->PreCache(f); delete p; return 0; }
 	return TGCoreInterface::GetGCoreInterface()->PrecacheCustomWeaponComponents(f, name);
 }
-
 
 
 
@@ -1330,9 +1330,9 @@ bool IWeapon::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x104
 
 
 
-
-void IWeapon::SlayEd_Init() // FUNCTION: SHH 0x1043d710
+void IWeapon::SlayEd_Init() // FUNCTION: SHH 0x1043d710 // FUNCTION: SHH360 0x8249ee18
 {
+#ifndef _XBOX
 	IMesh::SlayEd_Init();
 	if (!m_fileName.IsEmpty())
 	{
@@ -1349,6 +1349,7 @@ void IWeapon::SlayEd_Init() // FUNCTION: SHH 0x1043d710
 			Warning(WARNING_Programming, TString("%s failed to load properly, Talk to Brandon", *m_fileName));
 		}
 	}
+#endif
 }
 
 
@@ -1451,16 +1452,14 @@ void IWeapon::SlayEd_Init() // FUNCTION: SHH 0x1043d710
 
 
 
-
-
-void IWeapon::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x1043da90
+void IWeapon::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x1043da90 // FUNCTION: SHH360 0x8249ee20
 {
+#ifndef _XBOX
 	IPickup::SlayEd_QueryDrawInfo(dList);
 
 
 
-
-
+#endif
 }
 
 void IWeapon::StopAnimation() // FUNCTION: SHH 0x1043dab0 // FUNCTION: SHH360 0x8249ee28
@@ -2383,3 +2382,7 @@ template IInstance* TScriptDefTemplate<IWeapon>::CreateDefaultInstance();
 // FUNCTION: SHH360 0x8318fe68 static ??__E__s_IWeaponScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832de8a0 static ??__F__s_IWeaponScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x8249e298 static ValidateName
+// FUNCTION: SHH360 0x8249e3e8 ?XML_GetName@TWeaponComponentBase@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e410 ?XML_GetName@TWeaponComponentAmmoPool@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e4a8 ?XML_GetName@TWeaponComponentCasing@@SAPBDXZ
+// FUNCTION: SHH360 0x8249e4c8 ?XML_GetName@TWeaponComponentHighlight@@SAPBDXZ

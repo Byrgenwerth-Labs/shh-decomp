@@ -69,7 +69,7 @@ static const char* s_shvCharClassNames[] =
 	"Smog", "Needler", "Nurse", "Siam", "PyramidHead", "Sepulcher", "Meatsack",
 	"BloodBoss", "Asphyxia", "Amnion", 0
 };
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -1588,25 +1588,25 @@ void TGSilentHillInterface::DisplayDialogText(int nPriority, localization::TText
 
 TWeaponComponentBase* TGSilentHillInterface::ConstructCustomWeaponComponents(TXMLPropertyFormatter& formatter, const char* pComponentName) // FUNCTION: SHH 0x10de9b90 // FUNCTION: SHH360 0x82afe820
 {
-	if (!StrICmp(pComponentName, "SHVInfo"))
+	if (!StrICmp(pComponentName, STD_XBOX_ONLY(TWeaponComponentSHVInfo::XML_GetName()) STD_PC_ONLY("SHVInfo")))
 	{
 		TWeaponComponentSHVInfo* pComp = new TWeaponComponentSHVInfo;
 		pComp->XML_Serialize(formatter);
 		return pComp;
 	}
-	if (!StrICmp(pComponentName, "WeaponRecoil"))
+	if (!StrICmp(pComponentName, STD_XBOX_ONLY(TWeaponComponentWallRecoil::XML_GetName()) STD_PC_ONLY("WeaponRecoil")))
 	{
 		TWeaponComponentWallRecoil* pComp = new TWeaponComponentWallRecoil;
 		pComp->XML_Serialize(formatter);
 		return pComp;
 	}
-	if (!StrICmp(pComponentName, "AmmoSource"))
+	if (!StrICmp(pComponentName, STD_XBOX_ONLY(TWeaponComponentAmmoSource::XML_GetName()) STD_PC_ONLY("AmmoSource")))
 	{
 		TWeaponComponentAmmoSource* pComp = new TWeaponComponentAmmoSource;
 		pComp->XML_Serialize(formatter);
 		return pComp;
 	}
-	if (!StrICmp(pComponentName, "SHVWear"))
+	if (!StrICmp(pComponentName, STD_XBOX_ONLY(TWeaponComponentSHVWear::XML_GetName()) STD_PC_ONLY("SHVWear")))
 	{
 		TWeaponComponentSHVWear* pComp = new TWeaponComponentSHVWear;
 		pComp->XML_Serialize(formatter);
@@ -1616,7 +1616,7 @@ TWeaponComponentBase* TGSilentHillInterface::ConstructCustomWeaponComponents(TXM
 }
 TWeaponComponentBase* TGSilentHillInterface::PrecacheCustomWeaponComponents(TXMLPropertyFormatter& formatter, const char* pComponentName) // FUNCTION: SHH 0x10de9da0 // FUNCTION: SHH360 0x82afe990
 {
-	if (!StrICmp(pComponentName, "SHVInfo"))
+	if (!StrICmp(pComponentName, STD_XBOX_ONLY(TWeaponComponentSHVInfo::XML_GetName()) STD_PC_ONLY("SHVInfo")))
 	{
 		TWeaponComponentSHVInfo* pComp = new TWeaponComponentSHVInfo;
 		pComp->PreCache(formatter);
@@ -1940,3 +1940,7 @@ void TGSilentHillInterface::PlayOutroMovie() // FUNCTION: SHH 0x10deb420 // FUNC
 // FUNCTION: SHH360 0x831971c8 static ??__Eg_GSilentHillInterface@@YAXXZ
 // FUNCTION: SHH360 0x832e0640 static ??__Fg_GSilentHillInterface@@YAXXZ
 // FUNCTION: SHH360 0x82b02ea0 static ValidateName
+// FUNCTION: SHH360 0x82afe098 ?XML_GetName@TWeaponComponentSHVInfo@@SAPBDXZ
+// FUNCTION: SHH360 0x82afe0b8 ?XML_GetName@TWeaponComponentWallRecoil@@SAPBDXZ
+// FUNCTION: SHH360 0x82afe0a8 ?XML_GetName@TWeaponComponentAmmoSource@@SAPBDXZ
+// FUNCTION: SHH360 0x82afe0c8 ?XML_GetName@TWeaponComponentSHVWear@@SAPBDXZ

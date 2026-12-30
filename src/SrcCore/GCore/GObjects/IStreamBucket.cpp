@@ -42,13 +42,13 @@ void IStreamBucket::Prop_Serialize() // FUNCTION: SHH 0x102b6d20 // FUNCTION: SH
 
 
 
-void IStreamBucket::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x102b6da0
+void IStreamBucket::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x102b6da0 // FUNCTION: SHH360 0x823953b8
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("StreamBucket", 32.0f));
 	Parent::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x102b7080 ??_GIStreamBucket@@UAEPAXI@Z // FUNCTION: SHH360 0x82395750
 // FUNCTION: SHH 0x102b7410 ??_E?$TScriptDefTemplate@UIStreamBucket@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82395600

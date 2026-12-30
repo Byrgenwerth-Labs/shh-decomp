@@ -722,8 +722,9 @@ ILightEffectsManager::ILightEffectsManager() // FUNCTION: SHH 0x107bcd60 // FUNC
 	managerFlags |= MANAGERFLAG_UNK8 | 0x2080000;
 	Sleep_Allow(false);
 }
-void ILightEffectsManager::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x107bce20
+void ILightEffectsManager::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x107bce20 // FUNCTION: SHH360 0x826fb570
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("Lensflare", 32.0f));
 
 	if (m_nRenderTemplateIndex >= 0 && m_nRenderTemplateIndex < m_dLightEffectTemplates.Length())
@@ -735,13 +736,12 @@ void ILightEffectsManager::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList)
 		TLensFlare* pLensFlare = m_dLightEffectTemplates[m_nRenderTemplateIndex].m_aLightEffect.GetLensFlare();
 		if (pLensFlare)
 			dList.Add(new TInstRenderDataLensFlare(pLensFlare));
-
 		TLightFan* pLightFan = m_dLightEffectTemplates[m_nRenderTemplateIndex].m_aLightEffect.GetLightFan();
 		if (pLightFan)
 			dList.Add(new TInstRenderDataLightFan(pLightFan));
 	}
-
 	IEntity::SlayEd_QueryDrawInfo(dList);
+#endif
 }
 
 
@@ -749,17 +749,18 @@ void ILightEffectsManager::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList)
 
 
 
-void ILightEffectsManager::SlayEd_Init() // FUNCTION: SHH 0x107bd320
+void ILightEffectsManager::SlayEd_Init() // FUNCTION: SHH 0x107bd320 // FUNCTION: SHH360 0x826fb578
 {
+#ifndef _XBOX
 	for (TLightEffectTemplate* iter = m_dLightEffectTemplates.Begin(), *last = m_dLightEffectTemplates.End(); iter != last; iter++)
 	{
 		iter->Init();
 	}
-
 	for (TLightEffectInstance* iter = m_dLightEffectInstances.Begin(), *last = m_dLightEffectInstances.End(); iter != last; iter++)
 	{
 		iter->m_pTemplate = GetTemplate(*iter->m_templateName);
 	}
+#endif
 }
 
 
@@ -767,9 +768,11 @@ void ILightEffectsManager::SlayEd_Init() // FUNCTION: SHH 0x107bd320
 
 
 
-
-int ILightEffectsManager::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x107bd3f0
+int ILightEffectsManager::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x107bd3f0 // FUNCTION: SHH360 0x826fb580
 {
+#ifdef _XBOX
+	return 0;
+#else
 	int result = IInstance::SlayEd_Tick(fElapsed);
 	if (m_nRenderTemplateIndex >= 0 && m_nRenderTemplateIndex < m_dLightEffectTemplates.Length())
 	{
@@ -782,11 +785,8 @@ int ILightEffectsManager::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x107bd3f
 		}
 	}
 	return result;
+#endif
 }
-
-
-
-
 
 
 
@@ -1373,7 +1373,7 @@ void ILightEffectsManager::FadeOut(const float& time) // FUNCTION: SHH 0x107bf6f
 
 
 
-bool ILightEffectsManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION: SHH 0x107bf750
+bool ILightEffectsManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION: SHH 0x107bf750 // FUNCTION: SHH360 0x82703b58
 {
 	ILightEffect* pLightEffect = rtti_cast<ILightEffect>(pObject);
 	if (pLightEffect)
@@ -1386,7 +1386,13 @@ bool ILightEffectsManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION: SHH 
 			bool bFoundTemplate = false;
 			for (int j = m_dLightEffectTemplates.Length() - 1; j >= 0; j--)
 			{
-				if (m_dLightEffectTemplates.At(i).m_strTemplateName == pLightEffect->m_dLightEffects.At(i).m_templateName) // NOTE: original indexes the templates with i, not j
+				// R36: both builds index the templates with i inside the j loop.
+#ifdef _XBOX
+				const TLightEffectInfo& effect = pLightEffect->m_dLightEffects.At(i);
+				if (m_dLightEffectTemplates.At(i).m_strTemplateName == effect.m_templateName)
+#else
+				if (m_dLightEffectTemplates.At(i).m_strTemplateName == pLightEffect->m_dLightEffects.At(i).m_templateName)
+#endif
 				{
 					bFoundTemplate = true;
 					break;

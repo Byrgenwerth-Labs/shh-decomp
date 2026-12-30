@@ -841,19 +841,19 @@ template TCharEvent_Sequence* rtti_cast<TCharEvent_Sequence>(TRTTI*);
 
 inline TCharEventNode* TCharEventController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x1071dca0 // FUNCTION: SHH360 0x82692ae8
 {
-	if (StrICmp(name, "CharEvent_Sequence") == 0)
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_Sequence)) == 0)
 	{
 		TCharEvent_Sequence* p = new TCharEvent_Sequence;
 		p->XML_Serialize(f);
 		return p;
 	}
-	if (StrICmp(name, "CharEvent_LoadSound") == 0)
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_LoadSound)) == 0)
 	{
 		TCharEvent_LoadSound* p = new TCharEvent_LoadSound;
 		p->XML_Serialize(f);
 		return p;
 	}
-	if (StrICmp(name, "CharEvent_LoadFX") == 0)
+	if (StrICmp(name, CHAR_EVENT_TAG(CharEvent_LoadFX)) == 0)
 	{
 		TCharEvent_LoadFX* p = new TCharEvent_LoadFX;
 		p->XML_Serialize(f);

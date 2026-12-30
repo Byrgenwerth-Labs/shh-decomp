@@ -64,14 +64,14 @@ bool IAudioFermata::Init() // FUNCTION: SHH 0x104b5c20 // FUNCTION: SHH360 0x824
 	return false;
 
 }
-void IAudioFermata::SlayEd_Init() // FUNCTION: SHH 0x104b5d40
+void IAudioFermata::SlayEd_Init() // FUNCTION: SHH 0x104b5d40 // FUNCTION: SHH360 0x824f1470
 {
-	Init();
 #ifndef _XBOX
+	Init();
+
 	ILevelProperties::GetGlobalInstance()->GetSoundCategory(mSound.GetSoundBankName(), mSound.GetCueName(), m_soundCategory);
+
 #endif
-
-
 }
 
 
@@ -120,11 +120,11 @@ void IAudioFermata::UnGhost() // FUNCTION: SHH 0x104b5e70 // FUNCTION: SHH360 0x
 }
 
 
-void IAudioFermata::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104b5e90
+void IAudioFermata::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104b5e90 // FUNCTION: SHH360 0x824f1580
 {
+#ifndef _XBOX
 	IAudio::SlayEd_QueryDrawInfo(dList);
-
-
+#endif
 }
 
 
@@ -188,8 +188,9 @@ void IAudioFermata::DisplayDebugInfo() // FUNCTION: SHH 0x104b5fb0 // FUNCTION: 
 }
 
 
-void IAudioFermata::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b6080
+void IAudioFermata::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b6080 // FUNCTION: SHH360 0x824f1588
 {
+#ifndef _XBOX
 	IAudioBound* pAudioBound = rtti_cast<IAudioBound>(pInstance);
 	if (pAudioBound)
 	{
@@ -198,9 +199,8 @@ void IAudioFermata::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b608
 			mBoundList.Add(pAudioBound);
 		}
 	}
-
+#endif
 }
-
 
 void IAudioFermata::SetVolume(float fVolume) // FUNCTION: SHH 0x104b6180 // FUNCTION: SHH360 0x824f1590
 {

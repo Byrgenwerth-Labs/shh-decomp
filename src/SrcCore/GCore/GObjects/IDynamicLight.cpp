@@ -107,12 +107,12 @@ void IDynamicLight::UnTrigger() // FUNCTION: SHH 0x10295970 // FUNCTION: SHH360 
 	IObject::UnTrigger();
 	SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 }
-
-void IDynamicLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList) // FUNCTION: SHH 0x102959a0
+void IDynamicLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList) // FUNCTION: SHH 0x102959a0 // FUNCTION: SHH360 0x8237b690
 {
+#ifndef _XBOX
 	renderList.Add(new TInstRenderDataSprite("Light", 32.0f));
+#endif
 }
-
 bool IDynamicLight::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10295ab0 // FUNCTION: SHH360 0x8237d3f8
 {
 	IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
@@ -191,17 +191,17 @@ TRndLight* IOmniLight::CreateLight() // FUNCTION: SHH 0x10295fa0 // FUNCTION: SH
 	return m_light = new TRndPixelLight();
 }
 
-void IOmniLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList) // FUNCTION: SHH 0x10296030
+void IOmniLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList) // FUNCTION: SHH 0x10296030 // FUNCTION: SHH360 0x8237b760
 {
+#ifndef _XBOX
 	IDynamicLight::SlayEd_QueryDrawInfo(renderList);
 	TInstRenderDataSphere* pSphere = new TInstRenderDataSphere(TVector(0.0f, 0.0f, 0.0f), m_range);
 	pSphere->m_rgbColor = m_color;
 	pSphere->m_nFilter = RENDER_BOUND;
 	renderList.Add(pSphere);
+#endif
 }
-
 INSTANCE_IMPLEMENT(IProjectorLight, IDynamicLight) // FUNCTION: SHH 0x102961a0 // FUNCTION: SHH 0x102961b0 // FUNCTION: SHH 0x102961c0 // FUNCTION: SHH 0x102961d0 // FUNCTION: SHH 0x102961e0 // FUNCTION: SHH360 0x8237b770 // FUNCTION: SHH360 0x8237b780 // FUNCTION: SHH360 0x8237b790 // FUNCTION: SHH360 0x8237b798 // FUNCTION: SHH360 0x8237b7a8
-
 IProjectorLight::IProjectorLight() // FUNCTION: SHH 0x10296220 // FUNCTION: SHH360 0x8237c210
 	: m_light(0)
 	, m_fov(90.0f)
@@ -289,13 +289,13 @@ TRndLight* IProjectorLight::CreateLight() // FUNCTION: SHH 0x10296970 // FUNCTIO
 {
 	return m_light = new TRndProjectorLight(RND_LIGHT_SPOT, m_attenuationType, m_castShadowsStatic, m_castShadowsDynamic, true);
 }
-
-void IProjectorLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList) // FUNCTION: SHH 0x10296a20
+void IProjectorLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList) // FUNCTION: SHH 0x10296a20 // FUNCTION: SHH360 0x8237b8d8
 {
+#ifndef _XBOX
 	IDynamicLight::SlayEd_QueryDrawInfo(renderList);
 	renderList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));
+#endif
 }
-
 bool IProjectorLight::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10296b10 // FUNCTION: SHH360 0x8237d760
 {
 	IDynamicLight::GetDebugWatchInfo(dList, mode, worldOrigin);

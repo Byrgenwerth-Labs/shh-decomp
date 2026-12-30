@@ -399,6 +399,13 @@ inline const TVector& IObject::Mtx_GetPosition() const
 }
 inline float IObject::Get_FadeOpacity() { return m_fadeOpacity; }
 
+#ifdef _XBOX
+inline bool IObject::IsPlayingCinematic() const // FUNCTION: SHH360 0x82425c20
+{
+	return m_fPlayingCinematic;
+}
+#endif
+
 #include "TNavMeshOccupier.h"
 inline const TNMFaceLocater& IObject::GetNearestFace()
 {

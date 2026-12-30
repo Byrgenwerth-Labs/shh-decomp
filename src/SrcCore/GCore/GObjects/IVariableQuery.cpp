@@ -573,8 +573,9 @@ const char* IVariableQuery::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x1084de
 
 
 
-void IVariableQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1084de60
+void IVariableQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1084de60 // FUNCTION: SHH360 0x82772ec8
 {
+#ifndef _XBOX
 	const TArray<TVariableDefinition>& dDefList = TVariableSystem::GetInstance()->GetDefinitionList();
 	if (!dDefList.IsEmpty())
 	{
@@ -591,9 +592,8 @@ void IVariableQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FU
 	for (int i = 0, len = m_dQueries.Length(); i < len; i++)
 		m_dQueries.At(i).SlayEd_QueryDrawInfo(this, dList);
 	Parent::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 
 
 

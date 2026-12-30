@@ -155,7 +155,9 @@ struct TTriggerObjectList
 	void Prop_Serialize(const char* pszName, TScriptDef* pScriptDef);
 	void SendTrigger(IObject* pSource, bool bUntrigger);
 	void GlobalSendTrigger(IObject* pSource, bool bUntrigger, bool bCinematicsTrigger, const TString* pCinematic, bool bRelative);
-#ifndef _XBOX
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRenderData*>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRenderData*>& dList);
 #endif
 	TArray<IInstancePtr<IObject> > m_dObjects;

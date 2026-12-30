@@ -209,12 +209,12 @@ void IScreenShake::UnTrigger() // FUNCTION: SHH 0x104abd50 // FUNCTION: SHH360 0
 
 }
 
-void IScreenShake::SlayEd_Trigger() // FUNCTION: SHH 0x104abe00
+void IScreenShake::SlayEd_Trigger() // FUNCTION: SHH 0x104abe00 // FUNCTION: SHH360 0x824eafc8
 {
+#ifndef _XBOX
 	Trigger();
-
+#endif
 }
-
 
 void IScreenShake::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104abe20 // FUNCTION: SHH360 0x824ebfc0
 {
@@ -284,14 +284,14 @@ void IScreenShake::DoTick(float fElapsed) // FUNCTION: SHH 0x104abe40 // FUNCTIO
 
 }
 
-int IScreenShake::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x104ac260
+int IScreenShake::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x104ac260 // FUNCTION: SHH360 0x824eafd0
 {
+#ifdef _XBOX
+	return 0;
+#else
 	DoTick(fElapsed);
 	return IEntity::SlayEd_Tick(fElapsed);
-
-
-
-
+#endif
 }
 
 bool IScreenShake::UpdateCamera(TMatrix4& matrix) // FUNCTION: SHH 0x104ac290 // FUNCTION: SHH360 0x824eb420
@@ -362,8 +362,9 @@ void IScreenShake::UpdatePlayMagnitude() // FUNCTION: SHH 0x104ac400 // FUNCTION
 
 }
 
-void IScreenShake::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104ac5e0
+void IScreenShake::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104ac5e0 // FUNCTION: SHH360 0x824eafd8
 {
+#ifndef _XBOX
 	TInstRenderDataSphere* pSphere = new TInstRenderDataSphere(TVector(0.0f, 0.0f, 0.0f), m_fRadius * 12.0);
 	pSphere->m_nFilter = RENDER_BOUND;
 	dList.Add(pSphere);
@@ -372,8 +373,7 @@ void IScreenShake::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUN
 
 
 
-
-
+#endif
 }
 
 

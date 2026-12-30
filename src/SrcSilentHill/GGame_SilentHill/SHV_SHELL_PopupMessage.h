@@ -72,7 +72,11 @@ struct TUIControllerPopupMessageTrigger : public _UI::TUIController /* +0x0 */ {
 	TUIControllerPopupMessageTrigger(_UI::TUIController* pParent, _UI::TUIScreen* pScreen); // shv_shell_popupmessage.cpp:497
 	// [compiler-generated] TUIControllerPopupMessageTrigger(const _UI::TUIControllerPopupMessageTrigger&);
 	virtual ~TUIControllerPopupMessageTrigger(); // override, shv_shell_popupmessage.cpp:502
+#ifdef _XBOX
+	static const char* XML_GetName() { return "PopupMessageTrigger"; }
+#else
 	static const char* XML_GetName(); // shv_shell_popupmessage.h:80
+#endif
 	virtual const char* XML_GetInstName() const; // override, shv_shell_popupmessage.h:80
 	RTTI_DECLARE(TUIControllerPopupMessageTrigger, _UI::TUIController) // FUNCTION: SHH 0x10db86b0 // FUNCTION: SHH 0x10db86e0 // FUNCTION: SHH 0x10db8760 // FUNCTION: SHH 0x10db8790 // FUNCTION: SHH360 0x82adbce0 // FUNCTION: SHH360 0x82adbd18 // FUNCTION: SHH360 0x82adbda8 // FUNCTION: SHH360 0x82adb8e0
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_shell_popupmessage.cpp:507

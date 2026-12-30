@@ -17,7 +17,9 @@ struct IInvestigationFocusState_Place : public IInvestigationFocusState
 	virtual bool IsDone();
 	virtual void Prop_Serialize(TScriptDef* pDef);
 	virtual bool SerializePersistentData(TArchive& aArchive);
-#ifndef _XBOX
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
 #endif
 	virtual bool CheckForExternalActions() { return false; } // FUNCTION: SHH 0x10e6ecb0 // FUNCTION: SHH360 0x82b59dc0

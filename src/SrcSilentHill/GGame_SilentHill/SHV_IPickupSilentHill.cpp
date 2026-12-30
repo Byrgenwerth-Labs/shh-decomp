@@ -35,11 +35,11 @@ void IPickupSilentHill::Prop_Serialize() // FUNCTION: SHH 0x10dd7000 // FUNCTION
 
 
 
-void IPickupSilentHill::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10dd7020
+void IPickupSilentHill::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10dd7020 // FUNCTION: SHH360 0x82aee2c8
 {
+#ifndef _XBOX
 	Parent::SlayEd_QueryDrawInfo(dList);
-
-
+#endif
 }
 
 

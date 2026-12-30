@@ -135,7 +135,7 @@ bool IInvestigationFocusPoint::SerializePersistentData(TArchive& aArchive) // FU
 	return !aArchive.errorMessage;
 }
 
-void IInvestigationFocusPoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10e5fbc0
+void IInvestigationFocusPoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10e5fbc0 // FUNCTION: SHH360 0x82b4f7d8
 {
 	IEntity::SlayEd_QueryDrawInfo(dList);
 

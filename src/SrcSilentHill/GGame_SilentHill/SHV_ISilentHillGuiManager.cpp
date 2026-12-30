@@ -14,7 +14,7 @@ enum { MANAGERFLAG_UNK400 = 0x400 };
 #include "../../SrcCore/GCore/GObjects/IInteractiveMesh.h"
 #include "SHV_ITip.h"
 #include "SHV_SHELL_PopupMessage.h"
-
+#include "StdPlatformGuard.h"
 // GLOBAL: SHH 0x118f8650
 static const char* g_AllFonts[] = { "shv_digital_font", "shv_fontcento01", "shv_font_japanese", 0 };
 // GLOBAL: SHH 0x118f8660
@@ -262,7 +262,7 @@ void _UI::ISilentHillUIManager::DestroyFonts() // FUNCTION: SHH 0x10d53ef0 // FU
 
 _UI::TUIController* _UI::ISilentHillUIManager::ConstructCustomControllers(TXMLPropertyFormatter& f, const char* name, _UI::TUIController* pParent, _UI::TUIScreen* pScreen, bool bSerialize) // FUNCTION: SHH 0x10d54020 // FUNCTION: SHH360 0x82a97c10
 {
-	if (StrICmp(name, "PopupMessageTrigger") == 0) { TUIControllerPopupMessageTrigger* p = new TUIControllerPopupMessageTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
+	if (StrICmp(name, STD_XBOX_ONLY(TUIControllerPopupMessageTrigger::XML_GetName()) STD_PC_ONLY("PopupMessageTrigger")) == 0) { TUIControllerPopupMessageTrigger* p = new TUIControllerPopupMessageTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, TUIControllerButtonIconChanger::XML_GetName()) == 0) { TUIControllerButtonIconChanger* p = new TUIControllerButtonIconChanger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	return IUIManager::ConstructCustomControllers(f, name, pParent, pScreen, bSerialize);
 }
@@ -591,7 +591,7 @@ void _UI::ISilentHillShellManager::DestroyFonts() // FUNCTION: SHH 0x10d55360 //
 
 _UI::TUIController* _UI::ISilentHillShellManager::ConstructCustomControllers(TXMLPropertyFormatter& f, const char* name, _UI::TUIController* pParent, _UI::TUIScreen* pScreen, bool bSerialize) // FUNCTION: SHH 0x10d55490 // FUNCTION: SHH360 0x82a983e8
 {
-	if (StrICmp(name, "PopupMessageTrigger") == 0) { TUIControllerPopupMessageTrigger* p = new TUIControllerPopupMessageTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
+	if (StrICmp(name, STD_XBOX_ONLY(TUIControllerPopupMessageTrigger::XML_GetName()) STD_PC_ONLY("PopupMessageTrigger")) == 0) { TUIControllerPopupMessageTrigger* p = new TUIControllerPopupMessageTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, TUIControllerButtonIconChanger::XML_GetName()) == 0) { TUIControllerButtonIconChanger* p = new TUIControllerButtonIconChanger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	return IUIManager::ConstructCustomControllers(f, name, pParent, pScreen, bSerialize);
 }
@@ -824,3 +824,4 @@ template IInstance* TScriptDefTemplate<_UI::ISilentHillLoadingScreenManager>::Cr
 // FUNCTION: SHH360 0x832e04d0 static ??__F__s_ISilentHillUIManagerScriptDef@_UI@@YAXXZ
 // FUNCTION: SHH360 0x832e04e0 static ??__F__s_ISilentHillShellManagerScriptDef@_UI@@YAXXZ
 // FUNCTION: SHH360 0x832e04f0 static ??__F__s_ISilentHillLoadingScreenManagerScriptDef@_UI@@YAXXZ
+// FUNCTION: SHH360 0x82a97770 ?XML_GetName@TUIControllerPopupMessageTrigger@_UI@@SAPBDXZ

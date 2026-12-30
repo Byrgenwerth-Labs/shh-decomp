@@ -132,7 +132,7 @@ bool TBlurJitter::IsRunning() // FUNCTION: SHH 0x10df1180 // FUNCTION: SHH360 0x
 	return GetTGMMesh() != 0;
 }
 
-void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0 // STUB: SHH360 0x82b05640 // Xbox vector temporaries and pulse multiply scheduling differ.
+void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0 // STUB: SHH360 0x82b05640 // Xbox reuses the tint temporary for offsetPos.
 {
 	TGMMesh* pTGMMesh = GetTGMMesh();
 
@@ -175,15 +175,15 @@ void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0 // STUB: SHH3
 	if (bBlurOn)
 	{
 		TVector depth = m_AxisDepth;
+		float x = sinf(TGO::TimeGetTotalElapsed() * 60.0f);
+		float y = sinf(TGO::TimeGetTotalElapsed() * 100.0f);
+		float z = sinf(TGO::TimeGetTotalElapsed() * 70.0f);
 
-		TVector pulse;
-		pulse.x = sinf(TGO::TimeGetTotalElapsed() * 60.0f);
-		pulse.y = sinf(TGO::TimeGetTotalElapsed() * 100.0f);
-		pulse.z = sinf(TGO::TimeGetTotalElapsed() * 70.0f);
-
-		depth *= pulse;
-		depth *= fNormalizedPulse * fNormalizedPulse;
-
+		depth.x *= x;
+		depth.y *= y;
+		depth.z *= z;
+		fNormalizedPulse *= fNormalizedPulse;
+		depth *= fNormalizedPulse;
 		if (m_bOrientToCamera && TGO::GetCamera())
 		{
 			GCORE_UNINITIALIZED_MATRIX(LookAtMtx);

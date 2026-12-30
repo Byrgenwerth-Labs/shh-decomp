@@ -22,18 +22,18 @@ IPoint::~IPoint() // FUNCTION: SHH 0x1046b930 // FUNCTION: SHH360 0x824c02a8
 {
 }
 
-void IPoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1046b950
+void IPoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1046b950 // FUNCTION: SHH360 0x824c02b8
 {
+#ifndef _XBOX
 	if (m_bShowDirection)
 		dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));
 	IEntity::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
 const char* IPoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x1046ba50 // FUNCTION: SHH360 0x824c02c0
 {
 	return "Point";
 }
-
 void IPoint::Prop_Serialize() // FUNCTION: SHH 0x1046ba60 // FUNCTION: SHH360 0x824c02d0
 {
 	GetClassScriptDef()->Prop_AddBool("Use Direction", m_bShowDirection, 0)->SetHelpText("Show the Z Axis.")->nSlayEdPropType = 2;
@@ -53,17 +53,17 @@ IPointWarp::~IPointWarp() // FUNCTION: SHH 0x1046bbb0 // FUNCTION: SHH360 0x824c
 {
 }
 
-void IPointWarp::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1046bc20
+void IPointWarp::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1046bc20 // FUNCTION: SHH360 0x824c03a8
 {
+#ifndef _XBOX
 	IPoint::SlayEd_QueryDrawInfo(dList);
 	dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));
+#endif
 }
-
 const char* IPointWarp::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x1046bd10 // FUNCTION: SHH360 0x824c03b0
 {
 	return "Point";
 }
-
 void IPointWarp::Prop_Serialize() // FUNCTION: SHH 0x1046bd20 // FUNCTION: SHH360 0x824c2588
 {
 	IPoint::Prop_Serialize();

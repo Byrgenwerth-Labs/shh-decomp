@@ -118,16 +118,16 @@ void IStreamGroup::Prop_Serialize() // FUNCTION: SHH 0x102b7a70 // FUNCTION: SHH
 
 
 
-void IStreamGroup::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x102b7bb0
+void IStreamGroup::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x102b7bb0 // FUNCTION: SHH360 0x823958a0
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("StreamGroup", 32.0f));
 	dList.Add(new TInstRenderDataLink(this, m_pStreamBucket, TRGB(0.5f, 1.0f, 1.0f), true, 1.0f, false));
 	for (int i = 0; i < m_dSpawnPointList.Length(); i++)
 		dList.Add(new TInstRenderDataLink(this, m_dSpawnPointList[i], TRGB(1.0f, 0.0f, 0.0f), true, 1.0f, false));
 	Parent::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x102b8380 ??_EIStreamGroup@@UAEPAXI@Z // FUNCTION: SHH360 0x823961f0
 // FUNCTION: SHH 0x102b87e0 ??_G?$TScriptDefTemplate@UIStreamGroup@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823959c8

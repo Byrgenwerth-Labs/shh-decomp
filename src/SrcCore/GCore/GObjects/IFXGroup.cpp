@@ -273,18 +273,19 @@ void IFXGroup::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0
 		TRnd3DPrim::Sphere(Mtx_GetWorld(), 5.0f, TRGBA(1.0f, 1.0f, 0.0f, 0.0f), 5, 5, true, false, -1);
 	}
 }
-
-void IFXGroup::SlayEd_Init() // FUNCTION: SHH 0x107b5490 // The editor resource lookup awaits byte verification.
+void IFXGroup::SlayEd_Init() // FUNCTION: SHH 0x107b5490 // The editor resource lookup awaits byte verification. // FUNCTION: SHH360 0x826f7a00
 {
+#ifndef _XBOX
 	TParticleSynthInterface* pParticleSynth = TParticleSynthInterface::GetInterface();
 	if (pParticleSynth && !m_GroupInstance.GetGroupName().IsEmpty())
 	{
 		SetGroupTemplate(pParticleSynth->Group_Lock(*m_GroupInstance.GetGroupName()));
 	}
+#endif
 }
-
-int IFXGroup::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x107b5520
+int IFXGroup::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x107b5520 // FUNCTION: SHH360 0x826f7a08
 {
+#ifndef _XBOX
 	IInstance::SlayEd_Tick(fElapsed);
 	// The original keeps the tick result and returns a constant.
 	int nTickResult = m_GroupInstance.DoTick(fElapsed, Mtx_GetWorld(), m_tmLastPosition.rl - Mtx_GetWorld().rl, m_vMovementNorm, IsPositionDirty());
@@ -293,15 +294,15 @@ int IFXGroup::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x107b5520
 		bActive = IsActive();
 	if (!bActive && !Ghosted())
 		Ghost();
+#endif
 	return 2;
 }
-
-
-void IFXGroup::SlayEd_Trigger() // FUNCTION: SHH 0x107b5ce0
+void IFXGroup::SlayEd_Trigger() // FUNCTION: SHH 0x107b5ce0 // FUNCTION: SHH360 0x826f7a18
 {
+#ifndef _XBOX
 	m_GroupInstance.SendEvent(TFXEvent(PEM_TRIGGER));
+#endif
 }
-
 void IFXGroup::Prop_Serialize() // FUNCTION: SHH 0x107b5d10 // FUNCTION: SHH360 0x826f7a20
 {
 	IObject::Prop_Serialize();
@@ -393,7 +394,6 @@ void IFXGroup::UpdatePosition(const TMatrix4& mat) // FUNCTION: SHH 0x107b6280 /
 		m_bPlaced = true;
 	}
 }
-
 
 
 
@@ -653,8 +653,9 @@ void IFXGroup::Attach_Mesh(int nObjectID, const TIDString& meshName, TGMMesh* pM
 		Attach_MeshToInstances(pMeshToAttach);
 }
 
-void IFXGroup::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x107b5630
+void IFXGroup::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x107b5630 // FUNCTION: SHH360 0x826f7a10
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("Particle", 32.0f));
 	if (m_GroupInstance.GetGroupTemplate().IsPtrValid())
 	{
@@ -693,9 +694,8 @@ void IFXGroup::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION
 		}
 	}
 	IEntity::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 
 
 

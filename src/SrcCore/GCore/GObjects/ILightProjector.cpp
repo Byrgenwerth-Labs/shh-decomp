@@ -258,20 +258,20 @@ void ILightProjector::Prop_Serialize() // FUNCTION: SHH 0x104ae720 // FUNCTION: 
 }
 
 
-void ILightProjector::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104aeb30
+void ILightProjector::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104aeb30 // FUNCTION: SHH360 0x824ec210
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("Light", 32.0f));
 	dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_yNeg));
-
 	if (!m_aProjProps.m_strCustomTexture.IsEmpty())
 		m_aProjProps.m_hndTexture = TParticleSynthInterface::GetInterface()->Texture_Precache(*TString(*m_aProjProps.m_strCustomTexture), true);
 	else
 		m_aProjProps.m_hndTexture = 0;
-
 	TInstRenderDataLightProjector* pLightProjector = new TInstRenderDataLightProjector(&m_aProjProps);
 	pLightProjector->m_nFilter = RENDER_LIGHT;
 	dList.Add(pLightProjector);
 	IEntity::SlayEd_QueryDrawInfo(dList);
+#endif
 }
 
 

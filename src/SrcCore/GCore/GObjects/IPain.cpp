@@ -339,16 +339,16 @@ void IPain::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0
 		}
 	}
 }
-
-void IPain::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104d63b0
+void IPain::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104d63b0 // FUNCTION: SHH360 0x825057f8
 {
+#ifndef _XBOX
 	Parent::SlayEd_QueryDrawInfo(dList);
 	m_bound.SlayEd_QueryDrawInfo(dList, 0);
 	for (int i = 0; i < m_dpAllowedCharacters.Length(); ++i)
 		dList.Add(new TInstRenderDataLink(this, m_dpAllowedCharacters[i], TRGB(1.0f, 1.0f, 0.0f), true, 1.0f, false));
 	dList.Add(new TInstRenderDataLink(this, m_pTargetOnTrigger, TRGB(0.8f, 0.8f, 0.0f), true, 1.0f, false));
+#endif
 }
-
 bool IPain::Affects(IObject* pObject) // FUNCTION: SHH 0x104d66c0 // FUNCTION: SHH360 0x82505f50
 {
 	for (int i = 0; i < m_dpAllowedCharacters.Length(); i++)

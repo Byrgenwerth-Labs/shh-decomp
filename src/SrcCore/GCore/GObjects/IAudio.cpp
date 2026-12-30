@@ -98,12 +98,12 @@ bool IAudio::Init() // FUNCTION: SHH 0x104b3230 // FUNCTION: SHH360 0x824f0bc0
 	return false;
 }
 
-void IAudio::SlayEd_Init() // FUNCTION: SHH 0x104b33e0
+void IAudio::SlayEd_Init() // FUNCTION: SHH 0x104b33e0 // FUNCTION: SHH360 0x824ef918
 {
+#ifndef _XBOX
 
 	Init();
 
-#ifndef _XBOX
 	ILevelProperties::GetGlobalInstance()->GetSoundCategory(mSound.GetSoundBankName(), mSound.GetCueName(), m_soundCategory);
 #endif
 }
@@ -198,9 +198,9 @@ void IAudio::UnGhost() // FUNCTION: SHH 0x104b3730 // FUNCTION: SHH360 0x824efab
 }
 
 
-#ifndef _XBOX
-void IAudio::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104b3750
+void IAudio::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104b3750 // FUNCTION: SHH360 0x824efae8
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite(m_soundCategory, 32.0f));
 	if (m_triggerType == ATT_BOUND_TRIGGERED)
 	{
@@ -214,8 +214,8 @@ void IAudio::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: 
 	}
 	mSound.SlayEd_QueryDrawInfo(dList);
 	IEntity::SlayEd_QueryDrawInfo(dList);
-}
 #endif
+}
 
 
 
@@ -293,8 +293,9 @@ void IAudio::DisplayDebugInfo() // FUNCTION: SHH 0x104b3b40 // FUNCTION: SHH360 
 
 
 
-void IAudio::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b3c20
+void IAudio::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b3c20 // FUNCTION: SHH360 0x824efaf0
 {
+#ifndef _XBOX
 	IAudioBound* pAudioBound = rtti_cast<IAudioBound>(pInstance);
 	if (pAudioBound)
 	{
@@ -303,9 +304,8 @@ void IAudio::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b3c20
 			mBoundList.Add(pAudioBound);
 		}
 	}
+#endif
 }
-
-
 
 
 void IAudio::SetVolume(float fVolume) // FUNCTION: SHH 0x104b3d20 // FUNCTION: SHH360 0x824efaf8

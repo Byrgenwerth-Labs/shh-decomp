@@ -48,8 +48,9 @@ const char* IMaterialBlendControl::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0
 
 
 
-void IMaterialBlendControl::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x102aa590
+void IMaterialBlendControl::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x102aa590 // FUNCTION: SHH360 0x8238b4f8
 {
+#ifndef _XBOX
 	IEntity::SlayEd_QueryDrawInfo(dList);
 
 	for (int i = 0, Count = m_dMaterialBlendMesh.Length(); i < Count; ++i)
@@ -61,7 +62,6 @@ void IMaterialBlendControl::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList
 		{
 			dList.Add(new TInstRenderDataLink(this, blendMesh.m_pMesh, TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
 			dList.Add(new TInstRenderDataLink(this, blendMesh.m_pTriggerWhenDone, TRGB(0.0f, 0.0f, 1.0f), true, 1.0f, false));
-
 
 			TRndModel* pModel = (TRndModel*)IEngine()->Res()->Lock(blendMesh.m_pMesh->mesh.m_file.GetFile(REMOVE_EXT), RESOURCETYPE_MODEL, 0);
 			if (pModel && pModel->GetNumMeshes())
@@ -75,13 +75,13 @@ void IMaterialBlendControl::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList
 				}
 			}
 		}
-
 		if (bNoMesh)
 		{
 			blendMesh.m_dMeshNameList.Clear();
 			blendMesh.m_dMeshNameList.Add("None");
 		}
 	}
+#endif
 }
 
 

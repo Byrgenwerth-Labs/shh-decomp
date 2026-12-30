@@ -1108,8 +1108,9 @@ void IMesh::SetupMeshes() // FUNCTION: SHH 0x1041c4d0 // FUNCTION: SHH360 0x8248
 	}
 }
 
-void IMesh::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1041cbc0
+void IMesh::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1041cbc0 // FUNCTION: SHH360 0x82488d90
 {
+#ifndef _XBOX
 	if (m_meshPropertyMode == MESHPROP_UseDefault)
 	{
 		m_meshPropertiesIndex = FindMeshPropertiesIndex();
@@ -1121,7 +1122,6 @@ void IMesh::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: S
 	}
 
 	IEntity::SlayEd_QueryDrawInfo(dList);
-
 	for (int i = 0, count = dList.Length(); i < count; ++i)
 	{
 		TInstRenderDataMesh* pMesh = rtti_cast<TInstRenderDataMesh>(dList[i]);
@@ -1130,8 +1130,8 @@ void IMesh::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: S
 			pMesh->pTextureSetSuffix = s_pTextureVariationName[m_textureVariationIndex];
 		}
 	}
-
 	m_breakController.SlayEd_QueryDrawInfo(this, dList);
+#endif
 }
 
 void IMeshVariationManager::InitMeshVariation(IMesh* pIMesh) // FUNCTION: SHH 0x1041fa70 // FUNCTION: SHH360 0x82493c18

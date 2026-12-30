@@ -66,10 +66,10 @@ IInventoryQuery::~IInventoryQuery() // FUNCTION: SHH 0x108482c0 // FUNCTION: SHH
 
 
 
-void IInventoryQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10848350
+void IInventoryQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10848350 // FUNCTION: SHH360 0x827700a0
 {
+#ifndef _XBOX
 	Parent::SlayEd_QueryDrawInfo(dList);
-
 	switch (m_VariableQueryType)
 	{
 	case QUERY_PICKUP:
@@ -96,8 +96,8 @@ void IInventoryQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // F
 				dList.Add(new TInstRenderDataLink(this, m_dTriggerListOnFalse[i], TRGB(0.0f, 0.0f, 1.0f), true, 1.0f, false));
 		}
 	}
+#endif
 }
-
 
 
 

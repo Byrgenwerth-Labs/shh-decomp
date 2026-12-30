@@ -184,9 +184,9 @@ void ISequencer_x::UnTrigger() // FUNCTION: SHH 0x104db5f0 // FUNCTION: SHH360 0
 
 
 
-
-void ISequencer_x::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104db620 // The editor sprite's implicit string temporary awaits byte verification.
+void ISequencer_x::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104db620 // The editor sprite's implicit string temporary awaits byte verification. // FUNCTION: SHH360 0x82509790
 {
+#ifndef _XBOX
 	for (int i = 0; i < dReference.Length(); i++)
 	{
 		TSeqReference& ref = dReference.At(i);
@@ -198,8 +198,8 @@ void ISequencer_x::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUN
 	}
 	dList.Add(new TInstRenderDataSprite("Sequencer", 32.0f));
 	Parent::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
 static void DrawSequencerLink(ISequencer_x* pFrom, IObject* pTo, TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104db7f0 static DrawSequencerLink
 {
 	if (pTo)

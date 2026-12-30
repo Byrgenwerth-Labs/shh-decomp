@@ -173,24 +173,24 @@ TWeaponProjectile::TWeaponProjectile() // FUNCTION: SHH 0x104c3400 // FUNCTION: 
 }
 
 
-TWeaponProjectile::~TWeaponProjectile() // FUNCTION: SHH 0x104c35b0 // STUB: SHH360 0x824fa928
+TWeaponProjectile::~TWeaponProjectile() // FUNCTION: SHH 0x104c35b0 // FUNCTION: SHH360 0x824fa928
 {
 	if (m_Mesh)
 	{
 		delete m_Mesh;
 		m_Mesh = 0;
 	}
-
+#ifndef _XBOX
 	if (m_pLight)
 	{
 		m_pLight->MarkForDeletion();
 		m_pLight = 0;
 	}
+#endif
 }
 
 void TWeaponProjectile::Reset() // FUNCTION: SHH 0x104c3680 // FUNCTION: SHH360 0x824fa990
 {
-
 
 
 
@@ -2858,7 +2858,7 @@ template TFXStripTracerTemplate* TResource<TFXStripTracerTemplate>::operator->()
 // FUNCTION: SHH 0x104cd6c0 ??0TAreaInformation@@QAE@XZ // FUNCTION: SHH360 0x824fa7f8
 // FUNCTION: SHH 0x104d2cb0 ?IsTypeOf@IStripFX@@UBE_NUTTypeInfoPrim@@@Z
 // FUNCTION: SHH 0x104cd3e0 ??_GTProjectile@@UAEPAXI@Z // FUNCTION: SHH360 0x824fa748
-// FUNCTION: SHH 0x104cd420 ??_GTWeaponProjectile@@UAEPAXI@Z // STUB: SHH360 0x824fbcf0
+// FUNCTION: SHH 0x104cd420 ??_GTWeaponProjectile@@UAEPAXI@Z // FUNCTION: SHH360 0x824fbcf0
 // FUNCTION: SHH 0x104ce790 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundTemplate@@00@Z // FUNCTION: SHH360 0x82504220
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_Element<TRoundTemplate>(char const*, TRoundTemplate&, char const*, char const*);

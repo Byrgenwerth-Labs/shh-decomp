@@ -27,7 +27,7 @@ static const float DEGREES_TO_RADIANS = 0.017453292f;
 static const double DEGREES_TO_RADIANS = 0.017453292f;
 #endif
 const char* BULLET_IMPACT_SOUND_BANK = "Bullets";
-
+#include "StdPlatformGuard.h"
 
 
 
@@ -49,7 +49,7 @@ INSTANCE_IMPLEMENT(TProjectileManager, IObject) // FUNCTION: SHH 0x104bb4b0 // F
 
 inline TProjectileTemplate* TProjectileTemplateController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x104c1190 // FUNCTION: SHH360 0x824f52d8
 {
-	if (StrICmp(name, "WPTemplate") == 0)
+	if (StrICmp(name, STD_XBOX_ONLY(TWeaponProjectileTemplate::XML_GetName()) STD_PC_ONLY("WPTemplate")) == 0)
 	{
 		TProjectileTemplate* pTemplate = new TWeaponProjectileTemplate;
 		pTemplate->XML_Serialize(f);
@@ -787,3 +787,4 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TProjectileManager
 
 // FUNCTION: SHH360 0x83190728 static ??__E__s_TProjectileManagerScriptDef@@YAXXZ
 // FUNCTION: SHH360 0x832dea60 static ??__F__s_TProjectileManagerScriptDef@@YAXXZ
+// FUNCTION: SHH360 0x824f5240 ?XML_GetName@TWeaponProjectileTemplate@@SAPBDXZ

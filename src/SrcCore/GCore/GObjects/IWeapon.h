@@ -170,7 +170,11 @@ enum eWeaponQuestions {
 struct TWeaponComponentBase : public TRTTI /* +0x0 */ {
 	RTTI_DECLARE(TWeaponComponentBase, TRTTI) // FUNCTION: SHH 0x10440c20 // FUNCTION: SHH 0x10440c50 // FUNCTION: SHH 0x10440cf0 // FUNCTION: SHH 0x10440d20 // iweapon.h:242 // FUNCTION: SHH360 0x824a00f8 // FUNCTION: SHH360 0x824a0130 // FUNCTION: SHH360 0x824a01c8 // FUNCTION: SHH360 0x8249e518
 	virtual const char* XML_GetInstName() const; // vtbl slot 5, iweapon.h:241
+#ifdef _XBOX
+	static const char* XML_GetName() { return "WeaponComponentBase"; }
+#else
 	static const char* XML_GetName(); // iweapon.h:241
+#endif
 	unsigned int GetType() { return m_type; } // iweapon.h:264
 	IWeapon* GetOwner() { return m_owner; } // iweapon.h:265
 	bool GetInUse() { return m_inUse; } // iweapon.h:266

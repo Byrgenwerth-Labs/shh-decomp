@@ -57,13 +57,13 @@ void TTriggerObjectList::SendTrigger(IObject* pSource, bool bUntrigger) // FUNCT
 }
 
 
-#ifndef _XBOX
-void TTriggerObjectList::SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104de460
+void TTriggerObjectList::SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104de460 // FUNCTION: SHH360 0x8250c5c0
 {
+#ifndef _XBOX
 	for (int i = 0; i < m_dObjects.Length(); ++i)
 		dList.Add(new TInstRenderDataLink(pObject, m_dObjects[i], TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
-}
 #endif
+}
 
 
 
@@ -660,8 +660,9 @@ void ITrigger::CallStatus(bool unTrigger) // FUNCTION: SHH 0x104dfe50 // FUNCTIO
 }
 
 
-void ITrigger::SlayEd_Trigger() // FUNCTION: SHH 0x104dfe80
+void ITrigger::SlayEd_Trigger() // FUNCTION: SHH 0x104dfe80 // FUNCTION: SHH360 0x8250cb70
 {
+#ifndef _XBOX
 	for (int i = 0; i < dTriggerInstance.Length(); ++i)
 	{
 		IObject* pInstance = dTriggerInstance[i];
@@ -671,34 +672,33 @@ void ITrigger::SlayEd_Trigger() // FUNCTION: SHH 0x104dfe80
 			pInstance->SlayEd_Trigger();
 		}
 	}
+#endif
 }
-
-
-void ITrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104dff30
+void ITrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104dff30 // FUNCTION: SHH360 0x8250cb78
 {
+#ifndef _XBOX
 	for (int i = 0; i < dTriggerInstance.Length(); ++i)
 		dList.Add(new TInstRenderDataLink(this, dTriggerInstance[i], TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
 	for (int i = 0; i < m_triggeredBy.m_dSpecificObjects.Length(); ++i)
 		dList.Add(new TInstRenderDataLink(m_triggeredBy.m_dSpecificObjects[i], this, TRGB(0.0f, 1.0f, 1.0f), true, 1.0f, false));
 	IEntity::SlayEd_QueryDrawInfo(dList);
+#endif
 }
 
 
 
 
-
-
-void ITrigger::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104e0270
+void ITrigger::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104e0270 // FUNCTION: SHH360 0x8250cb80
 {
+#ifndef _XBOX
 	IObject* pObject = rtti_cast<IObject>(pInstance);
 	if (pObject)
 	{
 		if (!dTriggerInstance.Contains(pObject))
 			dTriggerInstance.Add(pObject);
 	}
+#endif
 }
-
-
 
 
 
@@ -707,12 +707,13 @@ void ITrigger::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104e0270
 
 INSTANCE_IMPLEMENT(ITriggerMulti, ITrigger) // FUNCTION: SHH 0x104e0370 // FUNCTION: SHH 0x104e0380 // FUNCTION: SHH 0x104e0390 // FUNCTION: SHH 0x104e03a0 // FUNCTION: SHH 0x104e03b0 // FUNCTION: SHH360 0x8250cb90 // FUNCTION: SHH360 0x8250cba0 // FUNCTION: SHH360 0x8250cbb0 // FUNCTION: SHH360 0x8250cbb8 // FUNCTION: SHH360 0x8250cbc8
 
-
 void ITriggerMulti::Trigger() // FUNCTION: SHH 0x104e03f0 // FUNCTION: SHH360 0x8250cbf8
 {
 	Parent::Trigger();
-}void ITriggerMulti::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e0410
+}
+void ITriggerMulti::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e0410 // FUNCTION: SHH360 0x8250cc00
 {
+#ifndef _XBOX
 	if (m_TriggerAction == 0 && (m_triggerFlags & TRIGGERFLAG_UNK8))
 		dList.Add(new TInstRenderDataSprite("triggermulti_untrigger", 32.0f));
 	else if (m_TriggerAction == 2)
@@ -721,11 +722,10 @@ void ITriggerMulti::Trigger() // FUNCTION: SHH 0x104e03f0 // FUNCTION: SHH360 0x
 		dList.Add(new TInstRenderDataSprite("triggermulti_unghost", 32.0f));
 	else
 		dList.Add(new TInstRenderDataSprite("triggermulti_trigger", 32.0f));
-
 	dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));
 	ITrigger::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
 
 
 
@@ -1027,8 +1027,9 @@ void BoundDescriptor::CreateBounds(IObject* pAttachedTo) // FUNCTION: SHH 0x104e
 
 
 
-void ITriggerBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e1520
+void ITriggerBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e1520 // FUNCTION: SHH360 0x8250cc78
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataTriggerBoundHandler(this));
 	dList.Add(new TInstRenderDataSprite(GetIconName(), 32.0f));
 	for (int i = 0, Count = m_dTriggerUponExitList.Length(); i < Count; ++i)
@@ -1036,9 +1037,8 @@ void ITriggerBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUN
 		dList.Add(new TInstRenderDataLink(this, m_dTriggerUponExitList[i], TRGB(0.0f, 1.0f, 0.0f), true, 1.0f, false));
 	}
 	ITrigger::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 
 
 
@@ -1436,14 +1436,14 @@ void ITriggerVisible::Prop_Serialize() // FUNCTION: SHH 0x104e3430 // FUNCTION: 
 }
 
 
-void ITriggerVisible::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e35f0
+void ITriggerVisible::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e35f0 // FUNCTION: SHH360 0x8250cd18
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSphere(TVector::ZERO, m_radius, TRGB(TRGBA(1.0f, 1.0f, 0.0f, 0.0f))));
 	dList.Add(new TInstRenderDataSprite(GetIconName(), 32.0f));
 	ITrigger::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 const char* ITriggerVisible::GetIconName() // FUNCTION: SHH 0x104e3840 // FUNCTION: SHH360 0x8250cd20
 {
 	return "TriggerBound";
@@ -1476,13 +1476,13 @@ ITriggerAnimChanger::ITriggerAnimChanger() // FUNCTION: SHH 0x104e39e0 // FUNCTI
 ITriggerAnimChanger::~ITriggerAnimChanger() // FUNCTION: SHH 0x104e3a70 // FUNCTION: SHH360 0x8250ff28
 {
 }
-
-void ITriggerAnimChanger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e3ad0
+void ITriggerAnimChanger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e3ad0 // FUNCTION: SHH360 0x8250ce68
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("AnimChanger", 32.0f));
 	ITrigger::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
 void ITriggerAnimChanger::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x104e3bf0 // FUNCTION: SHH360 0x8250f468
 {
 	Parent::GatherSequences(pSequences);
@@ -1628,13 +1628,13 @@ void IFilterCounter::UnTrigger() // FUNCTION: SHH 0x104e4320 // FUNCTION: SHH360
 
 
 
-void IFilterCounter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e4580
+void IFilterCounter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e4580 // FUNCTION: SHH360 0x8250cee0
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("Filter_Counter", 32.0f));
 	ITrigger::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 bool IFilterCounter::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x104e46a0 // FUNCTION: SHH360 0x82512b40
 {
 	bool bReturn = Parent::GetDebugWatchInfo(dList, mode, worldOrigin);
@@ -1782,7 +1782,6 @@ void ITriggerCinematics::Prop_Serialize() // FUNCTION: SHH 0x104e50d0 // FUNCTIO
 	GetClassScriptDef()->Prop_AddGrpList_("Items", m_dData, 16, 0, __FILE__, __LINE__);
 }
 
-
 void ITriggerCinematics::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x104e5130 // FUNCTION: SHH360 0x82512f30
 {
 	IObject::Serialize(aArchive);
@@ -1798,8 +1797,10 @@ void ITriggerCinematics::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x104e51
 			}
 		}
 	}
-}void ITriggerCinematics::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e5240
+}
+void ITriggerCinematics::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e5240 // FUNCTION: SHH360 0x8250d040
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("TriggerCinematics", 32.0f));
 	for (int i = 0; i < m_dData.Length(); ++i)
 	{
@@ -1810,9 +1811,8 @@ void ITriggerCinematics::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x104e51
 		}
 	}
 	IEntity::SlayEd_QueryDrawInfo(dList);
+#endif
 }
-
-
 
 
 
