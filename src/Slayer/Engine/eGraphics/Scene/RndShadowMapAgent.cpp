@@ -982,15 +982,19 @@ bool TRndShadowMapAgent::HiResShadowMappingEnabled() // FUNCTION: SHH 0x11129500
 }
 
 
-void TRndShadowMapAgent::ResetResources(const bool bDelete) // FUNCTION: SHH 0x11129510 // STUB: SHH360 0x8294a798
+void TRndShadowMapAgent::ResetResources(const bool bDelete) // FUNCTION: SHH 0x11129510 // FUNCTION: SHH360 0x8294a798
 {
+#ifdef _XBOX
+	s_bResetShadowGrid = true;
+	s_projectorRegistry[RndThreadIndex()].m_mergeStateFlags = 1;
+#else
 	s_bUpdateGlobalProjector = true;
 	s_projectorRegistry[0].m_mergeStateFlags = 1;
+#endif
 	s_bClearSharedShadowmaps = true;
 }
 
-
-void TRndGridProj::Allocate(TGridData& gridData) // FUNCTION: SHH 0x11129530 // STUB: SHH360 0x8294b838
+void TRndGridProj::Allocate(TGridData& gridData) // FUNCTION: SHH 0x11129530 // FUNCTION: SHH360 0x8294b838
 {
 	m_matrix.rl = TVector(gridData.m_xOffset, gridData.m_yOffset, 0.0f);
 	for (unsigned int i = 0; i < 2; ++i)
@@ -1018,17 +1022,13 @@ void TRndGridProj::Allocate(TGridData& gridData) // FUNCTION: SHH 0x11129530 // 
 		}
 		m_pSunSamplerProjector[i]->m_shadowMap.SetAtlasArea(RND_SHADOWMAP_STATIC, &gridData.m_staticAtlasArea);
 		m_pSunSamplerProjector[i]->m_shadowMap.SetAtlasArea(RND_SHADOWMAP_DYNAMIC, &gridData.m_dynamicAtlasArea);
+#ifdef _XBOX
+		m_pSunSamplerProjector[i]->SetViewport(0, 0, static_cast<int>(gridData.m_staticAtlasArea.width), static_cast<int>(gridData.m_staticAtlasArea.height));
+#else
 		m_pSunSamplerProjector[i]->SetViewport(gridData.m_staticAtlasArea);
+#endif
 	}
 	s_sunlightFrozen += 2;
-
-
-
-
-
-
-
-
 
 
 
@@ -1148,7 +1148,7 @@ void TRndSunlightGrid::Update(TRndCamera* pCamera, TRndProjectorLight* pMasterLi
 
 }
 
-unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndProjectorLight* pMasterLight, TRndProjectorLight** ppLight, bool sunLightStatusHasChanged) // FUNCTION: SHH 0x1112a0b0 // STUB: SHH360 0x8294c438
+unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndProjectorLight* pMasterLight, TRndProjectorLight** ppLight, bool sunLightStatusHasChanged) // FUNCTION: SHH 0x1112a0b0 // FUNCTION: SHH360 0x8294c438
 {
 
 	unsigned int numLights = 0;
@@ -1164,15 +1164,22 @@ unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndP
 		bool updateGlobalMatrix = false;
 		unsigned int nextSampleIdx = (s_bufferIdx + 1) & 1;
 
+#ifdef _XBOX
+		if (!s_bGridCreated)
+		{
+			s_bGridCreated = true;
+			const unsigned int width = static_cast<unsigned int>(s_masterLightViewport.width);
+			const unsigned int height = static_cast<unsigned int>(s_masterLightViewport.height);
+			pMasterLight->SetViewport(0, 0, width, height);
+			pMasterLight->m_shadowMap.SetAtlasArea(RND_SHADOWMAP_STATIC, &s_masterLightViewport);
+#else
 		if (!s_bAllocatedDBShadowMap)
 		{
 			s_bAllocatedDBShadowMap = true;
 			const unsigned int width = static_cast<unsigned int>(s_masterLightViewport.width);
 			const unsigned int height = static_cast<unsigned int>(s_masterLightViewport.height);
-
-
-
 			pMasterLight->TRndCamera::SetViewport(s_masterLightViewport);
+#endif
 			pMasterLight->m_flags &= ~(RND_LIGHT_FLAG_AFFECTSSTATIC | RND_LIGHT_FLAG_AFFECTSCHARACTERS | RND_LIGHT_FLAG_AFFECTSPROPS);
 			pMasterLight->m_flags |= RND_LIGHT_FLAG_SM_UPDATESTATIC | 0x10000000 | 0x40;
 			pMasterLight->SetSlopeBias(4.5f);
@@ -1186,16 +1193,13 @@ unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndP
 
 
 
-
-
-
-
-
-
-
 		if (TRndDeviceManager::RenderTargetsWereReset())
 		{
+#ifdef _XBOX
+			s_bResetShadowGrid = true;
+#else
 			s_bUpdateGlobalProjector = true;
+#endif
 			pMasterLight->m_flags |= RND_LIGHT_FLAG_SM_UPDATESTATIC;
 		}
 
@@ -1220,17 +1224,13 @@ unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndP
 
 
 
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+		if (s_bResetShadowGrid)
+#else
 		if (s_bUpdateGlobalProjector)
+#endif
 		{
-			s_projectorRegistry[0].m_mergeStateFlags = 1;
+			s_projectorRegistry[RndThreadIndex()].m_mergeStateFlags = 1;
 			s_sunFocusPos = pCamera->GetMatrix().GetTranslation();
 			s_sunlightGrid.Update(pCamera, pMasterLight, numLights, ppLight);
 		}
@@ -1322,16 +1322,16 @@ unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndP
 
 			camDir.y = 0.0f;
 			camDir.Normalize();
-			camDir *= s_pSunlightFarProjector->GetFOV() * 0.5;
+			camDir *= s_pSunlightFarProjector->GetFOV() * TRndScalar(0.5);
 			camPos += camDir;
 		}
 
-		TVector2 snapScale(5600.0 / static_cast<float>(s_gridResResolution), 2800.0 / static_cast<float>(s_gridResTexStep));
+		TVector2 snapScale(TRndScalar(5600.0) / static_cast<float>(s_gridResResolution), TRndScalar(2800.0) / static_cast<float>(s_gridResTexStep));
 		TVector newPos = s_pSunlightFarProjector->GetViewMatrix() * camPos;
-		int snapx = static_cast<int>(static_cast<double>(newPos.x) / snapScale.x);
-		int snapy = static_cast<int>(static_cast<double>(newPos.y) / snapScale.y);
-		float newx = static_cast<float>(snapx) * static_cast<double>(snapScale.x);
-		float newy = static_cast<float>(snapy) * static_cast<double>(snapScale.y);
+		int snapx = static_cast<int>(static_cast<TRndScalar>(newPos.x) / snapScale.x);
+		int snapy = static_cast<int>(static_cast<TRndScalar>(newPos.y) / snapScale.y);
+		float newx = static_cast<float>(snapx) * static_cast<TRndScalar>(snapScale.x);
+		float newy = static_cast<float>(snapy) * static_cast<TRndScalar>(snapScale.y);
 		s_sunFocusPos = s_pSunlightFarProjector->GetMatrix() * TVector(newx, newy, newPos.z);
 
 
@@ -1495,7 +1495,7 @@ TRndTexture* TRndShadowMapAgent::GetShadowmapTexture() // FUNCTION: SHH 0x1112ab
 }
 
 
-void TRndShadowMapAgent::SetReservedSunAtlasData(TRndProjectorLight* pSunProjector) // FUNCTION: SHH 0x1112ab60 // STUB: SHH360 0x8294d760
+void TRndShadowMapAgent::SetReservedSunAtlasData(TRndProjectorLight* pSunProjector) // FUNCTION: SHH 0x1112ab60 // FUNCTION: SHH360 0x8294d760
 {
 
 
@@ -1505,7 +1505,12 @@ void TRndShadowMapAgent::SetReservedSunAtlasData(TRndProjectorLight* pSunProject
 	const float ypos = s_masterLightViewport.y;
 	const float width = s_masterLightViewport.width;
 	const float height = s_masterLightViewport.height;
+#ifdef _XBOX
+	pSunProjector->SetViewport(0, 0, static_cast<int>(width), static_cast<int>(height));
+	pSunProjector->m_shadowMap.SetAtlasArea(RND_SHADOWMAP_STATIC, &s_masterLightViewport);
+#else
 	pSunProjector->TRndCamera::SetViewport(s_masterLightViewport);
+#endif
 
 
 	pSunProjector->m_atlas.m_shadowViewport.x = xpos;
@@ -1523,17 +1528,12 @@ void TRndShadowMapAgent::SetReservedSunAtlasData(TRndProjectorLight* pSunProject
 
 
 
-
-
-
-
-
 	TRndTexture* pRenderTarget = s_gridProjCache[2].GetRenderTarget(RND_SHADOWMAP_STATIC);
 	TRectangle shadowTexelViewport(xpos, ypos, width, height);
-	shadowTexelViewport.x += 0.5;
-	shadowTexelViewport.y += 0.5;
-	shadowTexelViewport.width -= 1.0;
-	shadowTexelViewport.height -= 1.0;
+	shadowTexelViewport.x += TRndScalar(0.5);
+	shadowTexelViewport.y += TRndScalar(0.5);
+	shadowTexelViewport.width -= TRndScalar(1.0);
+	shadowTexelViewport.height -= TRndScalar(1.0);
 	pSunProjector->m_atlas.m_shadowViewportTexelCorrected = shadowTexelViewport;
 	TRectangle textureViewport;
 	textureViewport.x = shadowTexelViewport.x / static_cast<float>(pRenderTarget->Width());

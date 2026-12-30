@@ -125,6 +125,16 @@ private:
 	Vertex m_Vertices[s_MaxVertices];
 	int m_UsedVertexCount;
 };
+#ifdef _XBOX
+static unsigned __int64 endDecal = 0;
+static unsigned __int64 startDecal = 0;
+static unsigned int gNumVerticesThisFrame = 0;
+static unsigned int gNumLocksThisFrame = 0;
+static unsigned int gLargestNumVertices = 0;
+static unsigned int gLargestNumLocks = 0;
+static float gLastMSDecalGenerationThisFrame = 0.0f;
+static float gLargestMSDecalGeneration = 0.0f;
+#else
 static unsigned __int64 endDecal; // GLOBAL: SHH 0x11e0daa0
 static unsigned __int64 startDecal; // GLOBAL: SHH 0x11e0daa8
 static unsigned int gNumVerticesThisFrame; // GLOBAL: SHH 0x11e0dab0
@@ -133,19 +143,9 @@ static unsigned int gLargestNumVertices; // GLOBAL: SHH 0x11e0dab8
 static unsigned int gLargestNumLocks; // GLOBAL: SHH 0x11e0dabc
 static float gLastMSDecalGenerationThisFrame; // GLOBAL: SHH 0x11e0dac0
 static float gLargestMSDecalGeneration; // GLOBAL: SHH 0x11e0dac4
+#endif
 // GLOBAL: SHH 0x11e0dad0
 static DecalVertexPool s_VertexScratchPool;
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -681,7 +681,7 @@ void TRndDecalAgent::OnMapUnload() // FUNCTION: SHH 0x11103370 // FUNCTION: SHH3
 	ClearDecals();
 }
 
-void ExpandClippedVertices(const TRndDecalInterface::TDecal& decal, const WorkFace& face, WorkFace::Vertex* vertices, const int vertexCount) // FUNCTION: SHH 0x11103380 // STUB: SHH360 0x8292a1c0
+void ExpandClippedVertices(const TRndDecalInterface::TDecal& decal, const WorkFace& face, WorkFace::Vertex* vertices, const int vertexCount) // FUNCTION: SHH 0x11103380 // STUB: SHH360 0x8292a1c0 // Normalization and UV dot products accumulate in a different order.
 {
 
 
@@ -755,13 +755,13 @@ void ExpandClippedVertices(const TRndDecalInterface::TDecal& decal, const WorkFa
 		}
 	}
 	const float determinant = (x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1);
-	if (determinant == 0.0)
+	if (determinant == TRndScalar(0.0))
 		return;
 
-	const float reciprocalWidth = 1.0 / decal.m_width;
-	const float reciprocalHeight = 1.0 / decal.m_height;
+	const float reciprocalWidth = TRndScalar(1.0) / decal.m_width;
+	const float reciprocalHeight = TRndScalar(1.0) / decal.m_height;
 
-	const float reciprocalDeterminant = 1.0 / determinant;
+	const float reciprocalDeterminant = TRndScalar(1.0) / determinant;
 
 	for (int i = 0; i < vertexCount; ++i)
 	{
@@ -798,7 +798,7 @@ void ExpandClippedVertices(const TRndDecalInterface::TDecal& decal, const WorkFa
 		weights.x = ((x2 - x0) * (y3 - y0) - (x3 - x0) * (y2 - y0)) * reciprocalDeterminant;
 		weights.y = ((x3 - x0) * (y1 - y0) - (x1 - x0) * (y3 - y0)) * reciprocalDeterminant;
 
-		weights.z = 1.0 - weights.x - weights.y;
+		weights.z = TRndScalar(1.0) - weights.x - weights.y;
 
 		vertex.m_position = face.m_vertices[0].m_position * weights.x + face.m_vertices[1].m_position * weights.y + face.m_vertices[2].m_position * weights.z;
 		vertex.m_normal = face.m_vertices[0].m_normal * weights.x + face.m_vertices[1].m_normal * weights.y + face.m_vertices[2].m_normal * weights.z;
@@ -817,12 +817,12 @@ void ExpandClippedVertices(const TRndDecalInterface::TDecal& decal, const WorkFa
 		const float normalDot = vertex.m_normal ^ direction;
 		float alpha = MathAbs(normalDot - decal.m_surfaceNormalACosTolerance) / (1.0f - decal.m_surfaceNormalACosTolerance);
 
-		alpha = MClamp(alpha, 0.0, 1.0);
+		alpha = MClamp(alpha, TRndScalar(0.0), TRndScalar(1.0));
 		alpha = 1.0f - powf(1.0f - alpha, 3.0f);
-		vertex.m_alpha = static_cast<unsigned char>(MMin(MMax(alpha, 0.0), 1.0) * 255.0);
+		vertex.m_alpha = static_cast<unsigned char>(MMin(MMax(alpha, TRndScalar(0.0)), TRndScalar(1.0)) * TRndScalar(255.0));
 
-		vertex.m_uv.x = (decal.m_decalMatrix.rx ^ ((vertex.m_position - decal.m_decalMatrix.rl) * reciprocalWidth)) + 0.5;
-		vertex.m_uv.y = (decal.m_decalMatrix.ry ^ ((vertex.m_position - decal.m_decalMatrix.rl) * reciprocalHeight)) + 0.5;
+		vertex.m_uv.x = (decal.m_decalMatrix.rx ^ ((vertex.m_position - decal.m_decalMatrix.rl) * reciprocalWidth)) + TRndScalar(0.5);
+		vertex.m_uv.y = (decal.m_decalMatrix.ry ^ ((vertex.m_position - decal.m_decalMatrix.rl) * reciprocalHeight)) + TRndScalar(0.5);
 
 
 
@@ -1206,7 +1206,7 @@ void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // 
 	}
 }
 
-void ClipTriangles(const DecalWorkData& workData, const WorkFace& face, WorkFace::Vertex* targetBuffer, unsigned int& finalNumberOfVertices) // FUNCTION: SHH 0x11105620 // STUB: SHH360 0x8292b1a8
+void ClipTriangles(const DecalWorkData& workData, const WorkFace& face, WorkFace::Vertex* targetBuffer, unsigned int& finalNumberOfVertices) // FUNCTION: SHH 0x11105620 // STUB: SHH360 0x8292b1a8 // One plane-distance multiply-add has reversed factors.
 {
 	WorkFace::Vertex aBuffer[DecalWorkData::sizeOfClipedVertexBuffer * 3];
 	unsigned int aBufferUsed = 0;
@@ -1308,16 +1308,10 @@ void ClipTriangles(const DecalWorkData& workData, const WorkFace& face, WorkFace
 
 
 
-bool TRndDecalAgent::CalculateDecalVertexData(TRndDecalInterface::TDecal& decal) // FUNCTION: SHH 0x11105cb0 // STUB: SHH360 0x8292b6f0
+bool TRndDecalAgent::CalculateDecalVertexData(TRndDecalInterface::TDecal& decal) // FUNCTION: SHH 0x11105cb0 // STUB: SHH360 0x8292b6f0 // Two clipping and bounding-box sums have reversed operands.
 {
 
 	decal.m_surfaceNormalACosTolerance = MMin(MMax(MathAbs(decal.m_surfaceNormalACosTolerance), 0.01), 1.0);
-
-
-
-
-
-
 
 
 
@@ -1340,17 +1334,23 @@ bool TRndDecalAgent::CalculateDecalVertexData(TRndDecalInterface::TDecal& decal)
 	workData.clippingPlanes[BOTTOM_PLANE].Set(decalMatrix.ry, (-decalMatrix.ry * decal.m_height) / 2.0f + decalMatrix.GetTranslation());
 	workData.clippingPlanes[TOP_PLANE].Set(-decalMatrix.ry, (decalMatrix.ry * decal.m_height) / 2.0f + decalMatrix.GetTranslation());
 
+#ifdef _XBOX
+	workData.boundingBox.AddPoint(decalMatrix.rl + (decalMatrix.rx * decal.m_width) / 2.0f);
+	workData.boundingBox.AddPoint(decalMatrix.rl + (-decalMatrix.rx * decal.m_width) / 2.0f);
+	workData.boundingBox.AddPoint(decalMatrix.rl + (decalMatrix.ry * decal.m_height) / 2.0f);
+	workData.boundingBox.AddPoint(decalMatrix.rl + (-decalMatrix.ry * decal.m_height) / 2.0f);
+	workData.boundingBox.AddPoint(decalMatrix.rl + (decalMatrix.rz * decal.m_depth) / 2.0f);
+	workData.boundingBox.AddPoint(decalMatrix.rl + (-decalMatrix.rz * decal.m_depth) / 2.0f);
+	workData.boundingBox.ToSphere(workData.boundCenter, workData.boundRadius);
+#else
 	workData.boundingBox.AddPoint(decalMatrix.GetTranslation() + (decalMatrix.rx * decal.m_width) / 2.0f);
 	workData.boundingBox.AddPoint(decalMatrix.GetTranslation() + (-decalMatrix.rx * decal.m_width) / 2.0f);
 	workData.boundingBox.AddPoint(decalMatrix.GetTranslation() + (decalMatrix.ry * decal.m_height) / 2.0f);
 	workData.boundingBox.AddPoint(decalMatrix.GetTranslation() + (-decalMatrix.ry * decal.m_height) / 2.0f);
 	workData.boundingBox.AddPoint(decalMatrix.GetTranslation() + (decalMatrix.rz * decal.m_depth) / 2.0f);
 	workData.boundingBox.AddPoint(decalMatrix.GetTranslation() + (-decalMatrix.rz * decal.m_depth) / 2.0f);
-
 	workData.boundCenter = workData.boundingBox.GetCenter(); workData.boundRadius = workData.boundingBox.GetRadius();
-
-
-
+#endif
 	startDecal = TTimerManager::GetClocksDelta(0);
 	workData.numberOfTrianglesProcessed = 0;
 	workData.numberOfTrianglesSphereCulled = 0;

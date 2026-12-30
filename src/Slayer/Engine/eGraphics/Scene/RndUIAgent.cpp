@@ -16,7 +16,7 @@ TRndUIAgent::~TRndUIAgent() // FUNCTION: SHH 0x1113f8a0 // FUNCTION: SHH360 0x82
 
 
 
-void TRndUIAgent::Execute() // FUNCTION: SHH 0x1113f930 // STUB: SHH360 0x8295cad8
+void TRndUIAgent::Execute() // FUNCTION: SHH 0x1113f930 // FUNCTION: SHH360 0x8295cad8
 {
 	TRndSceneLink* camera = m_pInputLists[0]->m_cameraList.GetHead();
 

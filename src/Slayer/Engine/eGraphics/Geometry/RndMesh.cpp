@@ -912,18 +912,18 @@ void TRndMeshRef::CreateFromTemplate(const TRndMeshStatic* pTemplate) // FUNCTIO
 
 
 
-void TRndMeshRef::MapUnloadCleanup() // FUNCTION: SHH 0x1104c840 // STUB: SHH360 0x82866ff0
+void TRndMeshRef::MapUnloadCleanup() // FUNCTION: SHH 0x1104c840 // FUNCTION: SHH360 0x82866ff0
 {
 	unsigned short iGeom;
+#ifdef _XBOX
+	TRndRenderable::MapUnloadCleanup();
+#else
 	for (int hintIdx = 0; hintIdx < static_cast<int>(sizeof(m_visualHints) / sizeof(m_visualHints[0])); ++hintIdx)
 		m_visualHints[hintIdx].OnMapUnload();
+#endif
 	for (iGeom = 0; iGeom < m_pTemplate->m_numGeometries; ++iGeom)
 		m_pGeometries[iGeom].MapUnloadCleanup();
-
 }
-
-
-
 
 void TRndMeshStatic::CreateFromTemplate(const TRndMeshStatic* pTemplate, const TResource<TRndModel>& pParentModel) // FUNCTION: SHH 0x1104c8d0 // FUNCTION: SHH360 0x8286bc30
 {

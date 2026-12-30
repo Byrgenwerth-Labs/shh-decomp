@@ -134,7 +134,7 @@ RND_PROTECTED:
 public: TRndRenderableType GetRenderableType() const { return m_type; }
 	void SetGhostingStateFlag();
 	void ClearGhostingStateFlag();
-	bool IsGhosted() const { return (m_stateFlags & 0x4) != 0; }
+	RND_FORCEINLINE bool IsGhosted() const { return (m_stateFlags & 0x4) != 0; }
 	void DisableFrustumCulling();
 	void EnableFrustumCulling();
 	bool IsCharacter() const;
@@ -192,13 +192,13 @@ RND_FORCEINLINE bool TRndRenderable::IsInvisible() const // FUNCTION: SHH360 0x8
 	return (m_stateFlags & INVISIBLE_FLAGS) != 0;
 }
 
-inline void TRndRenderable::SetGhostingStateFlag()
+RND_FORCEINLINE void TRndRenderable::SetGhostingStateFlag()
 {
 	enum { GHOSTING = 0x4 };
 	m_stateFlags += GHOSTING;
 }
 
-inline void TRndRenderable::ClearGhostingStateFlag()
+RND_FORCEINLINE void TRndRenderable::ClearGhostingStateFlag()
 {
 	enum { GHOSTING = 0x4 };
 	m_stateFlags -= GHOSTING;

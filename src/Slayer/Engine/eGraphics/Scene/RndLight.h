@@ -264,7 +264,7 @@ public:
 	void RemoveFromRenderable(TRndRenderable* pRenderable);
 	void SetActive(bool active) { m_bEnabled[RndThreadIndex()] = active; }
 	bool IsActive() const { return m_bEnabled[RndThreadIndex()]; } bool IsRealTime() const { unsigned int flags = m_flags; if (m_flags & RND_LIGHT_FLAG_LIGHTMAPPED) flags &= ~RND_LIGHT_FLAG_AFFECTSSTATIC; if (flags & (RND_LIGHT_FLAG_AFFECTSSTATIC | RND_LIGHT_FLAG_AFFECTSCHARACTERS | RND_LIGHT_FLAG_AFFECTSPROPS | RND_LIGHT_FLAG_SUNLIGHT | RND_LIGHT_FLAG_AFFECTS_PARTICLES)) return true; return false; }
-	void SetColor(const TRGB& col) { m_color[RndThreadIndex()] = TRndColorConvert(col); } // rndlight.h:213
+	RND_FORCEINLINE void SetColor(const TRGB& col) { m_color[RndThreadIndex()] = TRndColorConvert(col); } // rndlight.h:213
 	const TRndColor& GetColor() const { return m_color[RndThreadIndex()]; }
 	TRndLightAttenuationType GetAttenuationType() const { return m_attenuationType; }
 	float GetAttenuationPower() const { return m_attenuationPower; }
@@ -491,16 +491,6 @@ public:
 
 
 
-
-
-
-
-
-
-
-
-
-
 struct TRndTexture;
 struct TRndProjectorLightShaderConstants;
 struct TRndImmGeometry;
@@ -560,8 +550,18 @@ private:
 	void SetDepthBias(const float bias) { TRndCamera::SetDepthBias(bias); }
 	void SetSlopeBias(const float bias) { TRndCamera::SetSlopeBias(bias); }
 	void SetCamUsage(unsigned short);
+#ifdef _XBOX
+RND_PRIVATE:
+	void SetViewport(const TRectangle& dimensions) { TRndCamera::SetViewport(dimensions); } // FUNCTION: SHH360 0x82948458 ?SetViewport@TRndProjectorLight@@QAAXABUTRectangle@@@Z
+	__forceinline void SetViewport(const int vx, const int vy, const int vwidth, const int vheight) // FUNCTION: SHH360 0x82948460 ?SetViewport@TRndProjectorLight@@QAAXHHHH@Z
+	{
+		SetViewport(TRectangle((float)vx, (float)vy, (float)vwidth, (float)vheight));
+	}
+private:
+#else
 	void SetViewport(const TRectangle& dimensions) { TRndCamera::SetViewport(dimensions); }
 	void SetViewport(const int vx, const int vy, const int vwidth, const int vheight);
+#endif
 	void SetTextureViewport(const TRectangle& dimensions);
 	void SetClearFunction(const unsigned char flags, const TColor, const float, const unsigned int);
 	void AddVisualFX(TRndVFX*, const eFXPassType);

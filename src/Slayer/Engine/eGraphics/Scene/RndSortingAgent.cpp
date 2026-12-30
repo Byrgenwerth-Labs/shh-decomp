@@ -81,16 +81,12 @@ inline void TRndSortBand::Init(unsigned int bias) {
 	m_ppNodes = &m_pNodes;
 }
 
-
-
-
-
 inline void TRndSortNodeBias::operator+=(unsigned char group) {
 	data += static_cast<unsigned int>(group) << 24;
 }
 struct TRndConcatenatedGeometry : public TRndGeometry
 {
-	TRndConcatenatedGeometry(TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113e820 // STUB: SHH360 0x82956668
+	TRndConcatenatedGeometry(TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113e820 // FUNCTION: SHH360 0x82956668
 	{
 		m_pTransformParent = pRenderable->m_pTransformParent;
 		m_stateFlags = pRenderable->m_stateFlags;
@@ -110,15 +106,19 @@ struct TRndConcatenatedGeometry : public TRndGeometry
 		unk90 = pGeometry->unk90;
 #endif
 		m_profileNumPolys = pGeometry->m_profileNumPolys;
+#ifndef _XBOX
 		m_visualHints[0].SetParent(&pRenderable->m_visualHints[0]);
+#endif
 	}
-	virtual ~TRndConcatenatedGeometry() // FUNCTION: SHH 0x1113ea30 // FUNCTION: SHH 0x1113ea10 ??_GTRndConcatenatedGeometry@@UAEPAXI@Z // STUB: SHH360 0x82956750 // STUB: SHH360 0x829567c0
+	virtual ~TRndConcatenatedGeometry() // FUNCTION: SHH 0x1113ea30 // FUNCTION: SHH 0x1113ea10 ??_GTRndConcatenatedGeometry@@UAEPAXI@Z // FUNCTION: SHH360 0x82956750 // FUNCTION: SHH360 0x829567c0
 	{
 		m_pVtxFormat = 0;
 		m_pVtxStreams = 0;
 		m_numVtxStreams = 0;
 		m_pIndexBuffer = 0;
+#ifndef _XBOX
 		m_visualHints[0].SetParent(0);
+#endif
 	}
 	void AppendGeometry(TRndGeometry* pGeometry)
 	{

@@ -78,7 +78,7 @@ RND_FORCEINLINE void TRndProjectorLight::SetTexture(TResource<TRndTexture> pText
 }
 
 
-inline bool TRndLight::AddToRenderList(unsigned int groupBitVector) // FUNCTION: SHH 0x102977c0 // FUNCTION: SHH360 0x8237b3e0
+RND_FORCEINLINE bool TRndLight::AddToRenderList(unsigned int groupBitVector) // FUNCTION: SHH 0x102977c0 // FUNCTION: SHH360 0x8237b3e0
 {
 	ASSERTMSG((m_flags & RND_LIGHT_FLAG_LIMITED_ACCESS)==0, "Can not add a static sector light to the render list!");
 	return _AddToRenderList(groupBitVector, false);
@@ -107,7 +107,7 @@ inline bool TRndLight::AddToRenderList(unsigned int groupBitVector) // FUNCTION:
 
 
 
-inline void TRndPixelLight::SetAttenuationType(TRndLightAttenuationType attenuationType, float power) // FUNCTION: SHH 0x10466680 // FUNCTION: SHH360 0x824bc478
+RND_FORCEINLINE void TRndPixelLight::SetAttenuationType(TRndLightAttenuationType attenuationType, float power) // FUNCTION: SHH 0x10466680 // FUNCTION: SHH360 0x824bc478
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	m_attenuationType = attenuationType;
@@ -183,7 +183,7 @@ RND_FORCEINLINE void TRndProjectorLight::SetTextureViewport(const TRectangle& di
 
 
 
-RND_FORCEINLINE void TRndPixelLight::SetOuter(float r) // FUNCTION: SHH 0x10466790 // STUB: SHH360 0x824bc528
+RND_FORCEINLINE void TRndPixelLight::SetOuter(float r) // FUNCTION: SHH 0x10466790 // FUNCTION: SHH360 0x824bc528
 {
 	SetFOV(r);
 	if (r == m_innerAngle)
@@ -193,7 +193,7 @@ RND_FORCEINLINE void TRndPixelLight::SetOuter(float r) // FUNCTION: SHH 0x104667
 	m_cosOuterAngle = MCos(r * TRndScalar(0.5));
 }
 
-RND_FORCEINLINE void TRndPixelLight::SetInner(float r) // FUNCTION: SHH 0x10466860 // STUB: SHH360 0x824bc600
+RND_FORCEINLINE void TRndPixelLight::SetInner(float r) // FUNCTION: SHH 0x10466860 // FUNCTION: SHH360 0x824bc600
 {
 	m_innerAngle = r;
 	if (r == GetFOV())

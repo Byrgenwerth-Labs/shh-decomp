@@ -25,7 +25,7 @@ RND_FORCEINLINE TRndMeshStatic* TRndModel::GetMesh(unsigned short meshIdx) const
 
 
 
-inline void TRndModel::SetVisible(bool bActive)
+RND_FORCEINLINE void TRndModel::SetVisible(bool bActive)
 {
 	if (bActive) ClearGhostingStateFlag();
 	else SetGhostingStateFlag();
@@ -36,7 +36,7 @@ inline void TRndModel::GetLocalBoundSphere(unsigned short meshIdx, TBoundSphere&
 	GetMesh(meshIdx)->GetTemplate()->GetBoundSphere(sphere);
 }
 
-inline void TRndModel::GetLocalBoundBox(unsigned short meshIdx, TBoundBox& box) const
+RND_FORCEINLINE void TRndModel::GetLocalBoundBox(unsigned short meshIdx, TBoundBox& box) const
 {
 	GetMesh(meshIdx)->GetTemplate()->GetBoundBox(box);
 }

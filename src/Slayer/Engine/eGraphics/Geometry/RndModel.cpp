@@ -436,18 +436,26 @@ void TRndModel::Render() // FUNCTION: SHH 0x11051970 // FUNCTION: SHH360 0x8286c
 
 }
 
-TRndModel* TRndModel::LoadFromFileAndReturnNewModel(const char* name) // FUNCTION: SHH 0x110519e0 // STUB: SHH360 0x828738e0
+TRndModel* TRndModel::LoadFromFileAndReturnNewModel(const char* name) // FUNCTION: SHH 0x110519e0 // FUNCTION: SHH360 0x828738e0
 {
 	TRndModel* pNewModel = 0;
 	TFileName filename(name, LOWERCASE);
 	if (!IStandard->base.pIF->pStaticParams || (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->disableMemoryImages))
 	{
+#ifdef _XBOX
+		filename.SetExt("x2_mdl");
+#else
 		filename.SetExt("pc_mdl");
+#endif
 	}
 	const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, filename.GetFullFilePath(), false);
 	if (!StdFile::GetError(fileHandle))
 	{
 		TArchiveReadFile tArchive(fileHandle, false);
+#ifdef _XBOX
+		if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->disableMemoryImages)
+			tArchive.SetRequiresEndianSwap(true);
+#endif
 		pNewModel = LoadFromArchive(tArchive, false);
 		StdFile::Close(fileHandle);
 	}
@@ -466,15 +474,7 @@ TRndModel* TRndModel::LoadFromFileAndReturnNewModel(const char* name) // FUNCTIO
 
 
 
-
-
-
-
-
-
-
-
-bool TRndModel::LoadFromFileIntoResource(const char* name, TResource<TRndModel>& returnedResource) // FUNCTION: SHH 0x11051af0 // STUB: SHH360 0x828739e0
+bool TRndModel::LoadFromFileIntoResource(const char* name, TResource<TRndModel>& returnedResource) // FUNCTION: SHH 0x11051af0 // FUNCTION: SHH360 0x828739e0
 {
 
 	TRndModel* model = 0;
@@ -484,11 +484,11 @@ bool TRndModel::LoadFromFileIntoResource(const char* name, TResource<TRndModel>&
 	{
 
 		TArchiveReadFile tArchive(fileHandle, false);
-
+#ifdef _XBOX
+		if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->disableMemoryImages)
+			tArchive.SetRequiresEndianSwap(true);
+#endif
 		model = LoadFromArchive(tArchive, false);
-
-
-
 		StdFile::Close(fileHandle);
 		returnedResource.SetPtr(model);
 		return true;
@@ -1995,13 +1995,17 @@ void TRndModel::RenderMeshUnlinkAll() // FUNCTION: SHH 0x110563e0 // FUNCTION: S
 
 
 }
-void TRndModel::Update() // FUNCTION: SHH 0x11056450 // STUB: SHH360 0x8286ed00
+void TRndModel::Update() // FUNCTION: SHH 0x11056450 // FUNCTION: SHH360 0x8286ed00
 {
 	if (m_numMeshes)
 	{
 		TMatrix4& worldMtx = m_worldTransform[RndThreadIndex()];
 		TVector modelScale;
+#ifdef _XBOX
+		modelScale.Set(worldMtx.rx.Length(), worldMtx.ry.Length(), worldMtx.rz.Length());
+#else
 		worldMtx.Get_Matrix3()->RetrieveScale(&modelScale);
+#endif
 		float maxAxisScale = MathMax(MathMax(modelScale.x, modelScale.y), modelScale.z);
 		int meshCnt = m_numMeshes;
 		TRndMeshStatic* pMesh = m_pMeshes;
@@ -2021,15 +2025,11 @@ void TRndModel::Update() // FUNCTION: SHH 0x11056450 // STUB: SHH360 0x8286ed00
 
 
 
-
-
-
-
 }
 
 
 
-void TRndModel::ClearPSDs() // FUNCTION: SHH 0x110566f0 // STUB: SHH360 0x8286d790
+void TRndModel::ClearPSDs() // FUNCTION: SHH 0x110566f0 // FUNCTION: SHH360 0x8286d790
 {
 	if (!m_pPSDData)
 		return;
@@ -2043,21 +2043,21 @@ void TRndModel::ClearPSDs() // FUNCTION: SHH 0x110566f0 // STUB: SHH360 0x8286d7
 
 
 	ASSERTMSG(m_pBlendShapeData, TString("PSD data found but no blend shape data!"));
-
-
+#ifdef _XBOX
+	float* pWeights = m_pBlendShapeData->m_pBlendShapeWeights[RndThreadIndex()];
+#else
 	float* pWeights = m_pBlendShapeData->GetBlendShapeWeights();
-
+#endif
 	for (unsigned int i = 0; i < m_pPSDData->m_numDriverBoneEntries; ++i)
 	{
 		unsigned int blendShapeID = m_pPSDData->m_pDriverBoneEntries[i].m_blendShapeID;
-
 		ASSERTMSG(blendShapeID < m_pBlendShapeData->m_numBlendShapes, TString("PSD Driver Bone Entry Corrupted."));
 		pWeights[blendShapeID] = 0.0f;
 	}
 }
 
 
-void TRndModel::ProcessPSDs() // FUNCTION: SHH 0x110569a0 // STUB: SHH360 0x82871a98
+void TRndModel::ProcessPSDs() // FUNCTION: SHH 0x110569a0 // STUB: SHH360 0x82871a98 // Weight accumulation has reversed floating-point operands.
 {
 	if (!m_pPSDData)
 		return;
@@ -2070,14 +2070,15 @@ void TRndModel::ProcessPSDs() // FUNCTION: SHH 0x110569a0 // STUB: SHH360 0x8287
 
 
 	ASSERTMSG(m_pBlendShapeData, TString("PSD data found but no blend shape data!"));
-
 	if (!ArePSDsEnabled())
 		return;
-
 	const unsigned int threadIdx = RndThreadIndex();
+#ifdef _XBOX
+	float* pWeights = m_pBlendShapeData->m_pBlendShapeWeights[threadIdx];
+#else
 	float* pWeights = m_pBlendShapeData->GetBlendShapeWeights();
+#endif
 	float* pAngles = m_pPSDData->m_pDriverBoneAngles[threadIdx];
-
 	for (unsigned int i = 0; i < m_pPSDData->m_numDriverBoneEntries; ++i)
 	{
 		float angle = pAngles[i];
@@ -2102,7 +2103,6 @@ void TRndModel::ProcessPSDs() // FUNCTION: SHH 0x110569a0 // STUB: SHH360 0x8287
 		}
 		pWeights[m_pPSDData->m_pDriverBoneEntries[i].m_blendShapeID] += result;
 	}
-
 
 
 }
@@ -2229,20 +2229,16 @@ void TRndModel::RemoveVisualHintFromMaterial(const TResource<TRndMaterial>& pMat
 
 
 
-void TRndModel::MapUnloadCleanup() // FUNCTION: SHH 0x11057120 // STUB: SHH360 0x8286d958
+void TRndModel::MapUnloadCleanup() // FUNCTION: SHH 0x11057120 // FUNCTION: SHH360 0x8286d958
 {
 	enum { NUM_VISUAL_HINT_MANAGERS = sizeof(m_visualHints) / sizeof(m_visualHints[0]) };
 	unsigned short numMeshes = m_numMeshes;
 	TRndMeshStatic* pMesh = m_pMeshes;
 	const unsigned int threadIdx = RndThreadIndex(); // The PC build keeps this initialization while clearing every visual-hint slot.
-
-
 	while (numMeshes--)
 	{
 		TRndGeometry* pGeometry = pMesh->m_pGeometries;
 		unsigned int numGeometries = pMesh->m_numGeometries;
-
-
 		while (numGeometries--)
 		{
 			pGeometry->MapUnloadCleanup();
@@ -2253,8 +2249,12 @@ void TRndModel::MapUnloadCleanup() // FUNCTION: SHH 0x11057120 // STUB: SHH360 0
 		pMesh->MapUnloadCleanup();
 		++pMesh;
 	}
+#ifdef _XBOX
+	TRndRenderable::MapUnloadCleanup();
+#else
 	for (int i = 0; i < NUM_VISUAL_HINT_MANAGERS; ++i)
 		m_visualHints[i].OnMapUnload();
+#endif
 }
 
 void TRndModel::MarkForDeletion() // FUNCTION: SHH 0x110571f0 // FUNCTION: SHH360 0x8286da00
