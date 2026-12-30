@@ -995,7 +995,7 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TScriptBindSystem>
 template bool TXMLDataLoader::XML_Deserialize<TInteractiveMeshScriptBindsXML>(const char*, TInteractiveMeshScriptBindsXML&, const TFileName&, bool);
 // FUNCTION: SHH 0x11192cd0 ??$XML_Deserialize@UTScriptBindSystem@@@TXMLDataLoader@@SA_NPBDAAUTScriptBindSystem@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x827ee180
 template bool TXMLDataLoader::XML_Deserialize<TScriptBindSystem>(const char*, TScriptBindSystem&, const TFileName&, bool);
-// FUNCTION: SHH 0x11193a90 ??$XML_SerializeBinary@UTScriptBindSystem@@@TXMLDataLoader@@SA_NAAUTScriptBindSystem@@ABUTFileName@@@Z // STUB: SHH360 0x827ed9e8
+// FUNCTION: SHH 0x11193a90 ??$XML_SerializeBinary@UTScriptBindSystem@@@TXMLDataLoader@@SA_NAAUTScriptBindSystem@@ABUTFileName@@@Z // FUNCTION: SHH360 0x827ed9e8
 template bool TXMLDataLoader::XML_SerializeBinary<TScriptBindSystem>(TScriptBindSystem&, const TFileName&);
 // FUNCTION: SHH 0x111948e0 ??$Res_DeserializeBinary@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x827eeba0
 template void* TXMLDataLoader::Res_DeserializeBinary<TInteractiveMeshScriptBindsXML>(TArchive&, int, const TFileName&, void*);

@@ -8956,7 +8956,7 @@ template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharac
 // FUNCTION: SHH 0x1053d280 ??$XML_ChildValue@UTString@@@TXMLPropertyFormatter@@QAEXPBDAAUTString@@@Z // FUNCTION: SHH360 0x82546630
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ChildValue<TString>(char const*, TString&);
-// FUNCTION: SHH 0x10541990 ??$XML_SerializeBinary@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NAAUTXML@ICharacterVariationManager@@ABUTFileName@@@Z // STUB: SHH360 0x8255fa60
+// FUNCTION: SHH 0x10541990 ??$XML_SerializeBinary@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NAAUTXML@ICharacterVariationManager@@ABUTFileName@@@Z // FUNCTION: SHH360 0x8255fa60
 template bool TXMLDataLoader::XML_SerializeBinary<ICharacterVariationManager::TXML>(ICharacterVariationManager::TXML&, TFileName const&);
 // FUNCTION: SHH 0x10545b00 ??$XML_ChildValue@UTString@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTString@@@Z // FUNCTION: SHH360 0x82544150
 template void TXMLPropertyTextStreamWriter::XML_ChildValue<TString>(TXMLPropertyFormatter&, char const*, TString&);

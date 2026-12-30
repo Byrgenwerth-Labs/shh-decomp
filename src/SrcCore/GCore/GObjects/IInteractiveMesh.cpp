@@ -13696,16 +13696,16 @@ TInstRenderData3DText::TInstRenderData3DText(const char* strText, const TVector2
 
 // FUNCTION: SHH 0x103e4720 ??$rtti_cast@UIMovingProp@@@@YAPAUIMovingProp@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8242d200
 template IMovingProp* rtti_cast<IMovingProp>(TRTTI*);
-// FUNCTION: SHH 0x103e3650 ??$XML_SerializeBinary@UTInteractiveMeshXML@@@TXMLDataLoader@@SA_NAAUTInteractiveMeshXML@@ABUTFileName@@@Z // STUB: SHH360 0x8246c330
+// FUNCTION: SHH 0x103e3650 ??$XML_SerializeBinary@UTInteractiveMeshXML@@@TXMLDataLoader@@SA_NAAUTInteractiveMeshXML@@ABUTFileName@@@Z // FUNCTION: SHH360 0x8246c330
 #include "XMLDataLoader.hpp"
 template bool TXMLDataLoader::XML_SerializeBinary<TInteractiveMeshXML>(TInteractiveMeshXML&, TFileName const&);
-// FUNCTION: SHH 0x103e3840 ??$XML_SerializeText@UTInteractiveMeshBindSystem@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshBindSystem@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8244f828
+// FUNCTION: SHH 0x103e3840 ??$XML_SerializeText@UTInteractiveMeshBindSystem@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshBindSystem@@ABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8244f828
 template bool TXMLDataLoader::XML_SerializeText<TInteractiveMeshBindSystem>(char const*, TInteractiveMeshBindSystem&, TFileName const&, void*);
-// FUNCTION: SHH 0x103e3ac0 ??$XML_SerializeBinary@UTInteractiveMeshBindSystem@@@TXMLDataLoader@@SA_NAAUTInteractiveMeshBindSystem@@ABUTFileName@@@Z // STUB: SHH360 0x8244d100
+// FUNCTION: SHH 0x103e3ac0 ??$XML_SerializeBinary@UTInteractiveMeshBindSystem@@@TXMLDataLoader@@SA_NAAUTInteractiveMeshBindSystem@@ABUTFileName@@@Z // FUNCTION: SHH360 0x8244d100
 template bool TXMLDataLoader::XML_SerializeBinary<TInteractiveMeshBindSystem>(TInteractiveMeshBindSystem&, TFileName const&);
-// FUNCTION: SHH 0x103e3cb0 ??$XML_SerializeText@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@PAX@Z // STUB: SHH360 0x824439b8
+// FUNCTION: SHH 0x103e3cb0 ??$XML_SerializeText@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@PAX@Z // FUNCTION: SHH360 0x824439b8
 template bool TXMLDataLoader::XML_SerializeText<TInteractiveMeshScriptBindsXML>(char const*, TInteractiveMeshScriptBindsXML&, TFileName const&, void*);
-// FUNCTION: SHH 0x103e3f30 ??$XML_SerializeBinary@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@@Z // STUB: SHH360 0x82440148
+// FUNCTION: SHH 0x103e3f30 ??$XML_SerializeBinary@UTInteractiveMeshScriptBindsXML@@@TXMLDataLoader@@SA_NAAUTInteractiveMeshScriptBindsXML@@ABUTFileName@@@Z // FUNCTION: SHH360 0x82440148
 template bool TXMLDataLoader::XML_SerializeBinary<TInteractiveMeshScriptBindsXML>(TInteractiveMeshScriptBindsXML&, TFileName const&);
 // FUNCTION: SHH 0x103f0950 ??$Res_DeserializeBinary@UTInteractiveMeshXML@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8246c428
 template void* TXMLDataLoader::Res_DeserializeBinary<TInteractiveMeshXML>(TArchive&, int, TFileName const&, void*);

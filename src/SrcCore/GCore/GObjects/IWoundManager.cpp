@@ -5507,7 +5507,7 @@ template void TXMLPropertyFormatter::XML_Element<TQuat>(char const*, TQuat&, cha
 template void TXMLPropertyFormatter::XML_Element<TAxisAngle>(char const*, TAxisAngle&, char const*, char const*);
 // FUNCTION: SHH 0x102e96a0 ??$XML_ElementList@UTMeshPart@TWoundXML@IWoundManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMeshPart@TWoundXML@IWoundManager@@@@H@Z // FUNCTION: SHH360 0x823c40e8
 template void TXMLPropertyFormatter::XML_ElementList<IWoundManager::TWoundXML::TMeshPart>(char const*, TArray<IWoundManager::TWoundXML::TMeshPart>&, int);
-// FUNCTION: SHH 0x102eaae0 ??$XML_SerializeBinary@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SA_NAAUTWoundXML@IWoundManager@@ABUTFileName@@@Z // STUB: SHH360 0x823c6820
+// FUNCTION: SHH 0x102eaae0 ??$XML_SerializeBinary@UTWoundXML@IWoundManager@@@TXMLDataLoader@@SA_NAAUTWoundXML@IWoundManager@@ABUTFileName@@@Z // FUNCTION: SHH360 0x823c6820
 template bool TXMLDataLoader::XML_SerializeBinary<IWoundManager::TWoundXML>(IWoundManager::TWoundXML&, TFileName const&);
 // FUNCTION: SHH 0x102ed6f0 ??$XML_Element@UTQuat@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTQuat@@11@Z // FUNCTION: SHH360 0x823b5078
 template void TXMLPropertyTextStreamWriter::XML_Element<TQuat>(TXMLPropertyFormatter&, char const*, TQuat&, char const*, char const*);

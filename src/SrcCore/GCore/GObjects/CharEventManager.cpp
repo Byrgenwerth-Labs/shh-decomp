@@ -906,10 +906,10 @@ template TCharEventManager::THashTemplate<GSound*>::~THashTemplate();
 template TCharEventManager::THashTemplate<TFXHandle*>::THashTemplate();
 // FUNCTION: SHH 0x10717b10 ??1?$THashTemplate@PAUTFXHandle@@@TCharEventManager@@QAE@XZ // FUNCTION: SHH360 0x82696998
 template TCharEventManager::THashTemplate<TFXHandle*>::~THashTemplate();
-// FUNCTION: SHH 0x1071ea30 ??$XML_SerializeBinary@UTCharEventTree@@@TXMLDataLoader@@SA_NAAUTCharEventTree@@ABUTFileName@@@Z // STUB: SHH360 0x8269a670
+// FUNCTION: SHH 0x1071ea30 ??$XML_SerializeBinary@UTCharEventTree@@@TXMLDataLoader@@SA_NAAUTCharEventTree@@ABUTFileName@@@Z // FUNCTION: SHH360 0x8269a670
 #include "XMLDataLoader.hpp"
 template bool TXMLDataLoader::XML_SerializeBinary<TCharEventTree>(TCharEventTree&, TFileName const&);
-// FUNCTION: SHH 0x1071ec20 ??$XML_SerializeText@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8269a768
+// FUNCTION: SHH 0x1071ec20 ??$XML_SerializeText@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8269a768
 template bool TXMLDataLoader::XML_SerializeText<TCharEventTree>(char const*, TCharEventTree&, TFileName const&, void*);
 // FUNCTION: SHH 0x1071eea0 ??$Res_DeserializeBinary@UTCharEventTree@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // FUNCTION: SHH360 0x8269a8b8
 template void* TXMLDataLoader::Res_DeserializeBinary<TCharEventTree>(TArchive&, int, TFileName const&, void*);
