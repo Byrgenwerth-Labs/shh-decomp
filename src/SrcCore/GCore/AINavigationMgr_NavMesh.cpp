@@ -11,7 +11,7 @@
 #include "AIPathKnowledgeMgr.h"
 #include "AIFaceValidators.h"
 #include "GCoreTimers.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -1109,17 +1109,17 @@ TNM_PathNode* TAINavigationMgr_NavMesh::GetPathNodeByID(int pathNodeID) // FUNCT
 
 
 
-
-
-
-
-bool TAINavigationMgr_NavMesh::IsWalkable(const TVector& vDestPos, const TVector* pStartPos, bool bNoOptimize) // FUNCTION: SHH 0x106a39c0 // STUB: SHH360 0x82642f48
+bool TAINavigationMgr_NavMesh::IsWalkable(const TVector& vDestPos, const TVector* pStartPos, bool bNoOptimize) // FUNCTION: SHH 0x106a39c0 // FUNCTION: SHH360 0x82642f48
 {
+#ifdef _XBOX
+	if (!bNoOptimize && m_fNextWalkableCheckTime > TAITools::GetElapsedTime())
+#else
 	if (!bNoOptimize && TAITools::GetElapsedTime() < m_fNextWalkableCheckTime)
+#endif
 		return m_bPrevWalkableResult;
 	m_bPrevWalkableResult = m_pAI->IsWalkable(vDestPos, pStartPos, true, 0.0f);
 	if (!bNoOptimize)
-		m_fNextWalkableCheckTime = TAITools::GetElapsedTime() + 1.0;
+		m_fNextWalkableCheckTime = TAITools::GetElapsedTime() + GCORE_REAL(1.0);
 	return m_bPrevWalkableResult;
 }
 

@@ -160,7 +160,7 @@ physics::TRagdoll::TGlobalMotorSettings::TGlobalMotorSettings() // FUNCTION: SHH
 	m_constantRecoveryVelocity = 1.0f;
 }
 
-void physics::TRagdoll::SetKeyframedBonesFromAnim(float elapsed, const TMatrix4& modelToWorld) // FUNCTION: SHH 0x10f97290 // STUB: SHH360 0x829c3cf8
+void physics::TRagdoll::SetKeyframedBonesFromAnim(float elapsed, const TMatrix4& modelToWorld) // FUNCTION: SHH 0x10f97290 // FUNCTION: SHH360 0x829c3cf8
 {
 	hkLocalBuffer<hkQsTransform> ragdollModelSpace(GetNumRagdollBones());
 	hkLocalBuffer<hkQsTransform> ragdollLocalSpace(GetNumRagdollBones());
@@ -195,7 +195,7 @@ void physics::TRagdoll::SetKeyframedBonesFromAnim(float elapsed, const TMatrix4&
 
 }
 
-void physics::TRagdoll::SetKeyframedBonesFromRagdoll(const TMatrix4& modelToWorld) // FUNCTION: SHH 0x10f97730 // STUB: SHH360 0x829c41d8
+void physics::TRagdoll::SetKeyframedBonesFromRagdoll(const TMatrix4& modelToWorld) // FUNCTION: SHH 0x10f97730 // FUNCTION: SHH360 0x829c41d8
 {
 	hkLocalBuffer<hkQsTransform> ragdollModelSpace(GetNumRagdollBones());
 	hkLocalBuffer<hkQsTransform> ragdollLocalSpace(GetNumRagdollBones());
@@ -397,7 +397,7 @@ void physics::TRagdoll::SetRagdollPosition(TMatrix4& worldTM) // FUNCTION: SHH 0
 
 }
 
-void physics::TRagdoll::Tick(float elapsed, const TMatrix4& modelToWorld) // FUNCTION: SHH 0x10f98b20 // STUB: SHH360 0x829c4fc8
+void physics::TRagdoll::Tick(float elapsed, const TMatrix4& modelToWorld) // FUNCTION: SHH 0x10f98b20 // FUNCTION: SHH360 0x829c4fc8
 {
 	if (!m_RagdollInstance || !m_bActive)
 		return;

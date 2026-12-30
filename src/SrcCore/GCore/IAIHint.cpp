@@ -237,7 +237,7 @@ const TVector& IAIHint::Facing() const // FUNCTION: SHH 0x106aea80 // FUNCTION: 
 
 
 
-bool IAIHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106aeaa0 // STUB: SHH360 0x8264edd0
+bool IAIHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106aeaa0 // FUNCTION: SHH360 0x8264edd0
 {
 	if (!pAI)
 	{
@@ -267,13 +267,13 @@ bool IAIHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THi
 
 
 
-
-
 	TVector vTestPos = Mtx_GetPosition();
-
+#ifdef _XBOX
+	if (!TAITools::CanMoveToHint(pAI, this))
+#else
 	if (!TAITools::CanMoveToHint(pAI, this, 6.0f))
+#endif
 	{
-
 		return false;
 	}
 

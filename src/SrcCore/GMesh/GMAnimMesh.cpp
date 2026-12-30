@@ -243,7 +243,7 @@ void TAnimSlot::SetFullBoneGroup(TGMAnimMesh* pMesh, TArray<TAnimSlot>& dSlots) 
 }
 
 
-void TAnimSlot::SetOrUpdateFullBoneGroup(TGMAnimMesh* pMesh, TArray<TAnimSlot>& dSlots) // FUNCTION: SHH 0x10beddb0 // STUB: SHH360 0x82e92de0
+void TAnimSlot::SetOrUpdateFullBoneGroup(TGMAnimMesh* pMesh, TArray<TAnimSlot>& dSlots) // FUNCTION: SHH 0x10beddb0 // FUNCTION: SHH360 0x82e92de0
 {
 	if (m_boneGroupId == -2)
 	{
@@ -294,15 +294,15 @@ void TAnimSlot::SetOrUpdateFullBoneGroup(TGMAnimMesh* pMesh, TArray<TAnimSlot>& 
 	{
 		for (int i = 1; i < dSlots.Length(); ++i)
 		{
-
 			if (dSlots[i].m_active)
 			{
+#ifdef _XBOX
+				const TCBoneAnimTarget& secBoneGroup = pMesh->m_pBoneGroups[dSlots[i].m_boneGroupId];
+#else
 				const TCBoneAnimTarget& secBoneGroup = pMesh->m_pBoneGroups[dSlots[i].GetBoneGroupId()];
+#endif
 
 				float totalSecondaryNonAdditiveWeight = 0.0f;
-
-
-
 
 				for (int j = 0; j < dSlots[i].GetPlayState().m_numAnimations; ++j)
 					if (!dSlots[i].GetPlayState().m_entries[j].m_additive)

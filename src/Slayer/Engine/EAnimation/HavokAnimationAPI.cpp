@@ -1255,7 +1255,7 @@ void TAnimationAPI::Skel_SetToRefPose(void* hAnim) // FUNCTION: SHH 0x10fbe120 /
 	hInst->GetCurrentPose()->setToReferencePose();
 }
 
-void TAnimationAPI::Skel_SetBoneTransformInLocalSpace(void* inst, int index, const TMatrix4& tm) // FUNCTION: SHH 0x10fbe170 // STUB: SHH360 0x82240a88
+void TAnimationAPI::Skel_SetBoneTransformInLocalSpace(void* inst, int index, const TMatrix4& tm) // FUNCTION: SHH 0x10fbe170 // FUNCTION: SHH360 0x82240a88
 {
 	THavokSkeletonInst* hInst = static_cast<THavokSkeletonInst*>(inst);
 	ASSERT(hInst);
@@ -1267,7 +1267,7 @@ void TAnimationAPI::Skel_SetBoneTransformInLocalSpace(void* inst, int index, con
 	hInst->GetCurrentPose()->setBoneLocalSpace(index, transform);
 }
 
-void TAnimationAPI::Skel_SetBoneTransformInModelSpace(void* inst, int index, const TMatrix4& tm, bool propagate) // FUNCTION: SHH 0x10fbe340 // STUB: SHH360 0x82240f80
+void TAnimationAPI::Skel_SetBoneTransformInModelSpace(void* inst, int index, const TMatrix4& tm, bool propagate) // FUNCTION: SHH 0x10fbe340 // FUNCTION: SHH360 0x82240f80
 {
 	THavokSkeletonInst* hInst = static_cast<THavokSkeletonInst*>(inst);
 	ASSERT(hInst);
@@ -3383,7 +3383,7 @@ void HavokAnimationAPI::THavokSkeletonInst::SetBoneTRSLocalSpace(int boneID, con
 	m_pHKPose->setBoneLocalSpace(boneID, hkQsT);
 }
 
-void HavokAnimationAPI::THavokSkeletonInst::SetBoneTRSModelSpace(int boneID, const TVector& T, const TQuat& R, const TVector& S) // FUNCTION: SHH 0x10fc5fd0 // STUB: SHH360 0x82249540
+void HavokAnimationAPI::THavokSkeletonInst::SetBoneTRSModelSpace(int boneID, const TVector& T, const TQuat& R, const TVector& S) // FUNCTION: SHH 0x10fc5fd0 // FUNCTION: SHH360 0x82249540
 {
 	hkVector4 hkT(T.x, T.y, T.z, 0.0f);
 #ifdef _XBOX

@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include "../../Slayer/Standard/StdMathTrig.h"
 // include: c:\slayer\pc\slayer\engine\egraphics\geometry
-
+#include "GObjects/GCoreMatrix.h"
 
 
 // GLOBAL: SHH 0x11a910c8
@@ -645,7 +645,7 @@ bool TGameNetDebugServer::IsKillCommand(TString& cmd) const // FUNCTION: SHH 0x1
 #include "../../Slayer/StdAudio/Compat/TSoundAPI.h"
 #include "../../Slayer/StdAudio/Lib/Common/StdAudioReverbFree.h"
 
-bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pClient, const TString& cmd) // FUNCTION: SHH 0x10207230 // MATCH-PENDING: R17, one code-free statement (line 852) at X360 _d lines 849-852 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x8230f590 // The two mWorldNew locals share a stack slot here but have separate homes in the prototype.
+bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pClient, const TString& cmd) // FUNCTION: SHH 0x10207230 // MATCH-PENDING: R17, one code-free statement (line 852) at X360 _d lines 849-852 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x8230f590
 {
 	static TArray<TString> dTokens;
 
@@ -668,7 +668,7 @@ bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pC
 
 			if (dFloatTokens.Length() == 6)
 			{
-				TMatrix4 mWorldNew;
+				GCORE_UNINITIALIZED_MATRIX(mWorldNew);
 				UnpackMatrix(dFloatTokens[0], dFloatTokens[1], dFloatTokens[2], dFloatTokens[3], dFloatTokens[4], dFloatTokens[5], mWorldNew);
 
 
@@ -697,7 +697,7 @@ bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pC
 
 			if (dFloatTokens.Length() == 6)
 			{
-				TMatrix4 mWorldNew;
+				GCORE_UNINITIALIZED_MATRIX(mWorldNew);
 				UnpackMatrix(dFloatTokens[0], dFloatTokens[1], dFloatTokens[2], dFloatTokens[3], dFloatTokens[4], dFloatTokens[5], mWorldNew);
 
 

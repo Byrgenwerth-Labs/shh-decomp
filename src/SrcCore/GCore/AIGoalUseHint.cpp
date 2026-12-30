@@ -85,7 +85,7 @@ void TAIGoalUseHint::Load() // FUNCTION: SHH 0x1068b0c0 // FUNCTION: SHH360 0x82
 
 
 
-void TAIGoalUseHint::CalculateGoalRelevance() // FUNCTION: SHH 0x1068b0d0 // STUB: SHH360 0x82635fb8
+void TAIGoalUseHint::CalculateGoalRelevance() // FUNCTION: SHH 0x1068b0d0 // FUNCTION: SHH360 0x82635fb8
 {
 
 
@@ -114,30 +114,33 @@ void TAIGoalUseHint::CalculateGoalRelevance() // FUNCTION: SHH 0x1068b0d0 // STU
 			ClearGoalRelevance();
 			return;
 		}
-
 		if (m_pAI->GetCurrentHint(true) == pHint)
 		{
 			ClearTasks(true);
 			ClearGoalRelevance();
 			return;
 		}
-
 		const TVector& vHintPos = pHint->GetHintUsePosition(m_pAI);
-
+#ifdef _XBOX
+		if (m_pAI->GetBrain()->Get_ContainmentRegion() && !TAITools::CanMoveToHint(m_pAI, pHint))
+#else
 		if (m_pAI->GetBrain()->Get_ContainmentRegion() && !TAITools::CanMoveToHint(m_pAI, pHint, 6.0f))
+#endif
 		{
 			Warning(WARNING_LevelDesign, TString("AI %d was sent to hint %d, which is outside containment region %d.", m_pAI->GetHOBJECT(), pHint->GetID(), m_pAI->GetBrain()->Get_ContainmentRegion()->GetID()));
 			m_pAI->GetWorkingMemory()->ClearWMFact(pFact);
 			ClearGoalRelevance();
 			return;
 		}
-
+#ifdef _XBOX
+		if (m_pAI->GetCurrentHint(false) != pHint && !TAITools::CanMoveToHint(m_pAI, pHint))
+#else
 		if (m_pAI->GetCurrentHint(false) != pHint && !TAITools::CanMoveToHint(m_pAI, pHint, 6.0f))
+#endif
 		{
 			ClearGoalRelevance();
 			return;
 		}
-
 		if (!IsHintValid(pHint))
 		{
 			Warning(WARNING_Programming, TString("AI %d was ordered to hint %d, which failed tactics tests.", m_pAI->GetHOBJECT(), pHint->GetID()));
@@ -145,15 +148,12 @@ void TAIGoalUseHint::CalculateGoalRelevance() // FUNCTION: SHH 0x1068b0d0 // STU
 			ClearGoalRelevance();
 			return;
 		}
-
 		m_fGoalRelevance = m_pAI->GetAttributes()->Get_GoalRelevance(m_pGoalRecord->eGoalType);
 		m_pTaskHint = pHint;
 		m_bScripted = pFact->GetFactFlags() & FLAG_Scripted;
 		return;
 	}
-
 	ClearGoalRelevance();
-
 
 
 

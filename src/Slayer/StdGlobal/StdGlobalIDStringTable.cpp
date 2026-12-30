@@ -398,7 +398,7 @@ inline TStringTable_Implementation::TNameTable::TNameTable(TTextReader& r) // FU
 	Append(r);
 }
 
-inline void TStringTable_Implementation::TNameTable::Append(TTextReader& r) // FUNCTION: SHH 0x10ef47a0
+inline void TStringTable_Implementation::TNameTable::Append(TTextReader& r) // FUNCTION: SHH 0x10ef47a0 // FUNCTION: SHH360 0x82a05220
 {
 	int appendPosition = m_Data.Length();
 	ReserveMemory(r);
@@ -413,13 +413,21 @@ inline void TStringTable_Implementation::TNameTable::Append(TTextReader& r) // F
 		char* pUnderscore = StrRChr(tag, '_');
 		if (pUnderscore)
 		{
+#ifdef _XBOX
+			if (StrCmp(pUnderscore, "_XBOX360") == 0)
+#else
 			if (StrCmp(pUnderscore, "_PC") == 0)
+#endif
 			{
 				*pUnderscore = '\0';
 			}
 		}
+#ifdef _XBOX
+		m_Index.Add(TEntry(TIDString(tag), appendPosition));
+#else
 		TEntry entry(TIDString(tag), appendPosition);
 		m_Index.Add(entry);
+#endif
 		StrCpy(&m_Data[appendPosition], contents);
 		appendPosition += StrLen(contents);
 		m_Data[appendPosition] = '\0';
@@ -427,10 +435,6 @@ inline void TStringTable_Implementation::TNameTable::Append(TTextReader& r) // F
 	}
 	std::sort(m_Index.Begin(), m_Index.End());
 }
-
-
-
-
 
 
 inline const char* TStringTable_Implementation::TNameTable::operator[](const TIDString& key) const // FUNCTION: SHH 0x10ef5120
@@ -442,10 +446,6 @@ inline const char* TStringTable_Implementation::TNameTable::operator[](const TID
 		return &m_Data[0];
 	return &m_Data[i->idx];
 }
-
-
-
-
 
 
 
@@ -768,18 +768,18 @@ TStringTable::~TStringTable() // FUNCTION: SHH 0x10ef3cc0 // FUNCTION: SHH360 0x
 
 
 
-void TStringTable::Init() // FUNCTION: SHH 0x10ef3ce0 // STUB: SHH360 0x82a034d0
+void TStringTable::Init() // FUNCTION: SHH 0x10ef3ce0 // FUNCTION: SHH360 0x82a034d0
 {
 	IStandard->base.pIF->pStringTable = new TStringTable_Implementation;
 
 	const int tableID = 0;
+#ifdef _XBOX
+	if (IStandard->base.pIF->pStringTable->LoadLanguageTable("strings", tableID) != tableID)
+		IStandard->base.ErrorToUser(ERROR_BADDISK_CANTCONTINUE, false, "Default string table corrupted!");
+#else
 	IStandard->base.pIF->pStringTable->LoadLanguageTable("strings", tableID);
+#endif
 }
-
-
-
-
-
 
 void TStringTable::Reload() // FUNCTION: SHH 0x10ef3dc0 // FUNCTION: SHH360 0x82a03598
 {

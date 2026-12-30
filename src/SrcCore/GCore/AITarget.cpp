@@ -22,12 +22,12 @@
 #include "StdMathTrig.h"
 #include "GObjects/GO.h"
 // include: c:\slayer\PC
-
-
-
-
-
-
+// cwd-x360: SrcCore\GCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\standard\StdBitField.h>
+#endif
+#include "GCoreReal.h"
 
 
 
@@ -542,7 +542,7 @@ void TAITarget::TrackTargetPosition() // FUNCTION: SHH 0x1060f900 // FUNCTION: S
 
 
 
-void TAITarget::UpdateVisibility(bool bNoOptimize) // FUNCTION: SHH 0x1060fc30 // STUB: SHH360 0x825dc620
+void TAITarget::UpdateVisibility(bool bNoOptimize) // FUNCTION: SHH 0x1060fc30 // FUNCTION: SHH360 0x825dc620
 {
 
 	unsigned int hTarget = m_pAI->GetBrain()->Get_TargetObject();
@@ -566,11 +566,11 @@ void TAITarget::UpdateVisibility(bool bNoOptimize) // FUNCTION: SHH 0x1060fc30 /
 	{
 		HandleTargetNotVisible();
 	}
-
-
-
-
+#ifdef _XBOX
+	if (!hTarget || (!bNoOptimize && m_fNextVisUpdateTime > TAITools::GetElapsedTime()))
+#else
 	if (!hTarget || (!bNoOptimize && TAITools::GetElapsedTime() < m_fNextVisUpdateTime))
+#endif
 	{
 		return;
 	}
@@ -805,7 +805,7 @@ void TAITarget::UpdateVisibility(bool bNoOptimize) // FUNCTION: SHH 0x1060fc30 /
 	}
 	else
 	{
-		m_fNextVisUpdateTime = TAITools::GetElapsedTime() + m_pAI->GetBrain()->Get_OptimizationDelayFactor() * 0.5;
+		m_fNextVisUpdateTime = TAITools::GetElapsedTime() + m_pAI->GetBrain()->Get_OptimizationDelayFactor() * GCORE_REAL(0.5);
 	}
 
 

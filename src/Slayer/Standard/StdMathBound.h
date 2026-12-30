@@ -191,13 +191,17 @@ inline TVector TBoundBox::GetCenter() const // FUNCTION: SHH 0x10093680 // FUNCT
 }
 
 inline float TBoundBox::GetRadius() const { return (m_vMax - m_vMin).Length() * 0.5; }
-inline float TBoundBox::GetMaxRadius() const
+inline float TBoundBox::GetMaxRadius() const // FUNCTION: SHH360 0x82b90a48 ?GetMaxRadius@TBoundBox@@QBAMXZ
 {
+#ifdef _XBOX
+	return MMax(MMax(GetXLength(), GetYLength()), GetZLength()) * 0.5f;
+#else
 	float fWidth, fHeight, fDepth;
 	fDepth = m_vMax.z - m_vMin.z;
 	fHeight = m_vMax.y - m_vMin.y;
 	fWidth = m_vMax.x - m_vMin.x;
 	return MMax(MMax(fWidth, fHeight), fDepth) * 0.5;
+#endif
 }
 
 #ifdef _XBOX

@@ -180,7 +180,7 @@ bool TOctTreeNode::InsertObjectIntoTree(TOctTreeNode* pNode, TOctTreeDataInterfa
 
 
 
-TOctTreeNode* TOctTreeNode::CreateFromObjectList(const TArray<TOctTreeDataInterface*>& dArray, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f860 // STUB: SHH360 0x82c07ec8
+TOctTreeNode* TOctTreeNode::CreateFromObjectList(const TArray<TOctTreeDataInterface*>& dArray, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f860 // FUNCTION: SHH360 0x82c07ec8
 {
 	TBoundBox box;
 	for (unsigned int i = 0; i < (unsigned int)dArray.Length(); ++i)

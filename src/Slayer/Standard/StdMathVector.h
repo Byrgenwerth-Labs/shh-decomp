@@ -57,6 +57,13 @@ __declspec(align(16)) struct TVector {
 	float operator^(const TVector& pSrc) const; TVector operator|(const TVector& v) const; TVector operator&(const TVector& v) const;
 	void RotateAroundVector(const TVector& u, float angleInRadians); float GetX() const { return x; } float GetY() const { return y; } float GetZ() const { return z; }
 }; // sizeof 0x10
+#ifdef _XBOX
+inline TVector TVector::Abs() const // FUNCTION: SHH360 0x827c3028
+{
+	return TVector(x < 0.0f ? -x : x, y < 0.0f ? -y : y, z < 0.0f ? -z : z);
+}
+#endif
+
 inline TVector TVector::operator-() const
 {
 	return TVector(-x, -y, -z);

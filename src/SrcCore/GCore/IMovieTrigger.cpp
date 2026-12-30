@@ -554,7 +554,7 @@ void IMovieTrigger::LoadMovie() // FUNCTION: SHH 0x103759a0 // FUNCTION: SHH360 
 
 #include "../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 
-void IMovieTrigger::StopMovie() // FUNCTION: SHH 0x10375ca0 // STUB: SHH360 0x8241af18
+void IMovieTrigger::StopMovie() // FUNCTION: SHH 0x10375ca0 // FUNCTION: SHH360 0x8241af18
 {
 	m_stoppedOnce = true;
 
@@ -839,7 +839,7 @@ bool IMovieTrigger::SetupMeshList() // FUNCTION: SHH 0x10375760 // FUNCTION: SHH
 	return true;
 }
 
-void IMovieTrigger::PlayMovie() // FUNCTION: SHH 0x10375a80 // STUB: SHH360 0x8241c7d8
+void IMovieTrigger::PlayMovie() // FUNCTION: SHH 0x10375a80 // FUNCTION: SHH360 0x8241c7d8
 {
 	m_stoppedOnce = false;
 	if (!IsMovieLoaded())

@@ -741,14 +741,14 @@ bool TAITools::ObjectIsDead(unsigned int hObject) // FUNCTION: SHH 0x10612d50 //
 
 
 
-bool TAITools::CharacterIsDead(const ICharacter* pCharacter) // FUNCTION: SHH 0x10612e10 // STUB: SHH360 0x825de160
+bool TAITools::CharacterIsDead(const ICharacter* pCharacter) // FUNCTION: SHH 0x10612e10 // FUNCTION: SHH360 0x825de160
 {
 	if (!pCharacter)
 		return true;
-
+#ifndef _XBOX
 	if (!TGO::GetObject(pCharacter->GetID(), false))
 		return true;
-
+#endif
 	if (pCharacter->m_health.isDead || pCharacter->m_health.current == 0.0f || const_cast<ICharacter*>(pCharacter)->WaitingForDeletion())
 		return true;
 
@@ -2242,26 +2242,34 @@ float TBezierCurve::GetClosestT(const TVector& vP, float* pfDistSq, const TPlane
 	return fBestT;
 }
 
+#ifdef _XBOX
+bool TAITools::CanMoveToHint(TAI* pAI, IAIHint* pHint) // FUNCTION: SHH360 0x825e04c8
+#else
 bool TAITools::CanMoveToHint(TAI* pAI, IAIHint* pHint, float fRadius) // FUNCTION: SHH 0x106163f0
+#endif
 {
 	if (!pHint)
 		return false;
 
-	TVector vPos = pHint->GetHintUsePosition(pAI);
+	TVector vHintPos = pHint->GetHintUsePosition(pAI);
 
-	TAIWMFact fact;
-	fact.SetFactType(FACT_Task, 1.0f);
-	fact.SetTaskType(TASK_UseHint, 1.0f);
-	fact.SetTargetObject(pHint->GetID(), 1.0f);
-	fact.SetFactFlags(1, 1.0f);
-	if (pAI->GetWorkingMemory()->FindWMFact(fact))
+	TAIWMFact factTaskQuery;
+	factTaskQuery.SetFactType(FACT_Task, 1.0f);
+	factTaskQuery.SetTaskType(TASK_UseHint, 1.0f);
+	factTaskQuery.SetTargetObject(pHint->GetID(), 1.0f);
+	factTaskQuery.SetFactFlags(1, 1.0f);
+	if (pAI->GetWorkingMemory()->FindWMFact(factTaskQuery))
 		return true;
 
 	TAIStateUseHint* pUseHint = (TAIStateUseHint*)pAI->GetActiveState(STATE_UseHint);
 	if (pUseHint && pUseHint->GetHint() != pHint && pUseHint->IsPaused())
 		return false;
 
-	if (pAI->GetBrain()->Get_ContainmentRegion() && !pAI->GetBrain()->Get_ContainmentRegion()->PointInRegion(vPos, fRadius))
+#ifdef _XBOX
+	if (pAI->GetBrain()->Get_ContainmentRegion() && !pAI->GetBrain()->Get_ContainmentRegion()->PointInRegion(vHintPos, 6.0f))
+#else
+	if (pAI->GetBrain()->Get_ContainmentRegion() && !pAI->GetBrain()->Get_ContainmentRegion()->PointInRegion(vHintPos, fRadius))
+#endif
 		return false;
 
 	return true;

@@ -267,7 +267,7 @@ TConsoleDebugDisplayCollision::TConsoleDebugDisplayCollision() : m_eSection(SECT
 
 }
 
-void TConsoleDebugDisplayCollision::Hide() // FUNCTION: SHH 0x1015a5e0 // Verify the renderer flag accessor. // STUB: SHH360 0x822a7318
+void TConsoleDebugDisplayCollision::Hide() // FUNCTION: SHH 0x1015a5e0 // FUNCTION: SHH360 0x822a7318
 {
 	TRndScene::SetActive(TRndScene::GetDefaultWorldListID(), true);
 	TRndDisplayManager::DisableDebugRenderMode(RND_DEBUGMODE_NOFULLSCREENFX);
@@ -283,7 +283,7 @@ void TConsoleDebugDisplayCollision::Show() // FUNCTION: SHH 0x1015a610 // Verify
 }
 
 
-void TConsoleDebugDisplayCollision::DrawDebugInfo(const TRectangle& rect, const TVector2& vTextExtent) // FUNCTION: SHH 0x1015a670 // STUB: SHH360 0x822a7400
+void TConsoleDebugDisplayCollision::DrawDebugInfo(const TRectangle& rect, const TVector2& vTextExtent) // FUNCTION: SHH 0x1015a670 // FUNCTION: SHH360 0x822a7400
 {
 	TVector2 vOffset(0.0f, 0.0f);
 	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, "Menu", vOffset, TColor(255, 0, 255, 255), DBGALIGN_LEFT);

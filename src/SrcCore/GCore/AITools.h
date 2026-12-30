@@ -80,7 +80,11 @@ struct TAITools
 	static ICharacter* GetClosestSquadMember(TAI* pAI, const TVector& direction, float angle, float range); // aitools.cpp:1850
 	static bool CanMoveTo(TAI* pAI, const TVector& vLocation); // aitools.cpp:1971
 	static bool CanMoveTo(TAI* pAI, const TVector& vLocation, float fBloat);
+#ifdef _XBOX
+	static bool CanMoveToHint(TAI* pAI, IAIHint* pHint); // aitools.cpp:1926
+#else
 	static bool CanMoveToHint(TAI* pAI, IAIHint* pHint, float fRadius); // aitools.cpp:1926 (PC adds the radius)
+#endif
 	static bool CanMoveToTarget(TAI* pAI); // aitools.cpp:1997
 	static bool CanAttackMelee(TAI* pAI); // aitools.cpp:2031
 	static bool AllowCover(TAI* pAI); // aitools.cpp:2017

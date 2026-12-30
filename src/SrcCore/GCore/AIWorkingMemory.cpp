@@ -22,7 +22,7 @@
 #include "AIBrain.h"
 #include "AIMgr.h"
 #include "AIPathFinder.h"
-
+#include "GCoreReal.h"
 
 
 
@@ -1096,7 +1096,7 @@ int CompareHints(const TAIWMFact** ppHint1, const TAIWMFact** ppHint2) // FUNCTI
 
 
 
-TAIWMFact* TAIWorkingMemory::FindFactHintMax(TAI* pAI, EAIHintType eHintType, unsigned int hExclude, EAITacticsStrictnessLevel eStrictness, TAIHintFilterSpecifier* pHintFilter) // FUNCTION: SHH 0x1061c0e0 // STUB: SHH360 0x825e5388
+TAIWMFact* TAIWorkingMemory::FindFactHintMax(TAI* pAI, EAIHintType eHintType, unsigned int hExclude, EAITacticsStrictnessLevel eStrictness, TAIHintFilterSpecifier* pHintFilter) // FUNCTION: SHH 0x1061c0e0 // FUNCTION: SHH360 0x825e5388
 {
 	TAIWMFact* pMaxFact = 0;
 	TAIWMFact* pFact = 0;
@@ -1155,18 +1155,18 @@ TAIWMFact* TAIWorkingMemory::FindFactHintMax(TAI* pAI, EAIHintType eHintType, un
 			if (!pHint->IsTacticallyValid(pAI, 0, 0, eStrictness))
 				continue;
 		}
-
 		IContainmentRegion* pRegion = pAI->GetBrain()->Get_ContainmentRegion();
 		if (pRegion && !pRegion->PointInRegion(pFact->GetPos(), 6.0f))
 			continue;
-
 		const TVector& vHintPos = pHint->GetHintUsePosition(pAI);
 		if (TAITools::DestinationTooRisky(pAI, vHintPos))
 			continue;
-
+#ifdef _XBOX
+		if (!TAITools::CanMoveToHint(pAI, pHint))
+#else
 		if (!TAITools::CanMoveToHint(pAI, pHint, 6.0f))
+#endif
 			continue;
-
 		fConfidence = pFact->GetConfidence(TAIWMFact::FACTMASK_Position);
 		float fModifiedConfidence = fConfidence;
 		if (pHintFilter && pHintFilter->m_pCallback)
@@ -1183,7 +1183,7 @@ TAIWMFact* TAIWorkingMemory::FindFactHintMax(TAI* pAI, EAIHintType eHintType, un
 
 		if (pHint->SatisfiesVariables(pAI))
 		{
-			fConfidence += 1.0;
+			fConfidence += GCORE_REAL(1.0);
 		}
 
 		if (pHint->DisatisfiesVariables(pAI))

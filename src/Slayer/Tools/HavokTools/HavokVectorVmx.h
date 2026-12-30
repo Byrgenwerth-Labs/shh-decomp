@@ -19,9 +19,9 @@ public:
 	void set(const float& r) { m_real = __vspltw(__lvlx(&r, 0), 0); }
 	operator float() const
 	{
-		hkQuadReal value;
+		float value;
 		__stvewx(m_real, &value, 0);
-		return value.x;
+		return value;
 	}
 	hkQuadReal& getQuad() { return m_real; }
 	const hkQuadReal& getQuad() const { return m_real; }
@@ -140,11 +140,16 @@ public:
 		lengthSquared.x = hkMath::sqrtInverse(lengthSquared.x);
 		m_quad = __vmulfp(m_quad, __vspltw(lengthSquared, 0));
 	}
-	void normalize4()
+	hkSimdReal lengthInverse4() const
 	{
 		hkQuadReal lengthSquared = __vmsum4fp(m_quad, m_quad);
-		lengthSquared.x = hkMath::sqrtInverse(lengthSquared.x);
-		m_quad = __vmulfp(m_quad, __vspltw(lengthSquared, 0));
+		hkVector4 invLength;
+		invLength.setAll(hkMath::sqrtInverse(lengthSquared.x));
+		return invLength.getQuad();
+	}
+	void normalize4()
+	{
+		mul4(lengthInverse4());
 	}
 	hkSimdReal getSimdAt(int i) const
 	{

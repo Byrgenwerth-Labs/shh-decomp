@@ -294,8 +294,8 @@ public:
 	static void Execute(unsigned short idx, bool clearWhenDone); // rndscene.cpp:611
 	static TRndSceneList* GetSceneList(unsigned int group); // rndscene.h:456
 	static TRndAgent* GetAgent(unsigned int group); // rndscene.h:473
-	static void DisableAllActiveLists() { for (unsigned short i = 0; i < m_numActiveLists; i++) SetActive(i, false); } // rndscene.h:479
-	static void RestoreAllActiveLists() { for (unsigned short i = 0; i < m_numActiveLists; i++) SetActive(i, m_agentInput[i].m_bPreviousEnabled); } // rndscene.h:487
+	static RND_FORCEINLINE void DisableAllActiveLists() { for (unsigned short i = 0; i < m_numActiveLists; i++) SetActive(i, false); } // rndscene.h:479
+	static RND_FORCEINLINE void RestoreAllActiveLists() { for (unsigned short i = 0; i < m_numActiveLists; i++) SetActive(i, m_agentInput[i].m_bPreviousEnabled); } // rndscene.h:487
 	static void SetActive(unsigned short group, bool bIsActive); // rndscene.h:495
 	static void SetDepthClearActive(unsigned short, bool);
 	static void SetThreadOwnership(unsigned short group); // rndscene.cpp:685
@@ -491,7 +491,7 @@ inline TRndAgent* TRndScene::GetAgent(unsigned int group) // FUNCTION: SHH360 0x
 
 
 
-inline void TRndScene::SetActive(unsigned short group, bool bIsActive) // FUNCTION: SHH 0x10197590 // FUNCTION: SHH360 0x82298278
+RND_FORCEINLINE void TRndScene::SetActive(unsigned short group, bool bIsActive) // FUNCTION: SHH 0x10197590 // FUNCTION: SHH360 0x82298278
 {
 	ASSERT(group<RND_SCENE_MAX_LISTS);
 	m_agentInput[group].m_bPreviousEnabled = m_agentInput[group].m_bEnabled[RndThreadIndex()];

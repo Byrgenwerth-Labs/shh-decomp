@@ -987,7 +987,7 @@ bool TGame::AddSingletonsToInstanceContainer(TScriptDef* pScriptDef, int depth, 
 
 
 
-void TGame::TestLoadAllStreamGroups() // FUNCTION: SHH 0x101bf810 // STUB: SHH360 0x822e11f0
+void TGame::TestLoadAllStreamGroups() // FUNCTION: SHH 0x101bf810 // FUNCTION: SHH360 0x822e11f0
 {
 
 

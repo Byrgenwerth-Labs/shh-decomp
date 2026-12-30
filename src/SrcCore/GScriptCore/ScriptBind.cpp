@@ -10,11 +10,11 @@
 #include "../GCore/GObjects/TWeaponManager.h"
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "../../Slayer/StdGlobal/StdGlobalResource.h"
-
-
-
-
-
+// cwd-x360: SrcCore\GScriptCore
+// include-x360: ..\..
+#ifdef _XBOX
+#include <Slayer\Standard\StdBitField.h>
+#endif
 
 
 
@@ -273,7 +273,7 @@ inline TAnimBind::TAnimBind()
 	m_refCount = 0;
 }
 
-void TScriptBindSystem::ExcludeSequences(TArray<unsigned int>* pCategoryArray) // FUNCTION: SHH 0x1118fb70 // STUB: SHH360 0x827eaf50
+void TScriptBindSystem::ExcludeSequences(TArray<unsigned int>* pCategoryArray) // FUNCTION: SHH 0x1118fb70 // FUNCTION: SHH360 0x827eaf50
 {
 	TArray<TAnimBind> dAnimBind;
 	TArray<TString> dAnimNames;

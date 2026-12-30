@@ -640,12 +640,12 @@ TMatrix3 TRotation::ToMatrix() const // FUNCTION: SHH 0x10c8d9a0 // FUNCTION: SH
 // FUNCTION: SHH 0x10c8cd50 ??0TMatrix4x4@@QAE@XZ
 // FUNCTION: SHH 0x10c8dac0 ??0TMatrix4x4@@QAE@_N@Z
 // FUNCTION: SHH 0x10c8d260 ?GetAppliedFlags@TTransform@@QBEIXZ // FUNCTION: SHH360 0x827c29b0
-
-inline TVector TVector::Abs() const // FUNCTION: SHH 0x10c8da30 // FUNCTION: SHH360 0x827c3028
+#ifndef _XBOX
+inline TVector TVector::Abs() const // FUNCTION: SHH 0x10c8da30
 {
 	return TVector(x < 0.0f ? -x : x, y < 0.0f ? -y : y, z < 0.0f ? -z : z);
 }
-
+#endif
 bool TVector4::Compare(const TVector4& v, float fEpsilon) const // FUNCTION: SHH 0x10c8cba0 // FUNCTION: SHH360 0x827c2470
 {
 	return MathIsEqual(x, v.x, fEpsilon) && MathIsEqual(y, v.y, fEpsilon) &&

@@ -143,7 +143,7 @@ void TAIActionGotoHint::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateC
 
 
 
-bool TAIActionGotoHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067c060 // STUB: SHH360 0x8262bdd8
+bool TAIActionGotoHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067c060 // FUNCTION: SHH360 0x8262bdd8
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -174,16 +174,16 @@ bool TAIActionGotoHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& wo
 
 	if (m_pActionRecord->eHintType != HINTTYPE_INVALID && pGoalHint->GetHintType() != m_pActionRecord->eHintType)
 		return false;
-
 	if (!pGoalHint->ValidForCharacter(pAI->m_pCharacter))
 		return false;
-
+#ifdef _XBOX
+	if (!TAITools::CanMoveToHint(pAI, pGoalHint))
+#else
 	if (!TAITools::CanMoveToHint(pAI, pGoalHint, 6.0f))
+#endif
 		return false;
-
 	if (!HintIsValid(pAI, pGoalHint, 0, TACTICS_Standard))
 		return false;
-
 	const TVector& vUsePos = pGoalHint->GetHintUsePosition(pAI);
 	if (!TAIMgr::GetPathFinder()->HasPath(pAI, vUsePos, PATHTYPE_INVALID))
 		return false;

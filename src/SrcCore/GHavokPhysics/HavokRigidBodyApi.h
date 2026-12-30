@@ -664,6 +664,9 @@ template <class T>
 class hkLocalBuffer : public hkFixedArray<T>
 {
 public:
+#ifdef _XBOX
+	__forceinline
+#endif
 	hkLocalBuffer(int n, const char* what = 0) { this->m_data = hkAllocateStack<T>(n, what); }
 	~hkLocalBuffer() { hkDeallocateStack<T>(this->begin()); }
 };

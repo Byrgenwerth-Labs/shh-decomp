@@ -219,26 +219,60 @@ void GAMEMODULES::GameInitLoadingScreen(float& elapse, unsigned int& flags) // F
 
 
 
-
-
-
-
-
-
-
-
-void GAMEMODULES::GameInitResourceManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f676c0 // STUB: SHH360 0x829f2100
+void GAMEMODULES::GameInitResourceManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f676c0 // FUNCTION: SHH360 0x829f2100
 {
 	Mem_PushCategory("ResourceManagerAlloc", MEMORYGROUP_PROGRAMMING);
 	IStandard->base.pIF->pRes = new TResourceManager(TResourceManager::eGame, 0);
 	Mem_PopCategory("ResourceManagerAlloc");
 
+
+
+#ifdef _XBOX
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_RENDERSCENE);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_SLAYEDSCENE);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_NAVMESH_DATA);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_SECTOR);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_DIALOGUE);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_PARTICLE_TEMPLATE);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_PARTICLE_GROUP);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_PARTICLE_MODULATORTABLES);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_PHONEME_PACKFILE);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_MESHFX_TEMPLATE);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_HAVOK_COLLISION);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_BINARY_XML);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_BINARY_GAT);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_BINARY_CAP);
+	TResourceManager::FlagAssetForEndianSwap(RESOURCETYPE_BINARY_FOOTSTEP_RULES);
+#endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	TResourceManager::RegisterAssetTypeAsStandardText(RESOURCETYPE_STANDARDTEXT);
 	TResourceManager::RegisterAssetTypeAsStandardText(RESOURCETYPE_PINTEXT);
 	TResourceManager::RegisterAssetTypeAsStandardText(RESOURCETYPE_CSVFILE);
 	TResourceManager::RegisterAssetTypeAsStandardText(RESOURCETYPE_STRINGTABLE);
+#ifdef _XBOX
+	TResourceManager::RegisterAssetTypeAsStandardText(RESOURCETYPE_XML);
+#else
 	TResourceManager::RegisterAssetTypeAsRawData(RESOURCETYPE_XML);
 	TResourceManager::RegisterAssetTypeAsRawData(RESOURCETYPE_BINARY_XML);
+#endif
 	TResourceManager::RegisterAssetType(RESOURCETYPE_OGG_VORBIS, true, TSoundAPI::Resource_LoadOggVorbis, 0, TSoundAPI::Resource_UnloadOggVorbis, 0, 0, 0);
 	TResourceManager::RegisterAssetType(RESOURCETYPE_AUDIO_CONFIGURATION, true, TSoundAPI::Resource_LoadConfiguration, 0, TSoundAPI::Resource_UnloadConfiguration, 0, TSoundAPI::Resource_GetConfigurationDependencies, 0);
 	TResourceManager::RegisterAssetType(RESOURCETYPE_TEXTURE, true, TRndTexture::Resource_Load, 0, TRndTexture::Resource_Unload, TRndTexture::Resource_Stat, 0, TRndTexture::Resource_MapUnload);
@@ -256,51 +290,17 @@ void GAMEMODULES::GameInitResourceManager(float& elapse, unsigned int& flags) //
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+	TTimerManager::XboxPushTimer(__FILE__, __LINE__, "PrecacheGlobalResources");
+	IStandard->base.pIF->pRes->PreCacheGlobalResources();
+	TTimerManager::XboxPopTimer(__FILE__, __LINE__);
+#else
 
 	TTimerManager::PushTimer(__FILE__, __LINE__, "PrecacheGlobalResources");
 	IStandard->base.pIF->pRes->PreCacheGlobalResources();
 	TTimerManager::PopTimer(__FILE__, __LINE__);
+#endif
 }
-
 
 
 
@@ -346,14 +346,14 @@ void GAMEMODULES::GameInitStreamManager(float& elapse, unsigned int& flags) // F
 
 
 
-
-
-void GAMEMODULES::GameUnInitStreamManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67c10 // STUB: SHH360 0x829f26e8
+void GAMEMODULES::GameUnInitStreamManager(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67c10 // FUNCTION: SHH360 0x829f26e8
 {
 	if (IStandard->base.pIF->pStreamMgr)
 	{
+#ifndef _XBOX
 		TGameManager::CloseThreads();
 		IStandard->base.pIF->pStreamMgr->ForceShutDownImmediate();
+#endif
 		delete IStandard->base.pIF->pStreamMgr;
 		IStandard->base.pIF->pStreamMgr = 0;
 	}
@@ -371,24 +371,25 @@ void GAMEMODULES::GameInitFileSystem(float& elapse, unsigned int& flags) // FUNC
 
 }
 
-void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67ca0 // STUB: SHH360 0x829f2750
+void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67ca0 // FUNCTION: SHH360 0x829f2750
 {
 	Mem_PushCategory("GraphicsAgents", MEMORYGROUP_PROGRAMMING);
 
+#ifdef _XBOX
+	int w = IStandard->base.pIF->pStaticParams->vidRes;
+	int h = IStandard->base.pIF->pStaticParams->vidRes * 9 / 16;
+#else
 	TRndWindowManager window;
 	window.m_fullscreen = IStandard->base.pIF->pDynamicParams->FullScreen;
 	window.m_hWnd = TShellInterface::GetInterface()->GetWindowHandle();
 	window.m_hInst = TShellInterface::GetInterface()->GetInstanceHandle();
 	TShellInterface::GetInterface()->GetWindowRectangle(window.m_winPos);
-#ifndef _XBOX
 	if (window.m_fullscreen)
 	{
 		SetWindowLong((HWND)window.m_hWnd, GWL_STYLE, WS_POPUP | WS_SYSMENU | WS_VISIBLE);
 	}
-#endif
 	int w = IStandard->base.pIF->pDynamicParams->ScreenResWidth;
 	int h = IStandard->base.pIF->pDynamicParams->ScreenResHeight;
-#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 	{
 		w = IStandard->base.pIF->pStaticParams->reloadVidResWidth;
@@ -403,21 +404,28 @@ void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNC
 	params.m_enableSunlight = !IStandard->base.pIF->pStaticParams->disableSunlight;
 	params.m_enableBlendShapes = !IStandard->base.pIF->pStaticParams->disableBlendShapes;
 	params.m_skipFirstTextureMIP = IStandard->base.pIF->pStaticParams->skipFirstTextureMIP;
+#ifdef _XBOX
+	params.m_autoDownResTextures = IStandard->base.pIF->pStaticParams->autoDownResTextures;
+#else
 	params.m_autoDownResTextures = IStandard->base.pIF->pDynamicParams->AutoDownResTextures;
+#endif
 	params.m_convertTriStripsIntoTriLists = IStandard->base.pIF->pStaticParams->convertTriStripsIntoTriLists;
 	params.m_disableVSync = IStandard->base.pIF->pStaticParams->disableVSync;
 	params.m_maxStackPoolPreAllocMem = 0x40000;
+#ifdef _XBOX
+	params.m_buffFmt = RND_PIXELFORMAT_32BIT_HDR;
+	params.m_preAllocRndHeapHandles = 2000;
+	TRndDeviceManager::Init(params, 0, true);
+#else
 	bool bLowQualityShaders = false;
 	if (IStandard && IStandard->base.pIF && IStandard->base.pIF->pDynamicParams)
 	{
 		bLowQualityShaders = IStandard->base.pIF->pDynamicParams->LowQualityShaders;
 	}
-#ifndef _XBOX
 	if (IStandard->base.pIF->pStaticParams->relaunch)
 	{
 		bLowQualityShaders = IStandard->base.pIF->pStaticParams->reloadLowQualityShaders;
 	}
-#endif
 	if (bLowQualityShaders)
 	{
 		params.m_buffFmt = RND_PIXELFORMAT_32BIT_INTEGER;
@@ -428,6 +436,7 @@ void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNC
 	}
 
 	TRndDeviceManager::Init(params, &window, true);
+#endif
 
 	// Original quirk: set after TRndDeviceManager::Init.
 	params.m_maxImmHandles = 1024;
@@ -448,6 +457,207 @@ void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNC
 	TRnd3DPrim::SetDefaultRenderList(TRndScene::Get3DDebugList());
 	TRnd2DPrim::SetDefaultRenderList(TRndScene::Get2DDebugList());
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	Mem_PopCategory("GraphicsAgents");
 }
 
@@ -460,222 +670,12 @@ void GAMEMODULES::GameInitResolution(float& elapse, unsigned int& flags) // FUNC
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void GAMEMODULES::GameUnInitResolution(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67fb0 // STUB: SHH360 0x829f2990
+void GAMEMODULES::GameUnInitResolution(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f67fb0 // FUNCTION: SHH360 0x829f2990
 {
+#ifndef _XBOX
 	g_ShuttingDown = true;
 	TRndDeviceManager::ShutDown();
-
-
+#endif
 }
 
 
@@ -800,15 +800,14 @@ void GAMEMODULES::GameUpdateInput(float& elapse, unsigned int& flags) // FUNCTIO
 
 void GAMEMODULES::GameUpdateConsole(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f681e0 // FUNCTION: SHH360 0x829f2b20
 {
-
-
-
-
 }
 
 
-void GAMEMODULES::GameUpdateDisplay(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f681f0 // STUB: SHH360 0x829f2b28
+void GAMEMODULES::GameUpdateDisplay(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f681f0 // FUNCTION: SHH360 0x829f2b28
 {
+#ifdef _XBOX
+	TRndDisplayManager::Present();
+#else
 	static unsigned __int64 previousClocks;
 	bool bVsync = false;
 	TRndDisplayManager::Present();
@@ -825,6 +824,7 @@ void GAMEMODULES::GameUpdateDisplay(float& elapse, unsigned int& flags) // FUNCT
 			Threading_Sleep(0.0f, false);
 	}
 	previousClocks = TTimerManager::GetClocks();
+#endif
 }
 
 void* TPackFile::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10f68820 // FUNCTION: SHH360 0x829f1fd8
