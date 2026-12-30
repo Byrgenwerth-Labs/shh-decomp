@@ -194,7 +194,7 @@ ILightFlickerController::TFlickeringLight::TFlickeringLight() // FUNCTION: SHH 0
 {
 }
 
-void ILightFlickerController::TFlickeringLight::InitInLevel(ILightFlickerController* pOwner) // FUNCTION: SHH 0x10e29ea0 // STUB: SHH360 0x82b29f08
+void ILightFlickerController::TFlickeringLight::InitInLevel(ILightFlickerController* pOwner) // FUNCTION: SHH 0x10e29ea0 // FUNCTION: SHH360 0x82b29f08
 {
 	m_pOwner = pOwner;
 	if (m_dPhases.Length() == 0)

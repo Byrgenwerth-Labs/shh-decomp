@@ -54,7 +54,7 @@ bool TCharacterInventorySilentHill::IsHeld(IPickup* pPickup) const // FUNCTION: 
 
 
 
-void TCharacterInventorySilentHill::Equip(IPickup* pPickup, bool bSnapTween, bool UseSecondary) // FUNCTION: SHH 0x10dd6770 // STUB: SHH360 0x82aede00
+void TCharacterInventorySilentHill::Equip(IPickup* pPickup, bool bSnapTween, bool UseSecondary) // FUNCTION: SHH 0x10dd6770 // FUNCTION: SHH360 0x82aede00
 {
 	TCharacterInventory::Equip(pPickup, bSnapTween, UseSecondary);
 	if (pPickup && pPickup->IsHeld() && pPickup->m_pMesh && pPickup->m_pMesh->m_pModel.IsPtrValid())
