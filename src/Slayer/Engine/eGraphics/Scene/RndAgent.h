@@ -68,4 +68,13 @@ inline TRndAgent::TRndAgentOutput::TRndAgentOutput()
 		m_pList[i] = 0;
 }
 
+#ifdef _XBOX
+#include "../system/RndDisplayManager.h"
+
+__forceinline bool DebugMeshDisabled(const TRndCameraBase* pCamera, const TRndDebugMode mode) // FUNCTION: SHH360 0x8292dc30
+{
+	return !pCamera->IsLight() && TRndDisplayManager::DebugRenderModeEnabled(mode);
+}
+#endif
+
 #endif

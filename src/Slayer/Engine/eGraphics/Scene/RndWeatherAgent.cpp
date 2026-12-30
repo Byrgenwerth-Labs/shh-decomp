@@ -74,3 +74,4 @@ void TRndWeatherAgent::Execute() // FUNCTION: SHH 0x11142290 // FUNCTION: SHH360
 
 
 // FUNCTION: SHH 0x11142340 // FUNCTION: SHH360 0x829605e0
+// FUNCTION: SHH360 0x82960468 ?GetRenderThreadFogData@TRndWeatherManager@@QAAAAUTRndWeatherFog@@XZ

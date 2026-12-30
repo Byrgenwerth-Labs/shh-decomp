@@ -359,7 +359,7 @@ void TRndDisplayManager::RenderPoissonBands(TRndTexture* pInitialSamplingTexture
 void TRndDisplayManager::RenderBlurredBackBufferBands() // FUNCTION: SHH 0x1114cfd0 // FUNCTION: SHH360 0x8296b4b0
 {
 #ifdef _XBOX
-	if (s_bBlurredBandsDirty && s_bRequestedBlurredBackBufferBands[RndThreadIndex()])
+	if (s_bBlurredBandsDirty && WeHaveRequestedBlurredBackBuffer())
 #else
 	if (s_bBlurredBandsDirty && s_bRequestedBlurredBackBufferBands[0])
 #endif

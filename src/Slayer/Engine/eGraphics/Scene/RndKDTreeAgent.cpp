@@ -16,14 +16,14 @@ struct TTmpLink
 	TTmpLink* m_pNext;
 };
 
+#ifndef _XBOX
 static inline bool IsDebugRenderModeSkipping(TRndCameraBase* pCamera, TRndDebugMode mode)
 {
 	return !pCamera->IsLight() && TRndDisplayManager::DebugRenderModeEnabled(mode);
 }
-#ifdef _XBOX
+#else
 #include "../Geometry/RndModel.hpp"
 #endif
-
 
 TRndKDTreeAgent::TRndKDTreeAgent() // FUNCTION: SHH 0x1110bf80 // FUNCTION: SHH360 0x8292db08
 {
@@ -194,7 +194,11 @@ void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // FUNCTION: SHH360 
 						{
 							if ((pModel->m_flags & 2) == 0 && ((pModel->m_flags & 0x20) | sunOr) != 0)
 							{
+#ifdef _XBOX
+								if (!DebugMeshDisabled(pCamera, static_cast<TRndDebugMode>(8)))
+#else
 								if (!IsDebugRenderModeSkipping(pCamera, static_cast<TRndDebugMode>(8)))
+#endif
 								{
 									if (pModel->IsCullable())
 									{
@@ -253,7 +257,11 @@ void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // FUNCTION: SHH360 
 							}
 							else
 							{
+#ifdef _XBOX
+								if (!DebugMeshDisabled(pCamera, static_cast<TRndDebugMode>(0x10)))
+#else
 								if (!IsDebugRenderModeSkipping(pCamera, static_cast<TRndDebugMode>(0x10)))
+#endif
 								{
 									if ((pModel->m_smFlags & exclusionMask) == 0 && ((pModel->m_flags & 0x20) | sunOr) != 0)
 									{

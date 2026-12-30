@@ -230,11 +230,11 @@ public:
 	static void RequestBlurredBackBufferBands() { s_bRequestedBlurredBackBufferBands[RndThreadIndex()] = true; } // FUNCTION: SHH360 0x82826338
 #ifdef _XBOX
 	static __forceinline TRndTexture* GetBlurredBackBuffer(unsigned int band) { ASSERT(band < RND_MAX_BLURRED_BACKBUFFER_BANDS); ASSERT(s_bBlurredBandsInitialized); return m_pBlurredBackBufferBands[band]; } // FUNCTION: SHH360 0x828ec940
+	static RND_FORCEINLINE bool WeHaveRequestedBlurredBackBuffer() { return s_bRequestedBlurredBackBufferBands[RndThreadIndex()]; } // FUNCTION: SHH360 0x82969620
 #else
 	static TRndTexture* GetBlurredBackBuffer(unsigned int band);
 #endif
-private:
-	static TRndCamera s_default2DCamera, s_defaultScreenFXCamera;
+private: static TRndCamera s_default2DCamera, s_defaultScreenFXCamera;
 };
 #ifndef _XBOX
 inline TRndTexture* TRndDisplayManager::GetBlurredBackBuffer(unsigned int band) { ASSERT(band < RND_MAX_BLURRED_BACKBUFFER_BANDS); ASSERT(s_bBlurredBandsInitialized); return m_pBlurredBackBufferBands[band]; } // FUNCTION: SHH 0x110c5340

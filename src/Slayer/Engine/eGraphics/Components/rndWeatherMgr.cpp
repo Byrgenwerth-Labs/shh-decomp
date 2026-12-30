@@ -295,3 +295,4 @@ void TRndWeatherManager::SetFogTexture(const char* textureRootName) // FUNCTION:
 
 // Xbox 360 inline and compiler-generated functions.
 // FUNCTION: SHH360 0x8299ad00 ??0TRndComponent@@QAA@XZ
+// FUNCTION: SHH360 0x8299ad70 ?GetGameThreadFogData@TRndWeatherManager@@QAAAAUTRndWeatherFog@@XZ

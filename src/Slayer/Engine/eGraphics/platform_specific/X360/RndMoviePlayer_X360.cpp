@@ -7,12 +7,12 @@
 #include "StdMemory.h"
 #include <ppcintrinsics.h>
 
-static inline void FlushPlaneForGPU(void* pBuffer, unsigned int size)
-{
-	unsigned char* p = static_cast<unsigned char*>(pBuffer);
-	for (unsigned int offset = 0; offset < size; offset += 128, p += 128)
-		__dcbst(0, p);
-}
+
+
+
+
+
+
 
 
 void TRndMoviePlayerPlatformSpecificData::AllocateTexturesForBink() // FUNCTION: SHH360 0x82992718
@@ -119,14 +119,14 @@ void TRndMoviePlayerPlatformSpecificData::AllocateTexturesForBink() // FUNCTION:
 
 
 
-
-
-
-
-
-
-
-
+static __forceinline void StoreCache(void* pData, unsigned int size)
+{
+	for (unsigned int i = 0; i < size; i += 128)
+	{
+		__dcbst(0, pData);
+		pData = static_cast<unsigned char*>(pData) + 128;
+	}
+}
 
 
 
@@ -135,13 +135,13 @@ void TRndMoviePlayerPlatformSpecificData::FlushCacheForGPU() // FUNCTION: SHH360
 
 
 	unsigned int frameID = GetFinishedFrameID();
-	FlushPlaneForGPU(m_BinkBuffers.Frames[frameID].YPlane.Buffer, m_textureSizes[0]);
-	FlushPlaneForGPU(m_BinkBuffers.Frames[frameID].cRPlane.Buffer, m_textureSizes[1]);
-	FlushPlaneForGPU(m_BinkBuffers.Frames[frameID].cBPlane.Buffer, m_textureSizes[2]);
+	StoreCache(m_BinkBuffers.Frames[frameID].YPlane.Buffer, m_textureSizes[0]);
+	StoreCache(m_BinkBuffers.Frames[frameID].cRPlane.Buffer, m_textureSizes[1]);
+	StoreCache(m_BinkBuffers.Frames[frameID].cBPlane.Buffer, m_textureSizes[2]);
 
 	if (m_bHasAlpha)
 	{
-		FlushPlaneForGPU(m_BinkBuffers.Frames[frameID].APlane.Buffer, m_textureSizes[3]);
+		StoreCache(m_BinkBuffers.Frames[frameID].APlane.Buffer, m_textureSizes[3]);
 	}
 }
 #endif

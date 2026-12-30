@@ -1,3 +1,6 @@
+#ifdef _XBOX
+#include "StdHash.h"
+#endif
 #include "rndParticleSynthImplement.h"
 #include "../../../StdGlobal/EGInterface.h"
 #include "StdMemory.h"
@@ -5,7 +8,7 @@
 #include "../material/RndTexture.h"
 // flags-x360: /D RND_HINT_INTERNAL /GS-
 #include "StdDynArray.hpp"
-
+// include-x360: c:\slayer\main\Slayer\Standard
 namespace { enum { TEMPLATE_CACHE_DIVISOR = 1009 }; }
 
 // GLOBAL: SHH 0x11dfc824
@@ -19,9 +22,6 @@ TRndParticleGroup* TParticleSynthSlayerInterface::s_particleGroup;
 
 const TRndParticleInstanceAttributes* TParticleSynthSlayerInterface::s_pInstanceAttributes;
 bool TParticleSynthSlayerInterface::s_shouldApplyNoSectoringHint;
-
-
-
 
 
 
@@ -829,3 +829,5 @@ const char* TParticleSynthSlayerInterface::QueryBlendShapeName(TResource<TRndMod
 // FUNCTION: SHH360 0x8282a570 ?end@?$THash@PAUTResource_Base@@@@QBA?AUiterator@1@XZ
 // FUNCTION: SHH360 0x8282a5b8 ?FindItem@?$THash@PAUTResource_Base@@@@QBA?AUiterator@1@I@Z
 // FUNCTION: SHH360 0x8282a7b8 ?Find@?$THash@PAUTResource_Base@@@@QAAPAUTResource_Base@@I@Z
+
+// FUNCTION: SHH360 0x82826b78 ?SetDivisor@?$THash@PAUTResource_Base@@@@QAAXI@Z

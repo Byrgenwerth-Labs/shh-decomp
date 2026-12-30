@@ -1625,32 +1625,32 @@ void TRndDeviceManager::GetGammaRamp(TRndGammaRamp& output) // FUNCTION: SHH 0x1
 
 
 
+#ifdef _XBOX
+void TRndDeviceManager::AddManagedTexture(TRndTexture* texture) // FUNCTION: SHH360 0x82965188
+{
+	ASSERTMSG(NULL, TString("AddManagedTexture() shouldnt be called from any platform other than PC"));
+}
 
+void TRndDeviceManager::RemoveManagedTexture(TRndTexture* texture) // FUNCTION: SHH360 0x82965210
+{
+	ASSERTMSG(NULL, TString("RemoveManagedTexture() shouldnt be called from any platform other than PC"));
+}
 
+void TRndDeviceManager::OnActivate() // FUNCTION: SHH360 0x82965298
+{
+	ASSERTMSG(NULL, TString("OnActivate() shouldnt be called from any platform other than PC"));
+}
 
+void TRndDeviceManager::OnDeactivate() // FUNCTION: SHH360 0x82965320
+{
+	ASSERTMSG(NULL, TString("OnDeactivate() shouldnt be called from any platform other than PC"));
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+void TRndDeviceManager::ScanManagedTexturesForConsistency() // FUNCTION: SHH360 0x829653a8
+{
+	ASSERTMSG(NULL, TString("ScanManagedTexturesForConsistency() shouldnt be called from any platform other than PC"));
+}
+#endif
 
 
 
@@ -1776,3 +1776,7 @@ bool TRndDeviceManager::CreateShaderPak() // FUNCTION: SHH 0x11148770 // FUNCTIO
 {
 	return true;
 }
+// FUNCTION: SHH360 0x83195228 static ??__Es_pendingDeadList@@YAXXZ
+// FUNCTION: SHH360 0x83195298 static ??__Es_deleteList@@YAXXZ
+// FUNCTION: SHH360 0x832dff88 static ??__Fs_pendingDeadList@@YAXXZ
+// FUNCTION: SHH360 0x832dff98 static ??__Fs_deleteList@@YAXXZ

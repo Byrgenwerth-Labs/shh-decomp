@@ -2120,3 +2120,4 @@ RND_FORCEINLINE void TRndMaterial::SetShadowmap(unsigned int textureID, TRndText
 // FUNCTION: SHH360 0x83194288 static ??__E?s_ambientTint@TRndMaterial@@2PAUTRndColor@@A@@YAXXZ
 // FUNCTION: SHH360 0x831943d8 static ??__E?s_ambientNode@TRndMaterial@@2PAUTRndColor@@A@@YAXXZ
 // FUNCTION: SHH360 0x832dfb08 static ??__Fstrings@?1??GetSortingGroupTypeStrings@TRndMaterial@@SAABU?$TArray@PBD@@XZ@YAXXZ
+// FUNCTION: SHH360 0x832dfaf8 static ??__F__s_statName@?BB@??SetLights@TRndMaterial@@SAXPAUTRndLightBatch@@@Z@YAXXZ

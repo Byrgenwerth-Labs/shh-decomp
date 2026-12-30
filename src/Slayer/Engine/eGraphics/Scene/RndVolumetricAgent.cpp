@@ -980,3 +980,4 @@ void TRndVolumetricAgent::UnloadShaders() // FUNCTION: SHH 0x11141410 // FUNCTIO
 // FUNCTION: SHH360 0x8295d1c0 static D3DDevice_SetPixelShaderConstantF1
 // FUNCTION: SHH360 0x8295d220 static D3DDevice_SetVertexShaderConstantF
 // FUNCTION: SHH360 0x8295d250 static D3DDevice_SetPixelShaderConstantF
+// FUNCTION: SHH360 0x832dff78 static ??__F__s_statName@?DE@??Execute@TRndVolumetricAgent@@UAAXXZ@YAXXZ

@@ -109,6 +109,24 @@ void TRndDriver::RenderStates_SetToDefault() // FUNCTION: SHH 0x1114e4f0 // FUNC
 
 void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0 // FUNCTION: SHH360 0x8296d170
 {
+#ifdef _XBOX
+	DepthFunc_Push();
+	DepthTest_Push();
+	BlendFunc_Push();
+	BlendColor_Push();
+	AlphaFunc_Push();
+	ColorWrite_Push();
+	FillMode_Push();
+	CullMode_Push();
+	ZBias_Push();
+	StencilFunc_Push();
+	StencilOp_Push();
+	StencilWriteMask_Push();
+	BlendEnable_Push();
+	AlphaTestEnable_Push();
+	StencilTestEnable_Push();
+	SeparateAlphaBlendEnable_Push();
+#else
 	InternalPush(RND_STID_ZFUNC);
 	DepthTest_Push();
 	BlendFunc_Push();
@@ -117,14 +135,6 @@ void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0 // FUNCTION:
 	InternalPush(RND_STID_ALPHAREF);
 	InternalPush(RND_STID_COLORWRITEENABLE0);
 	InternalPush(RND_STID_REQUESTED_COLORWRITEENABLE0);
-#ifdef _XBOX
-	InternalPush(RND_STID_COLORWRITEENABLE1);
-	InternalPush(RND_STID_COLORWRITEENABLE2);
-	InternalPush(RND_STID_COLORWRITEENABLE3);
-	InternalPush(RND_STID_REQUESTED_COLORWRITEENABLE1);
-	InternalPush(RND_STID_REQUESTED_COLORWRITEENABLE2);
-	InternalPush(RND_STID_REQUESTED_COLORWRITEENABLE3);
-#endif
 	InternalPush(RND_STID_FILLMODE);
 	InternalPush(RND_STID_CULLMODE);
 	InternalPush(RND_STID_ZBIAS);
@@ -141,6 +151,7 @@ void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0 // FUNCTION:
 	InternalPush(RND_STID_STENCILENABLE);
 	InternalPush(RND_STID_REQUESTED_STENCILENABLE);
 	InternalPush(RND_STID_SEPARATEALPHABLENDENABLE);
+#endif
 }
 
 

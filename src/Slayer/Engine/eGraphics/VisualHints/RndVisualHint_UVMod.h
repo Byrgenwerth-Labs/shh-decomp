@@ -12,7 +12,11 @@ struct TRndVisualHint_UVMod : public TRndVisualHint
 RND_PRIVATE:
 	TVector4 m_uvMod[8];
 	bool m_bUsed[4];
+#ifdef _XBOX
+	__forceinline void Init(const TVector4 input[8]) // FUNCTION: SHH360 0x82836060
+#else
 	void Init(const TVector4* input)
+#endif
 	{
 		m_type = RND_VISUALHINT_UVMOD;
 		m_lifespan = RND_VISUALHINTLIFE_TEMPORARY;

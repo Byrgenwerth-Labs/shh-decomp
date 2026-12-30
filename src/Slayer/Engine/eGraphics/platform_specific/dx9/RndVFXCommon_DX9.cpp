@@ -222,8 +222,12 @@ void TRndVFX::DrawQuad(float minU, float minV, float maxU, float maxV) // FUNCTI
 	TRndDriver::SetVertexShader(s_pVtxShader);
 	TRndDriver::SetVertexShaderConstant(PIXEL_CORRECTION_OFFSET, &pixelCorrectionOffset.x, 0, 1, 1);
 	TRndDriver::SetVertexShaderConstant(VFX_UV_MATRIX, &uvMtx[0].x, 0, 1, 2);
+#ifdef _XBOX
+	TRndDriver::DepthTest_PushAndSet(0, 0);
+#else
 	TRndDriver::DepthTest_Push();
 	TRndDriver::DepthTest_Set(0, 0);
+#endif
 	static_cast<TRndRenderable*>(s_pQuad)->Render();
 	TRndDriver::DepthTest_Pop();
 
@@ -270,8 +274,12 @@ void TRndVFX::DrawQuadArray(float minU, float minV, float maxU, float maxV) // F
 	TRndDriver::SetVertexShader(s_pVtxShader);
 	TRndDriver::SetVertexShaderConstant(PIXEL_CORRECTION_OFFSET, pixelCorrectionOffset, 0, 1, 1);
 	TRndDriver::SetVertexShaderConstant(VFX_UV_MATRIX, &uvMtx[0].x, 0, 1, 2);
+#ifdef _XBOX
+	TRndDriver::DepthTest_PushAndSet(0, 0);
+#else
 	TRndDriver::DepthTest_Push();
 	TRndDriver::DepthTest_Set(0, 0);
+#endif
 	for (unsigned int i = 0; i < VFX_QUAD_ARRAY_SIZE; ++i)
 		static_cast<TRndRenderable*>(s_pQuadArray[i])->Render();
 	TRndDriver::DepthTest_Pop();

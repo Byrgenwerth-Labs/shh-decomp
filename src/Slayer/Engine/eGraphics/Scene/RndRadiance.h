@@ -3,6 +3,7 @@
 
 #include "../../../Standard/StdMathVector.h"
 #include "../RndColor.h"
+#include "../RndAccess.h"
 
 struct TRndColor;
 struct TRndRadianceColour
@@ -21,7 +22,7 @@ struct TRndRadianceColour
 	void SetColor(float r, float g, float b);
 	void SetColor(unsigned short col);
 	TRndRadianceColour() {}
-	TRndRadianceColour(float r, float g, float b) { SetColor(r, g, b); }
+	TRndRadianceColour(float r, float g, float b) { SetColor(r, g, b); } // FUNCTION: SHH360 0x82919a08
 	TRndRadianceColour(const TRndRadianceColour&, const TRndRadianceColour&, const float);
 	const TRndColor GetRGB();
 	void operator*=(const float);
@@ -103,7 +104,7 @@ struct TRndRadiance
 	void LoadFromArchive(TArchive& archive);
 };
 
-inline void TRndRadianceColour::SetColor(float r, float g, float b) // FUNCTION: SHH 0x110f2da0 // FUNCTION: SHH360 0x82919968
+RND_FORCEINLINE void TRndRadianceColour::SetColor(float r, float g, float b) // FUNCTION: SHH 0x110f2da0 // FUNCTION: SHH360 0x82919968
 {
 	m_r = static_cast<unsigned char>(r >= RADIANCE_UNIT ? RADIANCE_MAX_COMPONENT : r * RADIANCE_MAX_COMPONENT);
 	m_g = static_cast<unsigned char>(g >= RADIANCE_UNIT ? RADIANCE_MAX_COMPONENT : g * RADIANCE_MAX_COMPONENT);

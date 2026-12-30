@@ -27,14 +27,14 @@ THashMulti<TRndClothMeshInterface::TRndClothSharedResource> TRndClothMeshInterfa
 #include "rndModel.h"
 #ifdef _XBOX
 #include "RndModel.hpp"
+#include <ppcintrinsics.h>
 #endif
 
 
 
-
-
-
+#ifndef _XBOX
 static void TeleportBindings(const TMatrix4& worldTransform, TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings);
+#endif
 #include "../Scene/RndScene.h"
 #include "../Helpers/Rnd3DPrim.h"
 #include "../../../Standard/PC/StdMathMatrix_pc.hpp"
@@ -1323,24 +1323,108 @@ void TRndClothMesh::UpdatePreviousPositionsForBindings(TRndClothMeshSkinnedBindi
 static RND_FORCEINLINE void InterpolateBindingsInlined(TRndClothMeshSkinnedBinding* __restrict pBindings, unsigned int numBindings, float lerpAmount);
 void TRndClothMesh::InterpolateBindings(TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings, float lerpAmount) // FUNCTION: SHH 0x11035d00 // FUNCTION: SHH360 0x82852470
 {
-	InterpolateBindingsInlined(pBindings, numBindings, lerpAmount);
-}
-
-
-
-
-
-
-
-
-
-static RND_FORCEINLINE void InterpolateBindingsInlined(TRndClothMeshSkinnedBinding* __restrict pBindings, unsigned int numBindings, float lerpAmount)
-{
+#ifdef _XBOX
 	for (unsigned int i = 0; i < numBindings; ++i)
 	{
 		TRndClothMeshSkinnedBinding& binding = pBindings[i];
 		MVectorLerp(binding.m_currentPosition, binding.m_previousPosition, binding.m_finalPosition, lerpAmount);
 	}
+#else
+	InterpolateBindingsInlined(pBindings, numBindings, lerpAmount);
+#endif
+}
+
+static RND_FORCEINLINE void InterpolateBindingsInlined(TRndClothMeshSkinnedBinding* __restrict pBindings, unsigned int numBindings, float lerpAmount) // FUNCTION: SHH360 0x82853e38 static InterpolateBindingsInlined
+{
+#ifdef _XBOX
+	if (!pBindings || !numBindings)
+		return;
+
+	__dcbt(0, pBindings);
+	__dcbt(128, pBindings);
+	__dcbt(256, pBindings);
+	__dcbt(384, pBindings);
+	__dcbt(512, pBindings);
+
+
+
+
+
+
+
+
+	TRndClothMeshVector lerpAmountVec(lerpAmount, lerpAmount, lerpAmount, lerpAmount);
+	__vector4 vLerpAmount = __lvx(&lerpAmountVec, 0);
+	const unsigned int batchSize = 4;
+	const unsigned int numBindingsToBatch = numBindings & ~(batchSize - 1);
+	unsigned int i;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	for (i = 0; i < numBindingsToBatch; i += batchSize)
+	{
+
+		__dcbt(128, pBindings);
+		__dcbt(256, pBindings);
+		__dcbt(384, pBindings);
+		__dcbt(512, pBindings);
+
+		__vector4 vPrevious0 = __lvx(&pBindings[0].m_previousPosition, 0);
+		__vector4 vPrevious1 = __lvx(&pBindings[1].m_previousPosition, 0);
+		__vector4 vPrevious2 = __lvx(&pBindings[2].m_previousPosition, 0);
+		__vector4 vPrevious3 = __lvx(&pBindings[3].m_previousPosition, 0);
+		__vector4 vFinal0 = __lvx(&pBindings[0].m_finalPosition, 0);
+		__vector4 vFinal1 = __lvx(&pBindings[1].m_finalPosition, 0);
+		__vector4 vFinal2 = __lvx(&pBindings[2].m_finalPosition, 0);
+		__vector4 vFinal3 = __lvx(&pBindings[3].m_finalPosition, 0);
+
+
+
+
+		__vector4 vCurrent0 = __vmaddfp(__vsubfp(vFinal0, vPrevious0), vLerpAmount, vPrevious0);
+		__vector4 vCurrent1 = __vmaddfp(__vsubfp(vFinal1, vPrevious1), vLerpAmount, vPrevious1);
+		__vector4 vCurrent2 = __vmaddfp(__vsubfp(vFinal2, vPrevious2), vLerpAmount, vPrevious2);
+		__vector4 vCurrent3 = __vmaddfp(__vsubfp(vFinal3, vPrevious3), vLerpAmount, vPrevious3);
+
+
+		__stvx(vCurrent0, &pBindings[0].m_currentPosition, 0);
+		__stvx(vCurrent1, &pBindings[1].m_currentPosition, 0);
+		__stvx(vCurrent2, &pBindings[2].m_currentPosition, 0);
+		__stvx(vCurrent3, &pBindings[3].m_currentPosition, 0);
+
+
+		pBindings += batchSize;
+	}
+
+
+	for (; i < numBindings; ++i)
+	{
+		__vector4 vPrevious = __lvx(&pBindings->m_previousPosition, 0);
+		__vector4 vFinal = __lvx(&pBindings->m_finalPosition, 0);
+		__vector4 vCurrent = __vmaddfp(__vsubfp(vFinal, vPrevious), vLerpAmount, vPrevious);
+
+		__stvx(vCurrent, &pBindings->m_currentPosition, 0);
+		++pBindings;
+	}
+#else
+	for (unsigned int i = 0; i < numBindings; ++i)
+	{
+		TRndClothMeshSkinnedBinding& binding = pBindings[i];
+		MVectorLerp(binding.m_currentPosition, binding.m_previousPosition, binding.m_finalPosition, lerpAmount);
+	}
+#endif
 }
 
 
@@ -1355,91 +1439,7 @@ static RND_FORCEINLINE void InterpolateBindingsInlined(TRndClothMeshSkinnedBindi
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndClothMesh::InterpolateAllBindings(float lerpAmount) // FUNCTION: SHH 0x11035d60 // STUB: SHH360 0x82853fa0
+void TRndClothMesh::InterpolateAllBindings(float lerpAmount) // FUNCTION: SHH 0x11035d60 // FUNCTION: SHH360 0x82853fa0
 {
 	InterpolateBindingsInlined(m_pAttachmentBindings, m_numOfAttachmentBindings, lerpAmount);
 	InterpolateBindingsInlined(m_pSphereBindings, m_numOfSphereBindings, lerpAmount);
@@ -1782,7 +1782,7 @@ unsigned int TRndClothMesh::ComputeNumOfAdditionalIterationsRequiredForSuddenCha
 
 
 
-void TRndClothMesh::PrepareClothForSuddenChange(unsigned int numFixupIterations) // FUNCTION: SHH 0x11037520 // STUB: SHH360 0x82855258
+void TRndClothMesh::PrepareClothForSuddenChange(unsigned int numFixupIterations) // FUNCTION: SHH 0x11037520 // FUNCTION: SHH360 0x82855258
 {
 	for (unsigned int i = 0; i < m_numOfVertices; ++i)
 	{
@@ -1841,19 +1841,19 @@ void TRndClothMesh::ResetAllBindingsToBindPose() // FUNCTION: SHH 0x11037870 // 
 	ResetBindingsToBindPose(m_pTriangleTaperedCapsuleBindings, m_numOfTriangleTaperedCapsuleBindings);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+#ifdef _XBOX
+static void TransformBindings(const TMatrix4& worldTransform, TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings) // FUNCTION: SHH360 0x828553e0 static TransformBindings
+{
+	for (int i = 0; i < numBindings; ++i)
+	{
+		TRndClothMeshSkinnedBinding& binding = pBindings[i];
+		TVector newPos = worldTransform * binding.m_bindPosePosition;
+		binding.m_previousPosition = newPos;
+		binding.m_currentPosition = newPos;
+		binding.m_finalPosition = newPos;
+	}
+}
+#endif
 
 
 
@@ -1867,13 +1867,6 @@ void TRndClothMesh::ResetClothMesh() // FUNCTION: SHH 0x11037910 // FUNCTION: SH
 		m_pOldPositions[i] = position;
 	}
 }
-
-
-
-
-
-
-
 void TRndClothMesh::TeleportClothMesh(const TMatrix4& worldTransform) // FUNCTION: SHH 0x110379b0 // FUNCTION: SHH360 0x828558a8
 {
 	for (unsigned int i = 0; i < m_numOfVertices; ++i)
@@ -1883,13 +1876,20 @@ void TRndClothMesh::TeleportClothMesh(const TMatrix4& worldTransform) // FUNCTIO
 		newPos = worldTransform * newPos;
 		oldPos = worldTransform * oldPos;
 	}
+#ifdef _XBOX
+	TransformBindings(worldTransform, m_pAttachmentBindings, m_numOfAttachmentBindings);
+	TransformBindings(worldTransform, m_pSphereBindings, m_numOfSphereBindings);
+	TransformBindings(worldTransform, m_pCapsuleBindings, m_numOfCapsuleBindings);
+	TransformBindings(worldTransform, m_pTaperedCapsuleBindings, m_numOfTaperedCapsuleBindings);
+	TransformBindings(worldTransform, m_pTriangleTaperedCapsuleBindings, m_numOfTriangleTaperedCapsuleBindings);
+#else
 	TeleportBindings(worldTransform, m_pAttachmentBindings, m_numOfAttachmentBindings);
 	TeleportBindings(worldTransform, m_pSphereBindings, m_numOfSphereBindings);
 	TeleportBindings(worldTransform, m_pCapsuleBindings, m_numOfCapsuleBindings);
 	TeleportBindings(worldTransform, m_pTaperedCapsuleBindings, m_numOfTaperedCapsuleBindings);
 	TeleportBindings(worldTransform, m_pTriangleTaperedCapsuleBindings, m_numOfTriangleTaperedCapsuleBindings);
+#endif
 }
-
 
 
 
@@ -2152,7 +2152,7 @@ template void THashMulti<TRndClothMeshInterface::TRndClothSharedResource>::Inser
 // FUNCTION: SHH 0x1103ee20 ?GetNewNode@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@AAEPAU?$THashNodeMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@XZ // FUNCTION: SHH360 0x82856d20
 template THashNodeMulti<TRndClothMeshInterface::TRndClothSharedResource>* THashMulti<TRndClothMeshInterface::TRndClothSharedResource>::GetNewNode();
 // FUNCTION: SHH 0x11041060 ??0?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAE@XZ // FUNCTION: SHH360 0x82852978
-void TRndClothMesh::HandleDeferredReset() // FUNCTION: SHH 0x11039050 // STUB: SHH360 0x82856a08
+void TRndClothMesh::HandleDeferredReset() // FUNCTION: SHH 0x11039050 // FUNCTION: SHH360 0x82856a08
 {
 	if (m_bDeferReset)
 	{
@@ -2170,7 +2170,7 @@ void TRndClothMesh::HandleDeferredReset() // FUNCTION: SHH 0x11039050 // STUB: S
 		ApplyAttachmentConstraints();
 	}
 }
-
+#ifndef _XBOX
 static void TeleportBindings(const TMatrix4& worldTransform, TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings) // FUNCTION: SHH 0x11037be0 static TeleportBindings
 {
 	for (unsigned int i = 0; i < numBindings; ++i)
@@ -2182,7 +2182,7 @@ static void TeleportBindings(const TMatrix4& worldTransform, TRndClothMeshSkinne
 		binding.m_finalPosition = pos;
 	}
 }
-
+#endif
 template THashMulti<TRndClothMeshInterface::TRndClothSharedResource>::THashMulti();
 
 

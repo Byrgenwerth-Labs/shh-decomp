@@ -184,21 +184,21 @@ inline TIDString TRndTextureProcedure::GetName() const
 {
 	return m_Name;
 }
+#ifdef _XBOX
+inline void TRndTextureProcedure::SynchronizeForMultithreading() // FUNCTION: SHH360 0x828867a0
+{
+	for (int i = 0; i < m_BufferedInputMapping.Length(); ++i)
+		m_InputMapping.At(i) = m_BufferedInputMapping.At(i);
+	m_Flags = m_BufferedFlags;
+
+	SynchronizeForMultithreadingInternal();
+}
+#endif
 
 inline void TRndTextureProcedure::ReferenceCountIncrement() // FUNCTION: SHH360 0x82883d80
 {
 	++m_ReferenceCount;
 }
-
-
-
-
-
-
-
-
-
-
 
 inline void TRndTextureProcedure::ReferenceCountDecrement()
 {

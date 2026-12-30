@@ -439,12 +439,14 @@ void TRndDisplayManager::EndRendering(void* pHWnd, TRectangle* pSourceRect, TRec
 			prcDst = 0;
 		hr = gpD3DDevice->Present(prcSrc, prcDst, (HWND)pHWnd, 0);
 	}
+#ifndef _XBOX
 	if (hr == D3DERR_DEVICELOST)
 	{
 		TRndDeviceManager::OnDeactivate();
 		TRndDeviceManager::OnActivate(true);
 		m_pDefaultBackBuffer->m_platformSpecific.m_pDX9ColorSurfaceHandle = gpBackBufferSurface;
 	}
+#endif
 	if (hr != D3D_OK)
 		Abort("Driver internal error detected. If the problem persists please double check all drivers are the latest or reduce graphic settings.");
 	s_bIsRendering = false;
@@ -455,8 +457,6 @@ void TRndDisplayManager::EndRendering(void* pHWnd, TRectangle* pSourceRect, TRec
 		TRndShaderLib::Reload();
 		s_bShaderReload = false;
 	}
-
-
 
 
 

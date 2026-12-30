@@ -1087,18 +1087,11 @@ void TRndMoviePlayer::RenderIntoBackBuffer() // FUNCTION: SHH 0x11177a90 // STUB
 
 
 	RND_POP_TIMER();
-
-
-
-
-
-
-
-
-
-
-
 }
+
+
+
+
 
 
 
@@ -1111,11 +1104,6 @@ static inline unsigned int BinkPercentageFull(BINK* bink) // FUNCTION: SHH360 0x
 	else
 		return rt.ReadBufferUsed * 100 / rt.ReadBufferSize;
 }
-
-
-
-
-
 
 unsigned int TRndMoviePlayer::GetLowestFilledIOBufferPercentage() // FUNCTION: SHH 0x11177e00 // FUNCTION: SHH360 0x82997080
 {
@@ -1133,8 +1121,6 @@ unsigned int TRndMoviePlayer::GetLowestFilledIOBufferPercentage() // FUNCTION: S
 
 
 }
-
-
 
 void TRndMoviePlayer::SetSuspendAllMovieIO(bool bSuspend) // FUNCTION: SHH 0x11177ec0 // FUNCTION: SHH360 0x82997118
 {
@@ -1154,6 +1140,18 @@ void TRndMoviePlayer::SetSuspendAllMovieIO(bool bSuspend) // FUNCTION: SHH 0x111
 		}
 	}
 }
+#ifdef _XBOX
+static void* BinkMalloc(unsigned int num_bytes) // FUNCTION: SHH360 0x82994190 static BinkMalloc
+{
+	Mem_PushCategory("Bink", MEMORYGROUP_FIXED_OVERHEAD);
+	void* ptr = __Mem_Allocate(num_bytes, 32, __FILE__, __LINE__);
+	Mem_PopCategory("Bink");
+
+	return ptr;
+}
+#endif
+
+
 bool TRndMoviePlayer::AreThereActiveMoviesPlaying() // FUNCTION: SHH 0x11177f60 // FUNCTION: SHH360 0x82997188
 {
 	bool playing = false;
@@ -1175,6 +1173,7 @@ bool TRndMoviePlayer::AreThereActiveMoviesPlaying() // FUNCTION: SHH 0x11177f60 
 	}
 	return playing;
 }
+
 TRndMoviePlayer::TRndMoviePlayer() // FUNCTION: SHH 0x11178000 // FUNCTION: SHH360 0x82996a50
 {
 	m_playerCommand = 0;
@@ -1199,6 +1198,7 @@ TRndMoviePlayer::TRndMoviePlayer() // FUNCTION: SHH 0x11178000 // FUNCTION: SHH3
 
 
 }
+
 TRndMoviePlayer::~TRndMoviePlayer() // FUNCTION: SHH 0x11178190 // STUB: SHH360 0x82997ba8 // Xbox and PC embed different assertion or timer lines.
 {
 	ASSERT(m_pPlatformSpecficDataList->Contains(m_pPlatformSpecficData));
@@ -1221,10 +1221,10 @@ TRndMoviePlayer::~TRndMoviePlayer() // FUNCTION: SHH 0x11178190 // STUB: SHH360 
 		delete[] m_movieFilename;
 		m_movieFilename = NULL;
 	}
-
-
-
 }
+
+#ifndef _XBOX
+
 static void* __stdcall BinkMalloc(unsigned int num_bytes) // FUNCTION: SHH 0x11178430 static BinkMalloc
 {
 	Mem_PushCategory("Bink", MEMORYGROUP_FIXED_OVERHEAD);
@@ -1232,7 +1232,7 @@ static void* __stdcall BinkMalloc(unsigned int num_bytes) // FUNCTION: SHH 0x111
 	Mem_PopCategory("Bink");
 	return ptr;
 }
-
+#endif
 static void __stdcall BinkFree(void* ptr) // FUNCTION: SHH 0x11178480 static BinkFree // FUNCTION: SHH360 0x82994200 static BinkFree
 {
 	Mem_Free(ptr);

@@ -81,13 +81,48 @@ void TRndShadowMapResource::Create(unsigned int numTextures, unsigned short widt
 
 
 
+void TRndShadowMapResource::Init(unsigned int numAtlasGrids, unsigned int maxWidth, unsigned int maxHeight) // FUNCTION: SHH360 0x82990fa8
+{
+	if (!s_refCounter)
+	{
+		s_totalAllocated = 0;
 
+		if (!s_pSharedDepthBuffer)
+		{
+			s_pSharedDepthBuffer = new TRndTexture;
+			s_pSharedDepthBuffer->Allocate("SMRT_D", 1024, 1024, 0, ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_32BIT_D24FS8, RND_TEXTUREUSAGE_DEPTHBUFFER | RND_TEXTUREUSAGE_ALLOC_PERSISTENT, 1);
+			s_pSharedDepthBuffer->SetAutoFlush(false);
+		}
 
+		if (!s_pSunAtlasBuffer)
+		{
+			s_pSunAtlasBuffer = new TRndTexture;
+			s_pSunAtlasBuffer->Allocate("Sun Atlas", numAtlasGrids, numAtlasGrids, 0, ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_128BIT_FLOAT, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_NORELEASEONDEACTIVATE, 1);
+		}
 
 
+		struct TRndSplat
+		{
+			float m_atlasOffset;
+			float m_clampOffset;
+			float m_filterScale;
+			float m_pad;
 
+			TRndSplat(float val) // FUNCTION: SHH360 0x82990a78
+			{
+				m_pad = 0.0f;
 
+				if (val == 0.0f)
+					m_filterScale = 1.0f;
+				else if (val < 5.0f)
+					m_filterScale = 0.5f;
+				else
+					m_filterScale = 0.25f;
 
+				float atlasIndex = (val + 1.0f) * 3.0f;
+				m_atlasOffset = atlasIndex / 30.0f;
+			}
+		};
 
 
 
@@ -99,33 +134,86 @@ void TRndShadowMapResource::Create(unsigned int numTextures, unsigned short widt
 
 
 
+		static TRndSplat s_data[81] =
+		{
+			8.0f, 8.0f, 8.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f,
+			8.0f, 8.0f, 8.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f,
+			8.0f, 8.0f, 8.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f,
+			8.0f, 8.0f, 8.0f, 4.0f, 1.0f, 1.0f, 6.0f, 6.0f, 6.0f,
+			8.0f, 8.0f, 8.0f, 4.0f, 0.0f, 2.0f, 6.0f, 6.0f, 6.0f,
+			8.0f, 8.0f, 8.0f, 3.0f, 3.0f, 2.0f, 6.0f, 6.0f, 6.0f,
+			7.0f, 7.0f, 7.0f, 7.0f, 7.0f, 7.0f, 6.0f, 6.0f, 6.0f,
+			7.0f, 7.0f, 7.0f, 7.0f, 7.0f, 7.0f, 6.0f, 6.0f, 6.0f,
+			7.0f, 7.0f, 7.0f, 7.0f, 7.0f, 7.0f, 6.0f, 6.0f, 6.0f
+		};
 
+		D3DTexture* pResource = static_cast<D3DTexture*>(s_pSunAtlasBuffer->GetPlatformSpecific().m_pDX9Handle[0]->GetResource());
 
+		XGTEXTURE_DESC textureDesc;
 
 
+		XGGetTextureDesc(pResource, 0, &textureDesc);
 
+		unsigned int offset = XGGetMipLevelOffset(pResource, 0, 0);
 
+		D3DLOCKED_RECT lock;
+		pResource->LockRect(0, &lock, 0, 0);
 
+		unsigned char* pData = static_cast<unsigned char*>(lock.pBits) + offset;
 
 
+		XGTileTextureLevel(9, 9, 0, XGGetGpuFormat(textureDesc.Format), XGTILE_NONPACKED, pData, 0, s_data, 9 * sizeof(TRndSplat), 0);
 
+		pResource->UnlockRect(0);
 
 
+		for (int i = 0; i < 4; ++i)
+		{
+			if (!s_pSunAtlasBufferData[i])
+			{
+				s_pSunAtlasBufferData[i] = new TRndTexture;
+				s_pSunAtlasBufferData[i]->Allocate("Sun Atlas Data", sizeof(s_atlasData) / sizeof(TVector4), 1, 0, ST_TEXTUREDIMENSION_2D, RND_PIXELFORMAT_128BIT_FLOAT, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_NORELEASEONDEACTIVATE, 1);
+			}
+		}
 
 
 
+		if (!s_pRotatedNoiseKernel)
+		{
+			s_pRotatedNoiseKernel = new TRndTexture;
+			s_pRotatedNoiseKernel->Allocate("Rotated Noise Kernel", 32, 32, 8, ST_TEXTUREDIMENSION_3D, RND_PIXELFORMAT_32BIT_INTEGER, RND_TEXTUREUSAGE_TEXTURE | RND_TEXTUREUSAGE_NORELEASEONDEACTIVATE, 1);
+		}
 
+		{
+			D3DVolumeTexture* pResource = static_cast<D3DVolumeTexture*>(s_pRotatedNoiseKernel->GetPlatformSpecific().m_pDX9Handle[0]->GetResource());
 
+			XGTEXTURE_DESC textureDesc;
 
 
+			XGGetTextureDesc(pResource, 0, &textureDesc);
 
+			unsigned int offset = XGGetMipLevelOffset(pResource, 0, 0);
 
+			D3DLOCKED_BOX lock;
+			pResource->LockBox(0, &lock, 0, 0);
 
+			ASSERT(lock.RowPitch == 32 * sizeof(Ulong));
 
+			unsigned char* pData = static_cast<unsigned char*>(lock.pBits) + offset;
 
 
+			Ulong* pKernel = new Ulong[32 * 32 * 8];
 
 
+			for (unsigned int x = 0; x < 32; ++x)
+			{
+				for (unsigned int y = 0; y < 32; ++y)
+				{
+					TVector2 taps[4][4];
+					for (unsigned int i = 0; i < 4; ++i)
+					{
+						for (unsigned int j = 0; j < 4; ++j)
+						{
 
 
 
@@ -133,8 +221,22 @@ void TRndShadowMapResource::Create(unsigned int numTextures, unsigned short widt
 
 
 
+							taps[i][j].x = i + 0.5f;
+							taps[i][j].y = j + 0.5f;
+							taps[i][j].x *= 255.0f / 4.0f;
+							taps[i][j].y *= 255.0f / 4.0f;
 
+							if (taps[i][j].x < 0.0f)
+								taps[i][j].x = 0.0f;
+							if (taps[i][j].x > 255.0f)
+								taps[i][j].x = 255.0f;
 
+							if (taps[i][j].y < 0.0f)
+								taps[i][j].y = 0.0f;
+							if (taps[i][j].y > 255.0f)
+								taps[i][j].y = 255.0f;
+						}
+					}
 
 
 
@@ -142,7 +244,31 @@ void TRndShadowMapResource::Create(unsigned int numTextures, unsigned short widt
 
 
 
+					// Build the inner taps from the four corners.
+					taps[1][0] = taps[0][0] + TVector2(1, 0);
+					taps[0][1] = taps[0][0] + TVector2(0, 1);
+					taps[1][1] = taps[0][0] + TVector2(1, 1);
+					taps[2][0] = taps[3][0] + TVector2(-1, 0);
+					taps[2][1] = taps[3][0] + TVector2(-1, 1);
+					taps[3][1] = taps[3][0] + TVector2(0, 1);
+					taps[0][2] = taps[0][3] + TVector2(0, -1);
+					taps[1][2] = taps[0][3] + TVector2(1, -1);
+					taps[1][3] = taps[0][3] + TVector2(1, 0);
+					taps[2][2] = taps[3][3] + TVector2(-1, -1);
+					taps[2][3] = taps[3][3] + TVector2(1, 0); // The original offsets this tap outward.
+					taps[3][2] = taps[3][3] + TVector2(0, -1);
 
+					Ulong* pPixel = pKernel + y * 32 + x;
+					pPixel[0 * 32 * 32] = D3DCOLOR_ARGB((BYTE)taps[3][0].y, (BYTE)taps[0][0].x, (BYTE)taps[0][0].y, (BYTE)taps[3][0].x);
+					pPixel[1 * 32 * 32] = D3DCOLOR_ARGB((BYTE)taps[3][3].y, (BYTE)taps[0][3].x, (BYTE)taps[0][3].y, (BYTE)taps[3][3].x);
+					pPixel[2 * 32 * 32] = D3DCOLOR_ARGB((BYTE)taps[2][0].y, (BYTE)taps[1][0].x, (BYTE)taps[1][0].y, (BYTE)taps[2][0].x);
+					pPixel[3 * 32 * 32] = D3DCOLOR_ARGB((BYTE)taps[1][1].y, (BYTE)taps[0][1].x, (BYTE)taps[0][1].y, (BYTE)taps[1][1].x);
+					pPixel[4 * 32 * 32] = D3DCOLOR_ARGB((BYTE)taps[3][1].y, (BYTE)taps[2][1].x, (BYTE)taps[2][1].y, (BYTE)taps[3][1].x);
+					pPixel[5 * 32 * 32] = D3DCOLOR_ARGB((BYTE)taps[1][2].y, (BYTE)taps[0][2].x, (BYTE)taps[0][2].y, (BYTE)taps[1][2].x);
+					pPixel[6 * 32 * 32] = D3DCOLOR_ARGB((BYTE)taps[3][2].y, (BYTE)taps[2][2].x, (BYTE)taps[2][2].y, (BYTE)taps[3][2].x);
+					pPixel[7 * 32 * 32] = D3DCOLOR_ARGB((BYTE)taps[2][3].y, (BYTE)taps[1][3].x, (BYTE)taps[1][3].y, (BYTE)taps[2][3].x);
+				}
+			}
 
 
 
@@ -155,144 +281,18 @@ void TRndShadowMapResource::Create(unsigned int numTextures, unsigned short widt
 
 
 
+			XGTileVolumeTextureLevel(32, 32, 8, 0, XGGetGpuFormat(textureDesc.Format), XGTILE_NONPACKED, pData, 0, pKernel, lock.RowPitch, lock.SlicePitch, 0);
+			delete[] pKernel;
 
 
+			pResource->UnlockBox(0);
+		}
 
+		s_sunAtlasBufferIndex = 0;
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	++s_refCounter;
+}
 
 
 void TRndShadowMapResource::CreateSunAtlasBufferData(unsigned int numSegments, TVector4* pSegments, TVector4* pSegmentsClamp) // FUNCTION: SHH360 0x82991af8

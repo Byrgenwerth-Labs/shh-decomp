@@ -4315,3 +4315,5 @@ template TRndAtlasCache* TArray<TRndAtlasCache>::Allocate(int);
 // FUNCTION: SHH360 0x832dfef8 static ??__Fs_gridProjResource@@YAXXZ
 // FUNCTION: SHH360 0x832dff38 static ??__Fs_gridProjDBResource@@YAXXZ
 // FUNCTION: SHH360 0x83195058 static ??__Es_projectorRegistry@@YAXXZ
+// FUNCTION: SHH360 0x829482c0 ?RenderTargetsWereReset@TRndDeviceManager@@SA_NXZ
+// FUNCTION: SHH360 0x832dfee8 static ??__F__s_statName@?CD@??PackShadowMaps@TRndShadowMapAgent@@AAAXXZ@YAXXZ

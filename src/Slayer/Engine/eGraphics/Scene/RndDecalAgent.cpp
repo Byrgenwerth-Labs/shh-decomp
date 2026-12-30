@@ -1939,3 +1939,4 @@ TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalData
 // FUNCTION: SHH360 0x82929ca0 ??0VisibilityArray@@QAA@XZ
 // FUNCTION: SHH360 0x82929cc8 ?Push@VisibilityArray@@QAA_N_N@Z
 // FUNCTION: SHH360 0x82929d38 ?IsVisible@VisibilityArray@@QAA_NI@Z
+// FUNCTION: SHH360 0x829298d8 ?ToSphere@TBoundBox@@QBAXAAUTVector@@AAM@Z

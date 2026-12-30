@@ -212,6 +212,20 @@ public:
 	static void SetTexture(unsigned int stage, TRndTexture* pTexture); static void SetVertexTexture(unsigned int stage, TRndTexture* pTexture); static void SetDepthTexture(unsigned int samplerStage, TRndTexture* pTexture, bool bPS3UseRawTexture); static TRndTexture* GetTexture(unsigned int samplerStage);
 	static void SetSamplerState(unsigned int stage, TRndSamplerState state, int value); static void SetVertexSamplerState(unsigned int stage, TRndSamplerState state, int value);
 	static void DepthTest_Push();
+#ifdef _XBOX
+	static void DepthFunc_Push();
+	static void AlphaFunc_Push();
+	static void ColorWrite_Push();
+	static void CullMode_Push();
+	static void ZBias_Push();
+	static void BlendColor_Push();
+	static void StencilFunc_Push();
+	static void StencilOp_Push();
+	static void SeparateAlphaBlendEnable_Push();
+	static void StencilTestEnable_Push();
+	static void StencilWriteMask_Push();
+	static void DepthTest_PushAndSet(unsigned int isEnabled, unsigned int isWritable);
+#endif
 	static void DepthTest_Set(unsigned int enable, unsigned int compare);
 	static void DepthTest_Pop();
 	static void RenderStates_PopAll();

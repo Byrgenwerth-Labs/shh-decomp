@@ -97,7 +97,11 @@ protected:
 	void UpdateParticles(float aElapsedTime, EParticleList aList, const TVector& vMovementDiff, const TVector& vMovementNorm);
 	void ShowParticleLog();
 	int CreateParticles(float aElapsedTime, const TMatrix4& tmParent);
+#ifdef _XBOX
+	__forceinline void CleanUpParticleGeom() { m_pParticleGeom = 0; } // FUNCTION: SHH360 0x828371b8
+#else
 	void CleanUpParticleGeom();
+#endif
 	TRndParticleGeom* GetParticleGeom() { return m_pParticleGeom; } // FUNCTION: SHH360 0x828371c8 ?GetParticleGeom@TFXParticleInstance@@IAAPAUTRndParticleGeom@@XZ
 public:
 	TFXParticleInstance();
@@ -131,9 +135,14 @@ public:
 	IFXGroup* GetIFXGroup();
 	TParticleRenderAttributes* GetRenderAttribs(EParticleList aList);
 	TFXParticleEmitter* GetEmitter();
+#ifdef _XBOX
+	__forceinline int GetLivingParticleCount() const { return m_nLivingParticleCount; } // FUNCTION: SHH360 0x828371d0
+	__forceinline int GetLivingNormalParticleCount() const { return m_nNormalLiving; } // FUNCTION: SHH360 0x828371e0
+#else
 	int GetLivingParticleCount() const;
-	int GetCreatedParticleCount() const;
 	int GetLivingNormalParticleCount() const;
+#endif
+	int GetCreatedParticleCount() const;
 	bool HasLivingParticles() const;
 	void ResetEmitter(bool bIsReplacingTemplate);
 	void ClearEmitter() { m_pEmitter = 0; } // FUNCTION: SHH360 0x828347f8 ?ClearEmitter@TFXParticleInstance@@QAAXXZ
