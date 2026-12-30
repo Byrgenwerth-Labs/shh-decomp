@@ -2951,7 +2951,7 @@ void TGame::EndFrame(bool swap, bool vsync) // FUNCTION: SHH 0x101c8380 // FUNCT
 
 
 #define SET_DEBUG_RENDER_MODE(mode, enable) if (enable) TRndDisplayManager::EnableDebugRenderMode(mode); else TRndDisplayManager::DisableDebugRenderMode(mode);
-unsigned int TGame::ProcessRenderFlags() // FUNCTION: SHH 0x101c8390 // STUB: SHH360 0x822e5b68
+unsigned int TGame::ProcessRenderFlags() // FUNCTION: SHH 0x101c8390 // FUNCTION: SHH360 0x822e5b68
 {
 
 	SET_DEBUG_RENDER_MODE(RND_DEBUGMODE_WIREFRAME, IStandard->base.pIF->pDynamicParams->conRenderOptions.wire);

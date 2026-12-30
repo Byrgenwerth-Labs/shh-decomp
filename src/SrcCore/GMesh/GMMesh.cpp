@@ -563,7 +563,7 @@ void TGMMesh::ComputeAccumulatedMatrixDelta(TQuat& dstRot, TVector& dstTrans, co
 	m_dAccumulatedMatrixDelta.Clear();
 }
 
-void TGMMesh::GetLocalBounds(unsigned short mesh, TBoundBox& bbLocal) // FUNCTION: SHH 0x10c08500 // STUB: SHH360 0x82e9e2a0
+void TGMMesh::GetLocalBounds(unsigned short mesh, TBoundBox& bbLocal) // FUNCTION: SHH 0x10c08500 // FUNCTION: SHH360 0x82e9e2a0
 {
 	if (m_pModel->GetNumMeshes() > 0)
 		m_pModel->GetLocalBoundBox(mesh, bbLocal);

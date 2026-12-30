@@ -24,7 +24,7 @@ TWeaponComponentOmniLight::~TWeaponComponentOmniLight() // FUNCTION: SHH 0x10465
 	}
 }
 
-bool TWeaponComponentOmniLight::Init(IWeapon* owner) // FUNCTION: SHH 0x10465eb0 // STUB: SHH360 0x824bc748
+bool TWeaponComponentOmniLight::Init(IWeapon* owner) // FUNCTION: SHH 0x10465eb0 // FUNCTION: SHH360 0x824bc748
 {
 	TWeaponComponentBase::Init(owner);
 
@@ -42,7 +42,7 @@ void TWeaponComponentOmniLight::InitInLevel() // FUNCTION: SHH 0x104660e0 // FUN
 {
 }
 
-void TWeaponComponentOmniLight::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104660f0 // STUB: SHH360 0x824bc9f0
+void TWeaponComponentOmniLight::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104660f0 // FUNCTION: SHH360 0x824bc9f0
 {
 
 

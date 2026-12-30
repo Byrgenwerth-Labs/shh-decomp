@@ -1665,7 +1665,7 @@ void _UI::ScaleForResolution(TVector& screenPositon) // FUNCTION: SHH 0x108002c0
 
 
 
-_UI::TUILightScreenItem::TUILightScreenItem(TUIScreenItem* pParent, TUIScreen* pScreen) // FUNCTION: SHH 0x10800330 // The allocation cleanup lands at a different unwind frame offset. // STUB: SHH360 0x82734aa8
+_UI::TUILightScreenItem::TUILightScreenItem(TUIScreenItem* pParent, TUIScreen* pScreen) // FUNCTION: SHH 0x10800330 // The allocation cleanup lands at a different unwind frame offset. // FUNCTION: SHH360 0x82734aa8
 	: TUIScreenItem(pParent, pScreen), m_color(255, 255, 255, 255), m_pLight(0), m_range(100)
 {
 	m_pLight = new TRndPixelLight(RND_LIGHT_OMNI);
@@ -1702,7 +1702,7 @@ void _UI::TUILightScreenItem::GetOptions(TOptionsList& aOptionsList) // FUNCTION
 	aOptionsList.Opt_AddInteger("Range", m_range, 0, INT_MAX, 0);
 }
 
-void _UI::TUILightScreenItem::Init() // FUNCTION: SHH 0x108005d0 // STUB: SHH360 0x82731798
+void _UI::TUILightScreenItem::Init() // FUNCTION: SHH 0x108005d0 // FUNCTION: SHH360 0x82731798
 {
 	TUIScreenItem::Init();
 	m_pLight->SetColor(TRGB(m_color));
@@ -1753,7 +1753,7 @@ _UI::TUIMeshScreenItem::~TUIMeshScreenItem() // FUNCTION: SHH 0x10800850 // FUNC
 	ReleaseMeshAndWeapon();
 }
 
-void _UI::TUIMeshScreenItem::ReleaseMeshAndWeapon() // FUNCTION: SHH 0x108008e0 // STUB: SHH360 0x82732f00
+void _UI::TUIMeshScreenItem::ReleaseMeshAndWeapon() // FUNCTION: SHH 0x108008e0 // FUNCTION: SHH360 0x82732f00
 {
 	if (m_pMesh)
 	{
@@ -1846,7 +1846,7 @@ TGMAttachment* _UI::TUIMeshScreenItem::GetAttachment(TIDString name) const // FU
 	return 0;
 }
 
-void _UI::TUIMeshScreenItem::SetMesh(const TString& meshName) // FUNCTION: SHH 0x10800f80 // STUB: SHH360 0x827350a0
+void _UI::TUIMeshScreenItem::SetMesh(const TString& meshName) // FUNCTION: SHH 0x10800f80 // FUNCTION: SHH360 0x827350a0
 {
 	if (m_pMesh && Mem_DataIsInGlobalHeap(m_pMesh))
 		return;
@@ -1902,7 +1902,7 @@ void _UI::TUIMeshScreenItem::SetMesh(const TString& meshName) // FUNCTION: SHH 0
 
 
 
-void _UI::TUIMeshScreenItem::SetWeapon(const IWeapon* pWeapon, TIDString& glowName) // FUNCTION: SHH 0x10801340 // STUB: SHH360 0x82735410
+void _UI::TUIMeshScreenItem::SetWeapon(const IWeapon* pWeapon, TIDString& glowName) // FUNCTION: SHH 0x10801340 // FUNCTION: SHH360 0x82735410
 {
 	if (!pWeapon)
 		return;
