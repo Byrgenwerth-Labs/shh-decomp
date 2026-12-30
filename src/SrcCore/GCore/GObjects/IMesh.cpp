@@ -378,7 +378,7 @@ float CalculateMeshMass(TGMMesh* pMesh) // FUNCTION: SHH 0x1041ed80 // STUB: SHH
 	return (sphere.m_radius * 2.0f / 12.0 * 10.0) * 0.45f;
 }
 
-TVector CalculateCenterOfMass(TGMMesh* pMesh) // FUNCTION: SHH 0x1041ee50 // STUB: SHH360 0x8248b050
+TVector CalculateCenterOfMass(TGMMesh* pMesh) // FUNCTION: SHH 0x1041ee50 // FUNCTION: SHH360 0x8248b050
 {
 	// Original fetches the bounding box into a local and never uses it.
 	TBoundBox tempBox;

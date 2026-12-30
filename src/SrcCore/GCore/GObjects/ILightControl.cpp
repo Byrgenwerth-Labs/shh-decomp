@@ -222,7 +222,7 @@ void ILightControl::LinkResources() // FUNCTION: SHH 0x1029fa50 // FUNCTION: SHH
 }
 
 
-void ILightControl::LinkResources(TControlledLight& light, IObject* pCaller, bool bActivate) // FUNCTION: SHH 0x1029fab0 // STUB: SHH360 0x82384090
+void ILightControl::LinkResources(TControlledLight& light, IObject* pCaller, bool bActivate) // FUNCTION: SHH 0x1029fab0 // FUNCTION: SHH360 0x82384090
 {
 	TResource<TRndWorld> World = GetRndWorld();
 	if (!World.IsPtrValid())

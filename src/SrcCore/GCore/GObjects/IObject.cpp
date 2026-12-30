@@ -2634,7 +2634,7 @@ int IObject::Attachment_GetIndex(const TIDString& name) // FUNCTION: SHH 0x10341
 	return -1;
 }
 
-TGMAttachment* IObject::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH 0x10341fd0 // STUB: SHH360 0x82408580
+TGMAttachment* IObject::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH 0x10341fd0 // FUNCTION: SHH360 0x82408580
 {
 	TMatrix4 offset;
 
