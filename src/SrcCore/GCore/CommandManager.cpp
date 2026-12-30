@@ -618,14 +618,14 @@ void TCommandManager::ModifyBinding(INPUT_STREAM stream, COMMAND command, INPUT_
 
 
 
+#ifdef _XBOX
+void TCommandManager::SetConfigBinding(int deviceUID, int configID, COMMAND cmd, INPUT_DEVICE device, INPUT_OBJECT inputObj, unsigned char binding, float minRange, float maxRange, float scalar) // FUNCTION: SHH360 0x8225f3c0
+{
+	ASSERTMSG(deviceUID >= 0 && deviceUID < MaxDeviceUIDs, TErrorString("%d device id's are not supported, only %d", deviceUID, MaxDeviceUIDs)); ASSERTMSG(configID >= 0 && configID < MaxConfigs, TErrorString("%d configurations are not supported, only %d", configID, MaxConfigs));
 
-
-
-
-
-
-
-
+	m_bindConfigs[deviceUID][configID].Add(TCommandConfigRecord(cmd, device, inputObj, binding, minRange, maxRange, scalar));
+}
+#endif
 
 
 
@@ -671,11 +671,12 @@ void TCommandManager::SetBinding(unsigned char stream, unsigned char command, un
 	CommandBind.minrange = rMinRange;
 	CommandBind.maxrange = rMaxRange;
 	CommandBind.scaler = rScaler;
+#ifndef _XBOX
 	// COMMAND_INVENTORY and COMMAND_STALK on the first stream.
 	if ((command == 11 || command == 7) && stream == INPUT_STREAM_0)
 		CommandBind.unk10 = 1;
+#endif
 	pStream->m_CommandBinds.Add(CommandBind);
-
 	bool bSlotFound = false;
 	unsigned char* pBindIndex = pStream->m_CommandBindsIndex[command].m_CommandStateIndex;
 	for (int i = 0; i < TCommandStateContainer::MAX_BINDINGS; i++)
@@ -687,7 +688,6 @@ void TCommandManager::SetBinding(unsigned char stream, unsigned char command, un
 			break;
 		}
 	}
-
 	if (!bSlotFound)
 		Warning(WARNING_Scripting, TString("Too many command bindings for command %s, max bindings is %i", CommandToString(command), TCommandStateContainer::MAX_BINDINGS));
 }
@@ -799,7 +799,7 @@ void TCommandManager::ModifyBinding(unsigned char stream, unsigned char command,
 
 
 
-
+#ifndef _XBOX
 void TCommandManager::SetConfigBinding(int deviceUID, int configID, unsigned char cmd, unsigned char device, unsigned char inputObj, unsigned char binding, float minRange, float maxRange, float scalar) // FUNCTION: SHH 0x1010a930
 {
 
@@ -808,7 +808,7 @@ void TCommandManager::SetConfigBinding(int deviceUID, int configID, unsigned cha
 	m_bindConfigs[deviceUID][configID].Add(TCommandConfigRecord(cmd, device, inputObj, binding, minRange, maxRange, scalar));
 
 }
-
+#endif
 void TCommandManager::ActivateConfig(unsigned char inputStream, int deviceUID, int configID) // FUNCTION: SHH 0x1010aaa0
 {	ASSERTMSG(deviceUID >= 0 && deviceUID < MaxDeviceUIDs, TErrorString("%d device id's are not supported, only %d", deviceUID, MaxDeviceUIDs)); ASSERTMSG(configID >= 0 && configID < MaxConfigs, TErrorString("%d configurations are not supported, only %d", configID, MaxConfigs));
 	if (m_bindConfigs[deviceUID][configID].IsEmpty())
@@ -1594,7 +1594,7 @@ float TCommandManager::CommandAmount(unsigned char stream, unsigned char command
 
 
 
-void TCommandManager::IgnoreCommandUntilRelease(TInputStreamId stream, TCommandId command, bool ignore) // FUNCTION: SHH 0x1010c8c0 // STUB: SHH360 0x8225b478 // The inlined binding lookup needs the Xbox binding stride.
+void TCommandManager::IgnoreCommandUntilRelease(TInputStreamId stream, TCommandId command, bool ignore) // FUNCTION: SHH 0x1010c8c0 // FUNCTION: SHH360 0x8225b478
 {
 #ifdef _XBOX
 	if (stream == INPUT_STREAM_INVALID || stream >= INPUT_STREAM_COUNT || command >= COMMAND_COUNT)
@@ -1775,7 +1775,7 @@ void TCommandManager::BindToStream(IObject* pChar, unsigned char stream) // FUNC
 		pChar->m_nInputID = stream;
 }
 
-void TCommandManager::FlushStream(TInputStreamId stream, bool fBlock) // FUNCTION: SHH 0x1010d090 // STUB: SHH360 0x822593e8 // Xbox bindings occupy 0x30 bytes.
+void TCommandManager::FlushStream(TInputStreamId stream, bool fBlock) // FUNCTION: SHH 0x1010d090 // FUNCTION: SHH360 0x822593e8
 {
 #ifdef _XBOX
 	if (stream < 0 || stream >= INPUT_STREAM_COUNT)
@@ -3601,7 +3601,7 @@ template TArray<TCommandBinding>::~TArray();
 template void TArray<TCommandBinding>::OnHeapSwitch();
 // FUNCTION: SHH 0x10114a40 ?OnHeapReset@?$TArray@UTCommandBinding@@@@UAEXXZ // FUNCTION: SHH360 0x8225bb68
 template void TArray<TCommandBinding>::OnHeapReset();
-// FUNCTION: SHH 0x10114b20 ?Add@?$TArray@UTCommandBinding@@@@QAEHABUTCommandBinding@@@Z // STUB: SHH360 0x8225ebe8
+// FUNCTION: SHH 0x10114b20 ?Add@?$TArray@UTCommandBinding@@@@QAEHABUTCommandBinding@@@Z // FUNCTION: SHH360 0x8225ebe8
 template int TArray<TCommandBinding>::Add(TCommandBinding const&);
 // FUNCTION: SHH 0x101150e0 ??0?$TArray@UTCommandConfigRecord@@@@QAE@XZ // FUNCTION: SHH360 0x82258948
 template TArray<TCommandConfigRecord>::TArray();
@@ -3611,35 +3611,35 @@ template TArray<TCommandConfigRecord>::~TArray();
 template void TArray<TCommandConfigRecord>::OnHeapSwitch();
 // FUNCTION: SHH 0x101152b0 ?OnHeapReset@?$TArray@UTCommandConfigRecord@@@@UAEXXZ // FUNCTION: SHH360 0x8225bd28
 template void TArray<TCommandConfigRecord>::OnHeapReset();
-// FUNCTION: SHH 0x10115390 ?Add@?$TArray@UTCommandConfigRecord@@@@QAEHABUTCommandConfigRecord@@@Z // STUB: SHH360 0x8225ecc0
+// FUNCTION: SHH 0x10115390 ?Add@?$TArray@UTCommandConfigRecord@@@@QAEHABUTCommandConfigRecord@@@Z // FUNCTION: SHH360 0x8225ecc0
 template int TArray<TCommandConfigRecord>::Add(TCommandConfigRecord const&);
 // FUNCTION: SHH 0x10115b40 ??_G?$TArray@UTCommandBinding@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225bde0
 // FUNCTION: SHH 0x10115bc0 ??_G?$TArray@UTCommandConfigRecord@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225be80
 // FUNCTION: SHH 0x10115ef0 ?At@?$TArray@UTInputData@@@@QAEAAUTInputData@@H@Z // Verify the PC input-record stride and assertion. // FUNCTION: SHH360 0x82258a90
 template TInputData& TArray<TInputData>::At(int);
-// FUNCTION: SHH 0x101160d0 ?At@?$TArray@UTCommandBinding@@@@QAEAAUTCommandBinding@@H@Z // STUB: SHH360 0x82258ba0
+// FUNCTION: SHH 0x101160d0 ?At@?$TArray@UTCommandBinding@@@@QAEAAUTCommandBinding@@H@Z // FUNCTION: SHH360 0x82258ba0
 template TCommandBinding& TArray<TCommandBinding>::At(int);
 // FUNCTION: SHH 0x101161c0 ?Expand@?$TArray@UTCommandBinding@@@@AAEXH@Z // FUNCTION: SHH360 0x8225db80
 template void TArray<TCommandBinding>::Expand(int);
-// FUNCTION: SHH 0x10116260 ?MoveToNewBuffer@?$TArray@UTCommandBinding@@@@AAEXXZ // STUB: SHH360 0x8225d1a0
+// FUNCTION: SHH 0x10116260 ?MoveToNewBuffer@?$TArray@UTCommandBinding@@@@AAEXXZ // FUNCTION: SHH360 0x8225d1a0
 template void TArray<TCommandBinding>::MoveToNewBuffer();
-// FUNCTION: SHH 0x101167f0 ?At@?$TArray@UTCommandConfigRecord@@@@QBEABUTCommandConfigRecord@@H@Z // STUB: SHH360 0x82258da8
+// FUNCTION: SHH 0x101167f0 ?At@?$TArray@UTCommandConfigRecord@@@@QBEABUTCommandConfigRecord@@H@Z // FUNCTION: SHH360 0x82258da8
 template TCommandConfigRecord const& TArray<TCommandConfigRecord>::At(int)const ;
 // FUNCTION: SHH 0x101168e0 ?Expand@?$TArray@UTCommandConfigRecord@@@@AAEXH@Z // FUNCTION: SHH360 0x8225dc28
 template void TArray<TCommandConfigRecord>::Expand(int);
-// FUNCTION: SHH 0x10116980 ?MoveToNewBuffer@?$TArray@UTCommandConfigRecord@@@@AAEXXZ // STUB: SHH360 0x8225d2d8
+// FUNCTION: SHH 0x10116980 ?MoveToNewBuffer@?$TArray@UTCommandConfigRecord@@@@AAEXXZ // FUNCTION: SHH360 0x8225d2d8
 template void TArray<TCommandConfigRecord>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10116ee0 ?SetAllocLength@?$TArray@UTCommandBinding@@@@QAEXH@Z // STUB: SHH360 0x8225d4b8
+// FUNCTION: SHH 0x10116ee0 ?SetAllocLength@?$TArray@UTCommandBinding@@@@QAEXH@Z // FUNCTION: SHH360 0x8225d4b8
 template void TArray<TCommandBinding>::SetAllocLength(int);
-// FUNCTION: SHH 0x10117110 ?Allocate@?$TArray@UTCommandBinding@@@@CAPAUTCommandBinding@@H@Z // STUB: SHH360 0x82258e68
+// FUNCTION: SHH 0x10117110 ?Allocate@?$TArray@UTCommandBinding@@@@CAPAUTCommandBinding@@H@Z // FUNCTION: SHH360 0x82258e68
 template TCommandBinding* TArray<TCommandBinding>::Allocate(int);
-// FUNCTION: SHH 0x10117360 ?SetAllocLength@?$TArray@UTCommandConfigRecord@@@@QAEXH@Z // STUB: SHH360 0x8225d5d0
+// FUNCTION: SHH 0x10117360 ?SetAllocLength@?$TArray@UTCommandConfigRecord@@@@QAEXH@Z // FUNCTION: SHH360 0x8225d5d0
 template void TArray<TCommandConfigRecord>::SetAllocLength(int);
-// FUNCTION: SHH 0x101175b0 ?Allocate@?$TArray@UTCommandConfigRecord@@@@CAPAUTCommandConfigRecord@@H@Z // STUB: SHH360 0x82258ed0
+// FUNCTION: SHH 0x101175b0 ?Allocate@?$TArray@UTCommandConfigRecord@@@@CAPAUTCommandConfigRecord@@H@Z // FUNCTION: SHH360 0x82258ed0
 template TCommandConfigRecord* TArray<TCommandConfigRecord>::Allocate(int);
 // FUNCTION: SHH 0x101178b0 ?Erase@?$TArray@UTCommandBinding@@@@QAEXPAUTCommandBinding@@0@Z // STUB: SHH360 0x8225a700
 template void TArray<TCommandBinding>::Erase(TCommandBinding*, TCommandBinding*);
-// FUNCTION: SHH 0x101179c0 ?Erase@?$TArray@UTCommandConfigRecord@@@@QAEXPAUTCommandConfigRecord@@0@Z // STUB: SHH360 0x8225a8b0
+// FUNCTION: SHH 0x101179c0 ?Erase@?$TArray@UTCommandConfigRecord@@@@QAEXPAUTCommandConfigRecord@@0@Z // FUNCTION: SHH360 0x8225a8b0
 template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TCommandConfigRecord*);
 
 
@@ -3765,7 +3765,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH360 0x82258818 ?Length@?$TArray@PAUTInputDevice@@@@QBAHXZ
 // FUNCTION: SHH360 0x82258898 ?Length@?$TArray@UTCommandBinding@@@@QBAHXZ
 // FUNCTION: SHH360 0x822588a0 ?Begin@?$TArray@UTCommandBinding@@@@QAAPAUTCommandBinding@@XZ
-// STUB: SHH360 0x822588a8 ?End@?$TArray@UTCommandBinding@@@@QAAPAUTCommandBinding@@XZ
+// FUNCTION: SHH360 0x822588a8 ?End@?$TArray@UTCommandBinding@@@@QAAPAUTCommandBinding@@XZ
 // FUNCTION: SHH360 0x82258940 ?Length@?$TArray@PAUTRumble@@@@QBAHXZ
 // FUNCTION: SHH360 0x822589c0 ?Length@?$TArray@UTCommandConfigRecord@@@@QBAHXZ
 // FUNCTION: SHH360 0x822589d0 ?IsPtrType@?$type_utils@UTTypeInfoPrim@@@@SA_NXZ
@@ -3780,7 +3780,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH360 0x82258c30 ?Begin@?$TArray@PAUTRumble@@@@QAAPAPAUTRumble@@XZ
 // FUNCTION: SHH360 0x82258c38 ?End@?$TArray@PAUTRumble@@@@QAAPAPAUTRumble@@XZ
 // FUNCTION: SHH360 0x82258d88 ?Begin@?$TArray@UTCommandConfigRecord@@@@QAAPAUTCommandConfigRecord@@XZ
-// STUB: SHH360 0x82258d90 ?End@?$TArray@UTCommandConfigRecord@@@@QAAPAUTCommandConfigRecord@@XZ
+// FUNCTION: SHH360 0x82258d90 ?End@?$TArray@UTCommandConfigRecord@@@@QAAPAUTCommandConfigRecord@@XZ
 // FUNCTION: SHH360 0x82258e30 ?Length@?$TArray@UTTypeInfoPrim@@@@QBAHXZ
 // FUNCTION: SHH360 0x82258e60 ??$DestroyOpt@PAUTTypeInfoPrim@@@detail@opt@@YAXPAUTTypeInfoPrim@@0U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82258e98 ??$DestroyOpt@PAUTCommandBinding@@@detail@opt@@YAXPAUTCommandBinding@@0U?$IsPODTag@$0A@@01@@Z
@@ -3788,9 +3788,9 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH360 0x82258ef8 ??$DestroyOpt@PAUTCommandConfigRecord@@@detail@opt@@YAXPAUTCommandConfigRecord@@0U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82258f00 ??$UninitializedCopyOpt@PAPAUTRumble@@PAPAU1@@detail@opt@@YAXPAPAUTRumble@@00U?$IsPODTag@$00@01@@Z
 // FUNCTION: SHH360 0x82258fa8 ??$placement_new@UTTypeInfoPrim@@U1@@@YAPAUTTypeInfoPrim@@PAXABU0@@Z
-// STUB: SHH360 0x82258fc0 ??$placement_new@UTCommandBinding@@U1@@@YAPAUTCommandBinding@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82258fc0 ??$placement_new@UTCommandBinding@@U1@@@YAPAUTCommandBinding@@PAXABU0@@Z
 // FUNCTION: SHH360 0x82259018 ??$MoveOpt@PAUTRumble@@@detail@opt@@YAXPAPAUTRumble@@00U?$IsPODTag@$00@01@@Z
-// STUB: SHH360 0x82259038 ??$placement_new@UTCommandConfigRecord@@U1@@@YAPAUTCommandConfigRecord@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82259038 ??$placement_new@UTCommandConfigRecord@@U1@@@YAPAUTCommandConfigRecord@@PAXABU0@@Z
 // FUNCTION: SHH360 0x82259070 ??GTVector@@QBA?AU0@ABU0@@Z
 // FUNCTION: SHH360 0x822590a8 ?GetRTTI@IObject@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82259108 ??0TCommandState@@QAA@XZ
@@ -3820,17 +3820,17 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH360 0x8225a5d8 ??$Destroy@PAUTCommandConfigRecord@@@opt@@YAXPAUTCommandConfigRecord@@0@Z
 // FUNCTION: SHH360 0x8225a5e0 ??$UninitializedCopy@PAPAUTRumble@@PAPAU1@@opt@@YAXPAPAUTRumble@@00@Z
 // FUNCTION: SHH360 0x8225a6b0 ??$UninitializedCopyOpt@PAUTTypeInfoPrim@@PAU1@@detail@opt@@YAXPAUTTypeInfoPrim@@00U?$IsPODTag@$0A@@01@@Z
-// STUB: SHH360 0x8225a840 ??$UninitializedCopyOpt@PAUTCommandBinding@@PAU1@@detail@opt@@YAXPAUTCommandBinding@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8225a840 ??$UninitializedCopyOpt@PAUTCommandBinding@@PAU1@@detail@opt@@YAXPAUTCommandBinding@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x8225a890 ??$Move@PAPAUTRumble@@PAPAU1@@opt@@YAXPAPAUTRumble@@00@Z
-// STUB: SHH360 0x8225a978 ??$UninitializedCopyOpt@PAUTCommandConfigRecord@@PAU1@@detail@opt@@YAXPAUTCommandConfigRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8225a978 ??$UninitializedCopyOpt@PAUTCommandConfigRecord@@PAU1@@detail@opt@@YAXPAUTCommandConfigRecord@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x8225a9c0 ??$MoveOpt@PAUTTypeInfoPrim@@PAU1@@detail@opt@@YAXPAUTTypeInfoPrim@@00U?$IsPODTag@$0A@@01@@Z
-// STUB: SHH360 0x8225aa10 ??$MoveOpt@PAUTCommandBinding@@PAU1@@detail@opt@@YAXPAUTCommandBinding@@00U?$IsPODTag@$0A@@01@@Z
-// STUB: SHH360 0x8225aa60 ??$MoveOpt@PAUTCommandConfigRecord@@PAU1@@detail@opt@@YAXPAUTCommandConfigRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8225aa10 ??$MoveOpt@PAUTCommandBinding@@PAU1@@detail@opt@@YAXPAUTCommandBinding@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH360 0x8225aa60 ??$MoveOpt@PAUTCommandConfigRecord@@PAU1@@detail@opt@@YAXPAUTCommandConfigRecord@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x8225ab10 ??0TCommandStateContainer@@QAA@XZ
-// STUB: SHH360 0x8225c0a0 ??$UninitializedCopy@PAUTCommandBinding@@PAU1@@opt@@YAXPAUTCommandBinding@@00@Z
-// STUB: SHH360 0x8225c208 ??$UninitializedCopy@PAUTCommandConfigRecord@@PAU1@@opt@@YAXPAUTCommandConfigRecord@@00@Z
-// STUB: SHH360 0x8225c2a8 ??$Move@PAUTCommandBinding@@PAU1@@opt@@YAXPAUTCommandBinding@@00@Z
-// STUB: SHH360 0x8225c2f8 ??$Move@PAUTCommandConfigRecord@@PAU1@@opt@@YAXPAUTCommandConfigRecord@@00@Z
+// FUNCTION: SHH360 0x8225c0a0 ??$UninitializedCopy@PAUTCommandBinding@@PAU1@@opt@@YAXPAUTCommandBinding@@00@Z
+// FUNCTION: SHH360 0x8225c208 ??$UninitializedCopy@PAUTCommandConfigRecord@@PAU1@@opt@@YAXPAUTCommandConfigRecord@@00@Z
+// FUNCTION: SHH360 0x8225c2a8 ??$Move@PAUTCommandBinding@@PAU1@@opt@@YAXPAUTCommandBinding@@00@Z
+// FUNCTION: SHH360 0x8225c2f8 ??$Move@PAUTCommandConfigRecord@@PAU1@@opt@@YAXPAUTCommandConfigRecord@@00@Z
 // FUNCTION: SHH360 0x8225c698 ??1TInputStream@@QAA@XZ
 // FUNCTION: SHH360 0x8225d740 ??_GTInputStream@@QAAPAXI@Z
 

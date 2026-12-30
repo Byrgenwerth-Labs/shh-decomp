@@ -48,12 +48,21 @@ struct TCommandState
 struct TCommandConfigRecord
 {
 	TCommandConfigRecord();
+#ifdef _XBOX
+	TCommandConfigRecord(COMMAND cmd, INPUT_DEVICE device, INPUT_OBJECT inputObj,
+		unsigned char binding, float minRange, float maxRange, float scalar);
+
+	COMMAND m_cmd;
+	INPUT_DEVICE m_device;
+	INPUT_OBJECT m_inputObj;
+#else
 	TCommandConfigRecord(unsigned char cmd, unsigned char device, unsigned char inputObj,
 		unsigned char binding, float minRange, float maxRange, float scalar);
 
 	unsigned char m_cmd;
 	unsigned char m_device;
 	unsigned char m_inputObj;
+#endif
 	unsigned char m_binding;
 	float m_minRange;
 	float m_maxRange;
@@ -74,8 +83,10 @@ struct TCommandBinding
 	float minrange;
 	float maxrange;
 	float scaler;
+#ifndef _XBOX
 	unsigned char unk10 : 1;
 	unsigned char unk10_1 : 1;
+#endif
 	TCommandState m_BoundCommandState;
 	TCommandState m_BoundCommandStateBuffered;
 
@@ -145,19 +156,32 @@ inline void TCommandState::Released(float Elapsed) // FUNCTION: SHH 0x10113e60 /
 	m_Info.m_Time += Elapsed;
 }
 
+#ifdef _XBOX
+inline TCommandConfigRecord::TCommandConfigRecord(COMMAND cmd, INPUT_DEVICE device, // FUNCTION: SHH360 0x82256808
+	INPUT_OBJECT inputObj, unsigned char binding, float minRange, float maxRange, float scalar)
+#else
 inline TCommandConfigRecord::TCommandConfigRecord(unsigned char cmd, unsigned char device,
 	unsigned char inputObj, unsigned char binding, float minRange, float maxRange, float scalar)
+#endif
 	: m_cmd(cmd), m_device(device), m_inputObj(inputObj), m_binding(binding),
 	  m_minRange(minRange), m_maxRange(maxRange), m_scalar(scalar)
 {
 }
 
-inline TCommandBinding::TCommandBinding() // FUNCTION: SHH 0x10113960 // STUB: SHH360 0x82259128
+inline TCommandBinding::TCommandBinding() // FUNCTION: SHH 0x10113960 // FUNCTION: SHH360 0x82259128
+#ifdef _XBOX
+	: minrange(0.0f), maxrange(0.0f), scaler(1.0f)
+{
+	input.device = INPUT_DEVICE_INVALID;
+	input.bDevID = 0xFF;
+	input.object = INPUT_OBJECT_INVALID;
+#else
 	: minrange(0.0f), maxrange(0.0f), scaler(1.0f), unk10(0), unk10_1(0)
 {
 	input.device = 3;
 	input.bDevID = 0xFF;
 	input.object = 3;
+#endif
 	input.binding = 0;
 }
 
@@ -383,6 +407,7 @@ public:
 	void Update(float elapsed); // commandmanager.cpp:101
 	void Tick(float elapsed); // commandmanager.cpp:90
 #ifdef _XBOX
+	void SetConfigBinding(int deviceUID, int configID, COMMAND cmd, INPUT_DEVICE device, INPUT_OBJECT inputObj, unsigned char binding, float minRange, float maxRange, float scalar);
 	void ModifyBinding(INPUT_STREAM stream, COMMAND command, INPUT_DEVICE device, unsigned char oldBinding, unsigned char newBinding);
 	TInputStream* GetInputStream(INPUT_STREAM stream) { return m_InputStream[stream]; }
 	const TCommandState& GetCommandState(INPUT_STREAM stream, COMMAND command, bool fBuffered, unsigned int ulBackTicks);
